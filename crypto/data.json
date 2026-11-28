@@ -1069,23 +1069,28 @@
   [
    1795863315,
    952.8
+  ],
+  [
+   1795891431,
+   952.8
   ]
  ],
- "cooldown": {
-  "spot:WIFUSDT": 1795863315,
-  "spot:JSTUSDT": 1795863315,
-  "spot:SKHYBUSDT": 1795863315
- },
- "runs": 41,
+ "cooldown": {},
+ "runs": 42,
  "summary": {
-  "updated": 1795863315,
+  "updated": 1795891431,
   "api_ok": true,
-  "coins": 99,
+  "coins": 74,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "SKYUSDT",
+    1,
+    "oversold bounce"
+   ]
+  ],
   "mood": -1,
   "paused": [
-   "pullback",
    "oversold bounce"
   ],
   "source": "https://data-api.binance.vision",

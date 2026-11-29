@@ -1073,22 +1073,20 @@
   [
    1795891431,
    952.8
+  ],
+  [
+   1795910646,
+   952.8
   ]
  ],
  "cooldown": {},
- "runs": 42,
+ "runs": 43,
  "summary": {
-  "updated": 1795891431,
+  "updated": 1795910646,
   "api_ok": true,
   "coins": 74,
   "studied": 60,
-  "signals": [
-   [
-    "SKYUSDT",
-    1,
-    "oversold bounce"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
   "paused": [
    "oversold bounce"

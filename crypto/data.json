@@ -1,28 +1,85 @@
 {
  "spot": {
-  "cash": 485.67976028616397,
-  "positions": []
- },
- "fut": {
-  "cash": 442.0548992544174,
+  "cash": 385.57976028616395,
   "positions": [
    {
-    "symbol": "DODOUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 0.04053972,
-    "last": 0.04056,
-    "peak": 0.04053972,
+    "symbol": "INITUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.09200598,
+    "last": 0.09196,
+    "peak": 0.09200598,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1795969722,
+    "checked": 1795968900000,
+    "misses": 0
+   },
+   {
+    "symbol": "ZROUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 1.1135564999999998,
+    "last": 1.113,
+    "peak": 1.1135564999999998,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1795969722,
+    "checked": 1795968900000,
+    "misses": 0
+   }
+  ]
+ },
+ "fut": {
+  "cash": 420.34939982385896,
+  "positions": [
+   {
+    "symbol": "INITUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.09200598,
+    "last": 0.09196,
+    "peak": 0.09200598,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1795937569,
-    "checked": 1795937400000,
+    "time": 1795969722,
+    "checked": 1795968900000,
+    "misses": 0
+   },
+   {
+    "symbol": "ZROUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 1.1135564999999998,
+    "last": 1.113,
+    "peak": 1.1135564999999998,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1795969722,
+    "checked": 1795968900000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "DODOUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1795937569,
+   "exit_time": 1795969722,
+   "entry": 0.04053972,
+   "exit": 0.03941044537499999,
+   "stake": 25.0,
+   "pnl": 3.36,
+   "pnl_pct": 13.4,
+   "why": "trailing stop"
+  },
   {
    "account": "spot",
    "symbol": "SKHYBUSDT",
@@ -1096,55 +1153,54 @@
   [
    1795937569,
    952.67
+  ],
+  [
+   1795969722,
+   955.75
   ]
  ],
- "cooldown": {},
- "runs": 44,
+ "cooldown": {
+  "fut:DODOUSDT": 1795969722
+ },
+ "runs": 45,
  "summary": {
-  "updated": 1795937569,
+  "updated": 1795969722,
   "api_ok": true,
-  "coins": 73,
+  "coins": 87,
   "studied": 60,
   "signals": [
    [
-    "ACEUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ARBUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "DODOUSDT",
+    "BLURUSDT",
     -1,
     "breakdown"
    ],
    [
-    "PEOPLEUSDT",
+    "INITUSDT",
     1,
     "pullback"
+   ],
+   [
+    "ZROUSDT",
+    1,
+    "breakout"
    ]
   ],
-  "mood": -1,
-  "paused": [
-   "oversold bounce"
-  ],
+  "mood": 1,
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 485.68,
-   "cash": 485.68,
+   "equity": 485.53,
+   "cash": 385.58,
    "trades": 25,
    "win_rate": 36.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 466.99,
-   "cash": 442.05,
-   "trades": 39,
-   "win_rate": 38.5
+   "equity": 470.22,
+   "cash": 420.35,
+   "trades": 40,
+   "win_rate": 40.0
   },
   "strategies": [
    [
@@ -1167,9 +1223,9 @@
    ],
    [
     "breakdown",
-    9,
-    56,
-    0.51
+    10,
+    60,
+    3.87
    ],
    [
     "overbought fade",

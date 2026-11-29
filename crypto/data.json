@@ -4,8 +4,23 @@
   "positions": []
  },
  "fut": {
-  "cash": 467.1173992544174,
-  "positions": []
+  "cash": 442.0548992544174,
+  "positions": [
+   {
+    "symbol": "DODOUSDT",
+    "dir": -1,
+    "strategy": "breakdown",
+    "entry": 0.04053972,
+    "last": 0.04056,
+    "peak": 0.04053972,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1795937569,
+    "checked": 1795937400000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -1077,16 +1092,41 @@
   [
    1795910646,
    952.8
+  ],
+  [
+   1795937569,
+   952.67
   ]
  ],
  "cooldown": {},
- "runs": 43,
+ "runs": 44,
  "summary": {
-  "updated": 1795910646,
+  "updated": 1795937569,
   "api_ok": true,
-  "coins": 74,
+  "coins": 73,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "ACEUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "ARBUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "DODOUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "PEOPLEUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": -1,
   "paused": [
    "oversold bounce"
@@ -1101,8 +1141,8 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 467.12,
-   "cash": 467.12,
+   "equity": 466.99,
+   "cash": 442.05,
    "trades": 39,
    "win_rate": 38.5
   },

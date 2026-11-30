@@ -222,6 +222,7 @@ namespace cAlgo.Robots
             int signal = newBar ? GetSignal() : 0;
 
             BasketInfo b = ReadBasket();
+            if (newBar) LogStatus(signal, b);
             double balance = Account.Balance;
             double equity = Account.Equity;
 
@@ -338,6 +339,28 @@ namespace cAlgo.Robots
 
         // ========================================================== Signal
         // +1 uptrend, -1 downtrend, 0 unclear
+        // Writes one line to the Log on every new signal bar: what the bot sees and why it is (not) trading.
+        private void LogStatus(int signal, BasketInfo b)
+        {
+            int tr = GetTrend();
+            string trTxt = tr > 0 ? "UP (buys only)" : (tr < 0 ? "DOWN (sells only)" : "NONE (EMAs mixed, no trades)");
+            double rsi1 = _rsi.Result.Last(1), rsi2 = _rsi.Result.Last(2);
+            double spread = Symbol.Ask - Symbol.Bid;
+            DateTime now = Server.Time;
+            string why;
+            if (b.Count > 0) why = string.Format("basket open: {0} trades, net {1:F2}", b.Count, b.Profit);
+            else if (_dayLocked) why = "paused for today: " + _lockReason;
+            else if (!InSession(now)) why = string.Format("outside trading hours (new baskets {0}:00-{1}:00 UTC)", StartHour, EndHour);
+            else if (FridayFilter && now.DayOfWeek == DayOfWeek.Friday && now.Hour >= FridayStopHour) why = "Friday evening: no new baskets";
+            else if (!SpreadOk()) why = string.Format("SPREAD {0:F2} is above Max Spread {1:F2}", spread, MaxSpreadPrice);
+            else if (signal != 0) why = "SIGNAL " + (signal > 0 ? "BUY" : "SELL") + " - opening";
+            else if (tr == 0) why = "no trend, waiting";
+            else why = tr > 0 ? string.Format("waiting for RSI to dip below {0} and come back up", RsiBuyLevel)
+                              : string.Format("waiting for RSI to rise above {0} and come back down", RsiSellLevel);
+            Print("Status | {0} | trend {1} | RSI {2:F1} -> {3:F1} | spread {4:F2} (max {5:F2}) | {6}",
+                  SymbolName, trTxt, rsi2, rsi1, spread, MaxSpreadPrice, why);
+        }
+
         private int GetTrend()
         {
             if (_trendBars.Count < SlowEmaPeriod + 2) return 0;

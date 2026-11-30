@@ -523,7 +523,14 @@ namespace cAlgo.Robots
                      + string.Format("Wins re-entered in a row: {0}\n", _chainCount);
             if (_dayLocked) s += "PAUSED today: " + _lockReason + "\n";
 
-            Chart.DrawStaticText("gbs_panel", s, VerticalAlignment.Top, HorizontalAlignment.Left, Color.White);
+            try
+            {
+                Chart.DrawStaticText("gbs_panel", s, VerticalAlignment.Top, HorizontalAlignment.Left, Color.White);
+            }
+            catch (Exception)
+            {
+                ShowPanel = false;   // no chart to draw on (for example a cloud instance): keep trading without the panel
+            }
         }
     }
 }

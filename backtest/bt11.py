@@ -20,9 +20,44 @@ from bisect import bisect_right
 from datetime import datetime, timezone
 import backtest as B
 
+import os, lzma, struct, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+SRC = os.environ.get("SRC", "paxg")
 B.DAYS = 186
-raw = B.fetch()
+
+def duka_day(t):
+    """Dukascopy XAUUSD 1-minute BID candles for one UTC day (month is 0-based in their URL)."""
+    d = datetime.fromtimestamp(t, timezone.utc)
+    url = "https://datafeed.dukascopy.com/datafeed/XAUUSD/%04d/%02d/%02d/BID_candles_min_1.bi5" % (d.year, d.month - 1, d.day)
+    for a in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                data = r.read()
+            break
+        except Exception as e:
+            if "404" in str(e): return []
+            time.sleep(2 + a)
+    else:
+        return None
+    if not data: return []
+    raw = lzma.decompress(data, format=lzma.FORMAT_ALONE)
+    out = []
+    for k in range(0, len(raw) - 23, 24):
+        sec, o, c, l, h, v = struct.unpack(">IIIIIf", raw[k:k + 24])
+        if v > 0: out.append((t + sec, o / 1000, h / 1000, l / 1000, c / 1000, v))
+    return out
+
+if SRC == "duka":
+    day0 = int(time.time()) // 86400 * 86400 - B.DAYS * 86400
+    with ThreadPoolExecutor(8) as ex:
+        days = list(ex.map(duka_day, [day0 + k * 86400 for k in range(B.DAYS + 1)]))
+    print("Dukascopy days fetched: %d ok, %d failed" % (sum(1 for x in days if x is not None), sum(1 for x in days if x is None)))
+    raw = [b for x in days if x for b in x]
+    print("sample candle:", raw[len(raw) // 2])
+else:
+    raw = B.fetch()
 m1 = [b for b in raw if B.gold_open(b[0])]
+print("DATA: %s" % ("real XAUUSD (Dukascopy)" if SRC == "duka" else "PAXG token (Binance)"))
 m5 = B.agg(m1, 5); m15 = B.agg(m1, 15)
 o5 = [b[0] for b in m5]; o15 = [b[0] for b in m15]
 rsi5 = B.rsi([b[4] for b in m5], 7)
@@ -177,6 +212,12 @@ def run(COST, START=1000.0, verbose=False):
     return bal, baskets, max_dd, max_dd_pct, month_end
 
 print("1-minute gold candles: %d, %s to %s" % (len(m1), utc(m1[0][0]).date(), utc(m1[-1][0]).date()))
+_dr = {}
+for b in m1:
+    k = b[0] // 86400; r = _dr.setdefault(k, [b[2], b[3]]); r[0] = max(r[0], b[2]); r[1] = min(r[1], b[3])
+print("price %.0f -> %.0f | avg m5 ATR $%.2f | avg daily range $%.1f | avg 1-min candle range $%.2f" % (
+    m1[0][4], m1[-1][4], sum(atr5[200:]) / len(atr5[200:]), sum(h - l for h, l in _dr.values()) / len(_dr),
+    sum(b[2] - b[3] for b in m1) / len(m1)))
 for COST in (0.30, 0.15):
     bal, bk, mdd, mddp, me = run(COST)
     wins = [b for b in bk if b["pnl"] > 0]; losses = [b for b in bk if b["pnl"] <= 0]

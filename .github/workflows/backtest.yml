@@ -1,4 +1,4 @@
-name: GoldBasketScalper 6-month test
+name: Big strategy search (gold + BTC)
 
 on:
   push:
@@ -8,12 +8,16 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        sym: [gold, btc]
     steps:
       - uses: actions/checkout@v4
       - name: Backtest
-        run: pip install -q websockets && cd backtest && python3 bt12.py
+        run: pip install -q websockets numpy && cd backtest && SYM=${{ matrix.sym }} python3 bt13.py
       - uses: actions/upload-artifact@v4
         with:
-          name: backtest-results
-          path: backtest/*.py
+          name: survivors-${{ matrix.sym }}
+          path: backtest/survivors_*.json

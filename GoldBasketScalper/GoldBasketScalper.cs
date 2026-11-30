@@ -437,7 +437,7 @@ namespace cAlgo.Robots
         private bool OpenTrade(int dir, double units, string tag)
         {
             var type = dir > 0 ? TradeType.Buy : TradeType.Sell;
-            var r = ExecuteMarketOrder(type, SymbolName, units, BotLabel, null, null, BotLabel + " " + tag);
+            var r = ExecuteMarketOrder(type, SymbolName, units, BotLabel, (double?)null, (double?)null, BotLabel + " " + tag);
             if (!r.IsSuccessful)
             {
                 Print("Open failed ({0}, {1} units): {2}", tag, units, r.Error);

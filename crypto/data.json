@@ -1,57 +1,85 @@
 {
  "spot": {
-  "cash": 436.42884118014496,
+  "cash": 386.37884118014495,
   "positions": [
    {
     "symbol": "ZROUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 1.1135564999999998,
-    "last": 1.109,
+    "last": 1.13,
     "peak": 1.156,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1795969722,
-    "checked": 1795992300000,
+    "checked": 1796011200000,
+    "misses": 0
+   },
+   {
+    "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.44642309999999996,
+    "last": 0.4462,
+    "peak": 0.44642309999999996,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1796011413,
+    "checked": 1796011200000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 420.34939982385896,
+  "cash": 416.41377482385894,
   "positions": [
-   {
-    "symbol": "INITUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.09200598,
-    "last": 0.09168,
-    "peak": 0.09611,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1795969722,
-    "checked": 1795992300000,
-    "misses": 0
-   },
    {
     "symbol": "ZROUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 1.1135564999999998,
-    "last": 1.109,
+    "last": 1.13,
     "peak": 1.156,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1795969722,
-    "checked": 1795992300000,
+    "checked": 1796011200000,
+    "misses": 0
+   },
+   {
+    "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.44642309999999996,
+    "last": 0.4462,
+    "peak": 0.44642309999999996,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1796011413,
+    "checked": 1796011200000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "INITUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1795969722,
+   "exit_time": 1796011413,
+   "entry": 0.09200598,
+   "exit": 0.0892011776997,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
   {
    "account": "spot",
    "symbol": "INITUSDT",
@@ -1161,36 +1189,47 @@
   [
    1795992589,
    955.62
+  ],
+  [
+   1796011413,
+   955.29
   ]
  ],
  "cooldown": {
-  "spot:INITUSDT": 1795992589
+  "spot:INITUSDT": 1795992589,
+  "fut:INITUSDT": 1796011413
  },
- "runs": 46,
+ "runs": 47,
  "summary": {
-  "updated": 1795992589,
+  "updated": 1796011413,
   "api_ok": true,
-  "coins": 92,
+  "coins": 94,
   "studied": 60,
-  "signals": [],
-  "mood": -1,
+  "signals": [
+   [
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    1,
+    "breakout"
+   ]
+  ],
+  "mood": 1,
   "paused": [
    "pullback"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 486.22,
-   "cash": 436.43,
+   "equity": 487.09,
+   "cash": 386.38,
    "trades": 26,
    "win_rate": 38.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 469.4,
-   "cash": 420.35,
-   "trades": 40,
-   "win_rate": 40.0
+   "equity": 468.2,
+   "cash": 416.41,
+   "trades": 41,
+   "win_rate": 39.0
   },
   "strategies": [
    [
@@ -1201,9 +1240,9 @@
    ],
    [
     "pullback",
-    15,
-    20,
-    -26.97
+    16,
+    19,
+    -30.91
    ],
    [
     "oversold bounce",

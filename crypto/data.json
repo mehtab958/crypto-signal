@@ -1,57 +1,55 @@
 {
  "spot": {
-  "cash": 434.80459118014494,
-  "positions": [
-   {
-    "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.44642309999999996,
-    "last": 0.4532,
-    "peak": 0.4613,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796011413,
-    "checked": 1796052600000,
-    "misses": 0
-   }
-  ]
+  "cash": 487.70475213731766,
+  "positions": []
  },
  "fut": {
-  "cash": 412.4781498238589,
-  "positions": [
-   {
-    "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.44642309999999996,
-    "last": 0.4532,
-    "peak": 0.4613,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796011413,
-    "checked": 1796052600000,
-    "misses": 0
-   },
-   {
-    "symbol": "UNIUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 4.547725,
-    "last": 4.55,
-    "peak": 4.547725,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796052737,
-    "checked": 1796052600000,
-    "misses": 0
-   }
-  ]
+  "cash": 465.9141772167907,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "UNIUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1796052737,
+   "exit_time": 1796104969,
+   "entry": 4.547725,
+   "exit": 4.686498828374999,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1796011413,
+   "exit_time": 1796104969,
+   "entry": 0.44642309999999996,
+   "exit": 0.4727635,
+   "stake": 25.0,
+   "pnl": 7.25,
+   "pnl_pct": 29.0,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "\u5e01\u5b89\u4eba\u751fUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1796011413,
+   "exit_time": 1796104969,
+   "entry": 0.44642309999999996,
+   "exit": 0.4727635,
+   "stake": 50.0,
+   "pnl": 2.85,
+   "pnl_pct": 5.7,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "ZROUSDT",
@@ -1211,55 +1209,49 @@
   [
    1796052737,
    949.88
+  ],
+  [
+   1796104969,
+   953.62
   ]
  ],
  "cooldown": {
-  "spot:ZROUSDT": 1796052737,
-  "fut:ZROUSDT": 1796052737
+  "spot:\u5e01\u5b89\u4eba\u751fUSDT": 1796104969,
+  "fut:\u5e01\u5b89\u4eba\u751fUSDT": 1796104969,
+  "fut:UNIUSDT": 1796104969
  },
- "runs": 48,
+ "runs": 49,
  "summary": {
-  "updated": 1796052737,
+  "updated": 1796104969,
   "api_ok": true,
-  "coins": 103,
+  "coins": 108,
   "studied": 60,
-  "signals": [
-   [
-    "EULUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "UNIUSDT",
-    -1,
-    "breakdown"
-   ]
-  ],
-  "mood": -1,
+  "signals": [],
+  "mood": 1,
   "paused": [
-   "pullback"
+   "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 485.56,
-   "cash": 434.8,
-   "trades": 27,
-   "win_rate": 37.0
+   "equity": 487.7,
+   "cash": 487.7,
+   "trades": 28,
+   "win_rate": 39.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 464.31,
-   "cash": 412.48,
-   "trades": 42,
-   "win_rate": 38.1
+   "equity": 465.91,
+   "cash": 465.91,
+   "trades": 44,
+   "win_rate": 38.6
   },
   "strategies": [
    [
     "breakout",
-    24,
-    54,
-    3.8
+    26,
+    58,
+    13.9
    ],
    [
     "pullback",
@@ -1275,9 +1267,9 @@
    ],
    [
     "breakdown",
-    10,
-    60,
-    3.87
+    11,
+    55,
+    -0.07
    ],
    [
     "overbought fade",

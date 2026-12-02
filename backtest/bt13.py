@@ -124,7 +124,7 @@ for tf in (1, 3, 5, 15):
                                 trend_ok = tok; e = ex
                             if (htf and not trend_ok) or (sess and not sok): continue
                             pnl, j = e[ci]; busy = int(T1[j]) + 60
-                            p = per[period(t)]; p[0] += 1; p[1] += pnl; p[2] += pnl > 0
+                            pnl = float(pnl); p = per[period(t)]; p[0] += 1; p[1] += pnl; p[2] += int(pnl > 0)
                             mk = U(t).strftime("%Y-%m"); mon[mk] = mon.get(mk, 0.0) + pnl
                             if not null: trades.append((t, int(T1[j]), pnl))
                         results[(tf, name, htf, sess, ks, R, null)] = dict(per=per, mon=mon, trades=trades)

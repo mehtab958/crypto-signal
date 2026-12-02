@@ -1,4 +1,4 @@
-name: Big strategy search (gold + BTC)
+name: GoldMaster + GoldWick 6-month test
 
 on:
   push:
@@ -8,16 +8,8 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        sym: [gold, btc]
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Backtest
-        run: pip install -q websockets numpy && cd backtest && SYM=${{ matrix.sym }} python3 bt13.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: survivors-${{ matrix.sym }}
-          path: backtest/survivors_*.json
+        run: pip install -q websockets && cd backtest && python3 bt14.py

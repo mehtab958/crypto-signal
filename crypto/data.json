@@ -1213,21 +1213,21 @@
   [
    1796104969,
    953.62
+  ],
+  [
+   1796177117,
+   953.62
   ]
  ],
- "cooldown": {
-  "spot:\u5e01\u5b89\u4eba\u751fUSDT": 1796104969,
-  "fut:\u5e01\u5b89\u4eba\u751fUSDT": 1796104969,
-  "fut:UNIUSDT": 1796104969
- },
- "runs": 49,
+ "cooldown": {},
+ "runs": 50,
  "summary": {
-  "updated": 1796104969,
+  "updated": 1796177117,
   "api_ok": true,
-  "coins": 108,
+  "coins": 106,
   "studied": 60,
   "signals": [],
-  "mood": 1,
+  "mood": -1,
   "paused": [
    "breakdown"
   ],

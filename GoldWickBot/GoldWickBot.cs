@@ -31,15 +31,15 @@ namespace cAlgo.Robots
             int hour = Server.Time.Hour;
             if (hour < 7 || hour > 20) return;
 
-            int i = 1; // last closed candle
+            int i = Bars.Count - 2; // last closed candle (Bars.X[i] counts from the oldest bar)
 
             // ===== BULLISH SHARP WICK =====
             if (IsBullishWick(i) && IsHighVolume(i))
             {
                 CancelOldOrders(TradeType.Buy);
 
-                double entry = Bars.HighPrices.Last(i) + Symbol.PipSize * 2;
-                double sl = Bars.LowPrices.Last(i) - Symbol.PipSize * 5;
+                double entry = Bars.HighPrices[i] + Symbol.PipSize * 2;
+                double sl = Bars.LowPrices[i] - Symbol.PipSize * 5;
                 double riskPips = (entry - sl) / Symbol.PipSize;
 
                 if (riskPips < 15) return;
@@ -49,7 +49,7 @@ namespace cAlgo.Robots
 
                 double tp = entry + riskPips * RR * Symbol.PipSize;
 
-                PlaceStopOrder(TradeType.Buy, SymbolName, volume, entry, Label, riskPips, riskPips * RR);   // SL/TP in pips from entry
+                PlaceStopOrder(TradeType.Buy, SymbolName, volume, entry, Label, riskPips, riskPips * RR);   // SL/TP in pips
                 Print("BUY stop at {0}, SL {1}, TP {2}", entry, sl, tp);
             }
 
@@ -58,8 +58,8 @@ namespace cAlgo.Robots
             {
                 CancelOldOrders(TradeType.Sell);
 
-                double entry = Bars.LowPrices.Last(i) - Symbol.PipSize * 2;
-                double sl = Bars.HighPrices.Last(i) + Symbol.PipSize * 5;
+                double entry = Bars.LowPrices[i] - Symbol.PipSize * 2;
+                double sl = Bars.HighPrices[i] + Symbol.PipSize * 5;
                 double riskPips = (sl - entry) / Symbol.PipSize;
 
                 if (riskPips < 15) return;
@@ -69,7 +69,7 @@ namespace cAlgo.Robots
 
                 double tp = entry - riskPips * RR * Symbol.PipSize;
 
-                PlaceStopOrder(TradeType.Sell, SymbolName, volume, entry, Label, riskPips, riskPips * RR);  // SL/TP in pips from entry
+                PlaceStopOrder(TradeType.Sell, SymbolName, volume, entry, Label, riskPips, riskPips * RR);   // SL/TP in pips
                 Print("SELL stop at {0}, SL {1}, TP {2}", entry, sl, tp);
             }
         }
@@ -77,10 +77,10 @@ namespace cAlgo.Robots
         // ==================== WICK LOGIC ====================
         private bool IsBullishWick(int i)
         {
-            double open = Bars.OpenPrices.Last(i);
-            double high = Bars.HighPrices.Last(i);
-            double low = Bars.LowPrices.Last(i);
-            double close = Bars.ClosePrices.Last(i);
+            double open = Bars.OpenPrices[i];
+            double high = Bars.HighPrices[i];
+            double low = Bars.LowPrices[i];
+            double close = Bars.ClosePrices[i];
 
             double body = Math.Abs(close - open);
             double range = high - low;
@@ -97,10 +97,10 @@ namespace cAlgo.Robots
 
         private bool IsBearishWick(int i)
         {
-            double open = Bars.OpenPrices.Last(i);
-            double high = Bars.HighPrices.Last(i);
-            double low = Bars.LowPrices.Last(i);
-            double close = Bars.ClosePrices.Last(i);
+            double open = Bars.OpenPrices[i];
+            double high = Bars.HighPrices[i];
+            double low = Bars.LowPrices[i];
+            double close = Bars.ClosePrices[i];
 
             double body = Math.Abs(close - open);
             double range = high - low;
@@ -118,11 +118,11 @@ namespace cAlgo.Robots
         // ==================== VSA VOLUME ====================
         private bool IsHighVolume(int i)
         {
-            double vol = Bars.TickVolumes.Last(i);
+            double vol = Bars.TickVolumes[i];
             double avg = 0;
 
             for (int j = 1; j <= 20; j++)
-                avg += Bars.TickVolumes.Last(i + j);
+                avg += Bars.TickVolumes[i - j];   // the 20 candles before it
 
             avg /= 20;
             return vol > avg * 1.6;

@@ -18,12 +18,26 @@ jobs:
         shell: pwsh
         run: |
           Invoke-WebRequest -Uri "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe" -OutFile mt5setup.exe
-          $p = Start-Process -FilePath .\mt5setup.exe -ArgumentList "/auto" -PassThru
+          Start-Process -FilePath .\mt5setup.exe -ArgumentList "/auto" | Out-Null
+          $mt = "C:\Program Files\MetaTrader 5"
           $deadline = (Get-Date).AddMinutes(12)
-          while ((Get-Date) -lt $deadline -and -not (Test-Path "C:\Program Files\MetaTrader 5\metaeditor64.exe")) { Start-Sleep -Seconds 10 }
-          Start-Sleep -Seconds 20
-          Get-Process | Where-Object { $_.Name -match "terminal64|mt5setup" } | Stop-Process -Force -ErrorAction SilentlyContinue
-          Get-ChildItem "C:\Program Files\MetaTrader 5" | Select-Object Name
+          while ((Get-Date) -lt $deadline -and -not (Test-Path "$mt\terminal64.exe")) { Start-Sleep -Seconds 10 }
+          # let the installer finish, then start the terminal in portable mode so it unpacks MQL5\Include next to it
+          $deadline = (Get-Date).AddMinutes(6)
+          while ((Get-Date) -lt $deadline -and (Get-Process mt5setup -ErrorAction SilentlyContinue)) { Start-Sleep -Seconds 5 }
+          Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Process -FilePath "$mt\terminal64.exe" -ArgumentList "/portable" | Out-Null
+          $deadline = (Get-Date).AddMinutes(6)
+          while ((Get-Date) -lt $deadline -and -not (Test-Path "$mt\MQL5\Include\Trade\Trade.mqh")) { Start-Sleep -Seconds 5 }
+          Start-Sleep -Seconds 10
+          Get-Process terminal64, mt5setup -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (-not (Test-Path "$mt\MQL5\Include\Trade\Trade.mqh")) {
+            $alt = Get-ChildItem "$env:APPDATA\MetaQuotes\Terminal" -Recurse -Filter Trade.mqh -ErrorAction SilentlyContinue | Select-Object -First 1
+            Write-Output "Trade.mqh elsewhere: $($alt.FullName)"
+            if ($alt) { Copy-Item -Recurse -Force (Split-Path (Split-Path $alt.FullName)) "$mt\MQL5\" }
+          }
+          Get-ChildItem "$mt" | Select-Object Name
+          Test-Path "$mt\MQL5\Include\Trade\Trade.mqh"
       - name: Compile
         shell: pwsh
         run: |

@@ -1,11 +1,69 @@
 {
  "spot": {
-  "cash": 487.70475213731766,
-  "positions": []
+  "cash": 387.60475213731763,
+  "positions": [
+   {
+    "symbol": "ADAUSDT",
+    "dir": 1,
+    "strategy": "oversold bounce",
+    "entry": 0.14377184999999998,
+    "last": 0.1437,
+    "peak": 0.14377184999999998,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1796258059,
+    "checked": 1796257800000,
+    "misses": 0
+   },
+   {
+    "symbol": "AAVEUSDT",
+    "dir": 1,
+    "strategy": "oversold bounce",
+    "entry": 94.877415,
+    "last": 94.83,
+    "peak": 94.877415,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1796258059,
+    "checked": 1796257800000,
+    "misses": 0
+   }
+  ]
  },
  "fut": {
-  "cash": 465.9141772167907,
-  "positions": []
+  "cash": 415.7891772167907,
+  "positions": [
+   {
+    "symbol": "ADAUSDT",
+    "dir": 1,
+    "strategy": "oversold bounce",
+    "entry": 0.14377184999999998,
+    "last": 0.1437,
+    "peak": 0.14377184999999998,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1796258059,
+    "checked": 1796257800000,
+    "misses": 0
+   },
+   {
+    "symbol": "AAVEUSDT",
+    "dir": 1,
+    "strategy": "oversold bounce",
+    "entry": 94.877415,
+    "last": 94.83,
+    "peak": 94.877415,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1796258059,
+    "checked": 1796257800000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -1217,32 +1275,65 @@
   [
    1796177117,
    953.62
+  ],
+  [
+   1796258059,
+   953.22
   ]
  ],
  "cooldown": {},
- "runs": 50,
+ "runs": 51,
  "summary": {
-  "updated": 1796177117,
+  "updated": 1796258059,
   "api_ok": true,
-  "coins": 106,
+  "coins": 101,
   "studied": 60,
-  "signals": [],
-  "mood": -1,
-  "paused": [
-   "breakdown"
+  "signals": [
+   [
+    "PNUTUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "ADAUSDT",
+    1,
+    "oversold bounce"
+   ],
+   [
+    "MUBARAKUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "MRVLBUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "AAVEUSDT",
+    1,
+    "oversold bounce"
+   ],
+   [
+    "ETHFIUSDT",
+    1,
+    "pullback"
+   ]
   ],
+  "mood": -1,
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 487.7,
-   "cash": 487.7,
+   "equity": 487.55,
+   "cash": 387.6,
    "trades": 28,
    "win_rate": 39.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 465.91,
-   "cash": 465.91,
+   "equity": 465.66,
+   "cash": 415.79,
    "trades": 44,
    "win_rate": 38.6
   },

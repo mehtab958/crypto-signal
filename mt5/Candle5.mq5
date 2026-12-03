@@ -1,15 +1,18 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v2 - DEMO ONLY                                      |
-//| Every new candle (1 minute by default) it opens several trades.  |
-//| All open trades close together at the total profit target or at |
-//| the total stop. Optional: recovery trades, doubling the lots     |
-//| after a stopped basket, bigger lots and target on confirmed      |
-//| trades. It refuses to run on a real account.                     |
+//| Candle5.mq5  v3 - DEMO ONLY                                      |
+//| Every new candle (1 minute by default) it opens 5 trades.        |
+//| All open trades close together when their total profit reaches  |
+//| the target, or their total loss reaches the stop.                |
+//| While the target has not been hit, each new candle's trades use  |
+//| a slightly bigger lot (0.01, 0.02, ... up to the max lot), and   |
+//| after the basket closes it goes back to the starting lot.        |
+//| No doubling after losses, no recovery trades.                    |
+//| It refuses to run on a real account.                             |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "2.00"
-#property description "DEMO ONLY. Opens trades on every new candle and closes them all at a total profit target or stop."
-#property description "Recovery trades, doubling after a loss and bigger lots on confirmed trades can each be switched off."
+#property version   "3.00"
+#property description "DEMO ONLY. 5 trades every candle; closes them all at the total profit target or total stop."
+#property description "While the target is not hit, each new candle uses a slightly bigger lot (up to a max), then resets."
 
 #include <Trade\Trade.mqh>
 
@@ -23,59 +26,28 @@ enum ENUM_DIR
 input group "Every candle"
 input ENUM_TIMEFRAMES InpTf              = PERIOD_M1; // Candle timeframe
 input int             InpTradesPerCandle = 5;         // Trades per candle
-input double          InpLots            = 0.01;      // Starting lots per trade
 input ENUM_DIR        InpDir             = DIR_LAST;  // Which way to trade
-input int             InpMaxOpen         = 25;        // Max candle trades open (recovery trades not counted)
+input int             InpMaxOpen         = 25;        // Max open trades
 input double          InpMaxSpreadMoney  = 0.50;      // Skip a candle if the spread per 0.01 lot costs more than this
 
+input group "Lots"
+input double          InpLots            = 0.01;      // Starting lots per trade
+input double          InpLotStep         = 0.01;      // Add this to the lot on each new candle while the target is not hit (0 = off)
+input double          InpMaxLots         = 0.05;      // Max lots per trade
+
 input group "Close all"
-input double          InpTargetMoney     = 1.0;       // Close ALL at this total profit (+ loss being recovered)
-input double          InpStopMoney       = 15.0;      // Close ALL at this total loss (x lot multiplier)
+input double          InpTargetMoney     = 1.0;       // Close ALL at this total profit
+input double          InpStopMoney       = 15.0;      // Close ALL at this total loss
 
-input group "Recovery trades"
-input double          InpRecoveryStep    = 5.0;       // Add a recovery trade each time the loss grows by this (x lot multiplier)
-input int             InpMaxRecovery     = 2;         // Max recovery trades per basket (0 = off)
-input double          InpRecoveryFactor  = 2.0;       // Recovery trade size = net open lots x this
-
-input group "Double after a loss"
-input bool            InpDoubleAfterLoss = true;      // Double the lots after a stopped basket, and win back its loss
-input int             InpMaxDoublings    = 4;         // Max doublings in a row (0.01 -> 0.16), then reset and take the loss
-
-input group "Confirmed trades"
-input bool            InpConfirmBoost    = true;      // Bigger lots when the basket is in profit and the candle agrees
-input int             InpMaxBoost        = 2;         // Max boost steps (1 = x2, 2 = x4)
-
-input long            InpMagic           = 515151;    // Magic number (recovery trades use this + 1)
+input long            InpMagic           = 515151;    // Magic number
 
 CTrade   trade;
 datetime g_lastBar = 0;
 int      g_ema = INVALID_HANDLE;
 bool     g_flip = false;
-int      g_won = 0, g_lost = 0, g_gaveUp = 0;
+int      g_won = 0, g_lost = 0;
 double   g_net = 0;
-// basket state (saved in terminal global variables so a restart keeps it)
-int      g_level = 0;      // doublings after losses
-double   g_debt = 0;       // loss being won back
-int      g_rec = 0;        // recovery trades in this basket
-int      g_streak = 0;     // confirmed candles in a row
-int      g_bboost = 1;     // biggest boost used in this basket (target is multiplied by it)
-
-string GVN(string k) { return "C5_" + IntegerToString(InpMagic) + "_" + k; }
-void Save()
-  {
-   GlobalVariableSet(GVN("level"), g_level); GlobalVariableSet(GVN("debt"), g_debt);
-   GlobalVariableSet(GVN("rec"), g_rec); GlobalVariableSet(GVN("streak"), g_streak); GlobalVariableSet(GVN("bboost"), g_bboost);
-  }
-void Load()
-  {
-   if(GlobalVariableCheck(GVN("level")))  g_level  = (int)GlobalVariableGet(GVN("level"));
-   if(GlobalVariableCheck(GVN("debt")))   g_debt   = GlobalVariableGet(GVN("debt"));
-   if(GlobalVariableCheck(GVN("rec")))    g_rec    = (int)GlobalVariableGet(GVN("rec"));
-   if(GlobalVariableCheck(GVN("streak"))) g_streak = (int)GlobalVariableGet(GVN("streak"));
-   if(GlobalVariableCheck(GVN("bboost"))) g_bboost = MathMax(1, (int)GlobalVariableGet(GVN("bboost")));
-  }
-
-double Mult() { return InpDoubleAfterLoss ? MathPow(2.0, g_level) : 1.0; }
+int      g_candles = 0;    // candles that added trades to the open basket
 
 int OnInit()
   {
@@ -88,14 +60,16 @@ int OnInit()
    if((ENUM_ACCOUNT_MARGIN_MODE)AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
       Print("Candle5 WARNING: not a hedging account, trades will merge into one position.");
    g_ema = iMA(_Symbol, InpTf, 50, 0, MODE_EMA, PRICE_CLOSE);
+   trade.SetExpertMagicNumber(InpMagic);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(50);
-   Load();
    g_lastBar = iTime(_Symbol, InpTf, 0);
+   int n; double dummy;
+   if(Basket(n, dummy) != 0 || n > 0) g_candles = 1;  // a basket from before a restart: continue one step up
    EventSetTimer(1);
-   Print("Candle5 v2 started on ", _Symbol, " ", EnumToString(InpTf), ": ", InpTradesPerCandle, " x ", DoubleToString(InpLots, 2),
-         " lots per candle, close all at +", DoubleToString(InpTargetMoney, 2), " / -", DoubleToString(InpStopMoney, 2),
-         ", recovery ", InpMaxRecovery, ", doubling ", InpDoubleAfterLoss ? "on" : "off", ", confirmed boost ", InpConfirmBoost ? "on" : "off");
+   Print("Candle5 v3 started on ", _Symbol, " ", EnumToString(InpTf), ": ", InpTradesPerCandle, " trades per candle, lots ",
+         DoubleToString(InpLots, 2), " +", DoubleToString(InpLotStep, 2), " per candle up to ", DoubleToString(InpMaxLots, 2),
+         ", close all at +", DoubleToString(InpTargetMoney, 2), " / -", DoubleToString(InpStopMoney, 2));
    return INIT_SUCCEEDED;
   }
 
@@ -108,32 +82,18 @@ void OnDeinit(const int reason)
 
 bool Mine(ulong t)
   {
-   if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) return false;
-   long m = PositionGetInteger(POSITION_MAGIC);
-   return m == InpMagic || m == InpMagic + 1;
+   return t != 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic;
   }
 
-int CandleTrades()
+double Basket(int &n, double &lots)
   {
-   int c = 0;
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
-     {
-      ulong t = PositionGetTicket(i);
-      if(Mine(t) && PositionGetInteger(POSITION_MAGIC) == InpMagic) c++;
-     }
-   return c;
-  }
-
-double Basket(int &n, double &netLots)
-  {
-   double p = 0; n = 0; netLots = 0;
+   double p = 0; n = 0; lots = 0;
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong t = PositionGetTicket(i);
       if(!Mine(t)) continue;
       p += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
-      double v = PositionGetDouble(POSITION_VOLUME);
-      netLots += PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? v : -v;
+      lots += PositionGetDouble(POSITION_VOLUME);
       n++;
      }
    return p;
@@ -157,50 +117,18 @@ void CloseAll(string why, double total)
       if(Mine(t)) trade.PositionClose(t);
      }
    g_net += total;
-   if(total > 0)
-     {
-      g_won++; g_debt = 0; g_level = 0;
-     }
-   else
-     {
-      g_lost++;
-      if(InpDoubleAfterLoss)
-        {
-         g_debt += -total; g_level++;
-         if(g_level > InpMaxDoublings)
-           {
-            Print("Candle5: lost after ", InpMaxDoublings, " doublings, resetting to the starting lots and taking the loss");
-            g_level = 0; g_debt = 0; g_gaveUp++;
-           }
-        }
-     }
-   g_rec = 0; g_streak = 0; g_bboost = 1;
-   Save();
-   Print("Candle5: ", why, ", closed all at ", DoubleToString(total, 2), ". Next lots x", DoubleToString(Mult(), 0),
-         g_debt > 0 ? ", winning back " + DoubleToString(g_debt, 2) : "");
+   if(total > 0) g_won++; else g_lost++;
+   g_candles = 0;
+   Print("Candle5: ", why, ", closed all at ", DoubleToString(total, 2), ". Next candle starts again at ", DoubleToString(InpLots, 2), " lots");
   }
 
 void CheckBasket()
   {
-   int n; double netLots;
-   double p = Basket(n, netLots);
-   if(n == 0) return;
-   double m = Mult();
-   double target = (InpTargetMoney + g_debt) * g_bboost;
-   double stop = InpStopMoney * m;
-   if(p >= target) { CloseAll("target reached", p); return; }
-   if(stop > 0 && p <= -stop) { CloseAll("STOP reached", p); return; }
-   if(InpMaxRecovery > 0 && g_rec < InpMaxRecovery && p <= -(g_rec + 1) * InpRecoveryStep * m)
-     {
-      if(MathAbs(netLots) < SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN)) { g_rec++; Save(); return; }
-      int dir = netLots > 0 ? -1 : 1;                 // against the losing side, the way price is moving
-      double vol = NormLots(MathAbs(netLots) * InpRecoveryFactor);
-      trade.SetExpertMagicNumber(InpMagic + 1);
-      bool r = dir > 0 ? trade.Buy(vol, _Symbol, 0, 0, 0, "Candle5 recovery") : trade.Sell(vol, _Symbol, 0, 0, 0, "Candle5 recovery");
-      g_rec++; Save();
-      Print("Candle5: loss ", DoubleToString(p, 2), ", recovery ", g_rec, ": ", dir > 0 ? "BUY " : "SELL ", DoubleToString(vol, 2), " lots",
-            r ? "" : " FAILED: " + trade.ResultRetcodeDescription());
-     }
+   int n; double lots;
+   double p = Basket(n, lots);
+   if(n == 0) { g_candles = 0; return; }
+   if(p >= InpTargetMoney) { CloseAll("target reached", p); return; }
+   if(InpStopMoney > 0 && p <= -InpStopMoney) CloseAll("STOP reached", p);
   }
 
 int Direction()
@@ -224,9 +152,10 @@ void OnTick()
    if(t0 == 0 || t0 == g_lastBar) return;
    g_lastBar = t0;
 
-   int room = InpMaxOpen - CandleTrades();
+   int n; double openLots;
+   Basket(n, openLots);
+   int room = InpMaxOpen - n;
    if(room <= 0) return;
-   int k = MathMin(InpTradesPerCandle, room);
    double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE), ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0 || ts <= 0) return;
    double spread001 = (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)) * tv / ts * 0.01;
@@ -234,19 +163,10 @@ void OnTick()
    int dir = Direction();
    if(dir == 0) return;
 
-   // confirmed: the basket is in profit and this candle agrees with its net direction
-   int n; double netLots;
-   double p = Basket(n, netLots);
-   if(InpConfirmBoost && n > 0 && p > 0 && netLots != 0 && dir == (netLots > 0 ? 1 : -1))
-      g_streak = MathMin(g_streak + 1, InpMaxBoost);
-   else
-      g_streak = 0;
-   int boost = (int)MathPow(2.0, g_streak);
-   if(boost > g_bboost) g_bboost = boost;
-   Save();
-
-   double lots = NormLots(InpLots * Mult() * boost);
-   trade.SetExpertMagicNumber(InpMagic);
+   // target not hit yet on the open basket: this candle's trades are one step bigger
+   if(n == 0) g_candles = 0;
+   double lots = NormLots(MathMin(InpLots + InpLotStep * g_candles, InpMaxLots));
+   int k = MathMin(InpTradesPerCandle, room);
    int ok = 0;
    for(int i = 0; i < k; i++)
      {
@@ -255,21 +175,23 @@ void OnTick()
       if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL || rc == TRADE_RETCODE_PLACED)) ok++;
       else { Print("Candle5: order failed: ", rc, " ", trade.ResultRetcodeDescription()); break; }
      }
-   if(ok > 0 && boost > 1) Print("Candle5: confirmed, ", ok, " x ", DoubleToString(lots, 2), " lots (boost x", boost, ")");
+   if(ok > 0)
+     {
+      g_candles++;
+      Print("Candle5: ", ok, " x ", dir > 0 ? "BUY " : "SELL ", DoubleToString(lots, 2), " lots", n > 0 ? " (target not hit yet, lot stepped up)" : "");
+     }
   }
 
 void OnTimer()
   {
    CheckBasket();
-   int n; double netLots;
-   double p = Basket(n, netLots);
-   double m = Mult();
-   Comment("Candle5 v2 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "\n",
-           "Open: ", n, " trades, net lots ", DoubleToString(netLots, 2), ", profit ", DoubleToString(p, 2), "\n",
-           "Close all at +", DoubleToString((InpTargetMoney + g_debt) * g_bboost, 2), " / -", DoubleToString(InpStopMoney * m, 2),
-           "   recovery trades ", g_rec, "/", InpMaxRecovery, "\n",
-           "Lots now x", DoubleToString(m, 0), g_bboost > 1 ? StringFormat(" (boost x%d in this basket)", g_bboost) : "",
-           g_debt > 0 ? "   winning back " + DoubleToString(g_debt, 2) : "", "\n",
-           "Since start: ", g_won, " baskets won, ", g_lost, " lost, ", g_gaveUp, " full doubling losses, net ", DoubleToString(g_net, 2));
+   int n; double lots;
+   double p = Basket(n, lots);
+   double nextLots = MathMin(InpLots + InpLotStep * (n > 0 ? g_candles : 0), InpMaxLots);
+   Comment("Candle5 v3 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "   close all at +", DoubleToString(InpTargetMoney, 2),
+           " / -", DoubleToString(InpStopMoney, 2), "\n",
+           "Open: ", n, " trades, ", DoubleToString(lots, 2), " lots, profit ", DoubleToString(p, 2), "   next candle: ",
+           DoubleToString(nextLots, 2), " lots\n",
+           "Since start: ", g_won, " baskets won, ", g_lost, " stopped, net ", DoubleToString(g_net, 2));
   }
 //+------------------------------------------------------------------+

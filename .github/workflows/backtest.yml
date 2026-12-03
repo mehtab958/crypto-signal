@@ -1,4 +1,4 @@
-name: Candle5 45-day gold test
+name: Candle5 basket 45-day gold test
 
 on:
   push:
@@ -12,4 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Backtest
-        run: pip install -q websockets && cd backtest && python3 bt16.py
+        run: pip install -q websockets && cd backtest && python3 bt17.py

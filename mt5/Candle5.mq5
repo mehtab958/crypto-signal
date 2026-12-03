@@ -1,13 +1,14 @@
 //+------------------------------------------------------------------+
 //| Candle5.mq5 - DEMO ONLY                                          |
-//| Every new candle (5 minutes by default) it opens several small   |
-//| trades; each closes at a fixed $ profit or a fixed $ loss.       |
+//| Every new candle (1 minute by default) it opens several small    |
+//| trades. All open trades close together when their combined       |
+//| profit reaches the target, or their combined loss the stop.      |
 //| It refuses to run on a real account. Spread is paid on every     |
 //| trade, so watch the Net line: it is the honest score.            |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
 #property version   "1.00"
-#property description "DEMO ONLY. Opens several trades on every new candle, each closing at a fixed profit or loss."
+#property description "DEMO ONLY. Opens several trades on every new candle; closes them all when the total profit reaches the target."
 #property description "Refuses to run on a real account."
 
 #include <Trade\Trade.mqh>
@@ -19,11 +20,11 @@ enum ENUM_DIR
    DIR_BOTH  = 2  // Both ways (buys and sells)
   };
 
-input ENUM_TIMEFRAMES InpTf             = PERIOD_M5; // Candle timeframe
+input ENUM_TIMEFRAMES InpTf             = PERIOD_M1; // Candle timeframe
 input int             InpTradesPerCandle = 5;        // Trades per candle
 input double          InpLots           = 0.01;      // Lots per trade
-input double          InpTargetMoney    = 1.0;       // Close each trade at this profit (account currency)
-input double          InpStopMoney      = 2.0;       // Close each trade at this loss (account currency)
+input double          InpTargetMoney    = 1.0;       // Close ALL when total profit reaches (account currency)
+input double          InpStopMoney      = 10.0;      // Close ALL when total loss reaches (account currency)
 input ENUM_DIR        InpDir            = DIR_LAST;  // Which way to trade
 input int             InpMaxOpen        = 25;        // Max open trades
 input double          InpMaxSpreadMoney = 0.50;      // Skip a candle if the spread per trade costs more than this
@@ -33,6 +34,8 @@ CTrade   trade;
 datetime g_lastBar = 0;
 int      g_ema = INVALID_HANDLE;
 bool     g_flip = false;
+int      g_won = 0, g_lost = 0;
+double   g_net = 0;
 
 int OnInit()
   {
@@ -51,7 +54,7 @@ int OnInit()
    g_lastBar = iTime(_Symbol, InpTf, 0);           // start with the next new candle
    EventSetTimer(2);
    Print("Candle5 started on ", _Symbol, " ", EnumToString(InpTf), ": ", InpTradesPerCandle, " x ", DoubleToString(InpLots, 2),
-         " lots per candle, target ", DoubleToString(InpTargetMoney, 2), ", stop ", DoubleToString(InpStopMoney, 2));
+         " lots per candle, close all at total +", DoubleToString(InpTargetMoney, 2), " or -", DoubleToString(InpStopMoney, 2));
    return INIT_SUCCEEDED;
   }
 
@@ -87,8 +90,45 @@ int Direction()
    return c > o ? 1 : (c < o ? -1 : 0);
   }
 
+double BasketProfit(int &n)
+  {
+   double p = 0; n = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong t = PositionGetTicket(i);
+      if(t == 0 || PositionGetInteger(POSITION_MAGIC) != InpMagic || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
+      p += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+      n++;
+     }
+   return p;
+  }
+
+void CloseAll(string why, double total)
+  {
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong t = PositionGetTicket(i);
+      if(t == 0 || PositionGetInteger(POSITION_MAGIC) != InpMagic || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
+      trade.PositionClose(t);
+     }
+   if(total > 0) g_won++; else g_lost++;
+   g_net += total;
+   Print("Candle5: ", why, ", closed all at ", DoubleToString(total, 2));
+  }
+
+bool CheckBasket()
+  {
+   int n;
+   double p = BasketProfit(n);
+   if(n == 0) return false;
+   if(p >= InpTargetMoney) { CloseAll("target reached", p); return true; }
+   if(InpStopMoney > 0 && p <= -InpStopMoney) { CloseAll("STOP reached", p); return true; }
+   return false;
+  }
+
 void OnTick()
   {
+   CheckBasket();
    datetime t0 = iTime(_Symbol, InpTf, 0);
    if(t0 == 0 || t0 == g_lastBar) return;
    g_lastBar = t0;
@@ -110,18 +150,11 @@ void OnTick()
      }
    int dir = Direction();
    if(dir == 0) return;
-   double tpDist = InpTargetMoney / perPrice, slDist = InpStopMoney / perPrice;
-   int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
-   double point = SymbolInfoDouble(_Symbol, SYMBOL_POINT);
-   long lvl = SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL);
-   if(MathMin(tpDist, slDist) < lvl * point) { Print("Candle5: target/stop closer than the broker allows"); return; }
 
    int ok = 0;
    for(int k = 0; k < n; k++)
      {
-      double price = dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
-      double sl = NormalizeDouble(price - dir * slDist, digits), tp = NormalizeDouble(price + dir * tpDist, digits);
-      bool r = dir > 0 ? trade.Buy(InpLots, _Symbol, 0, sl, tp, "Candle5") : trade.Sell(InpLots, _Symbol, 0, sl, tp, "Candle5");
+      bool r = dir > 0 ? trade.Buy(InpLots, _Symbol, 0, 0, 0, "Candle5") : trade.Sell(InpLots, _Symbol, 0, 0, 0, "Candle5");
       uint rc = trade.ResultRetcode();
       if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL || rc == TRADE_RETCODE_PLACED)) ok++;
       else { Print("Candle5: order failed: ", rc, " ", trade.ResultRetcodeDescription()); break; }
@@ -131,6 +164,7 @@ void OnTick()
 
 void OnTimer()
   {
+   CheckBasket();
    // today's score from closed deals
    MqlDateTime d; TimeToStruct(TimeCurrent(), d); d.hour = 0; d.min = 0; d.sec = 0;
    datetime from = StructToTime(d);
@@ -156,9 +190,10 @@ void OnTimer()
       open++; openP += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
      }
    int all = wins + losses;
-   Comment("Candle5 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "\n",
-           "Today: ", all, " closed, ", wins, " won / ", losses, " lost", all > 0 ? StringFormat(" (%d%% won)", (int)MathRound(100.0 * wins / all)) : "", "\n",
-           "Net today: ", DoubleToString(net, 2), "   Open: ", open, " trades, ", DoubleToString(openP, 2), "\n",
-           "Break-even needs ", (int)MathRound(100.0 * InpStopMoney / (InpStopMoney + InpTargetMoney)), "% won");
+   Comment("Candle5 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "   close all at +", DoubleToString(InpTargetMoney, 2),
+           " / -", DoubleToString(InpStopMoney, 2), "\n",
+           "Since start: ", g_won, " baskets won, ", g_lost, " lost, net ", DoubleToString(g_net, 2), "\n",
+           "Today: ", all, " trades closed, net ", DoubleToString(net, 2), "   Open: ", open, " trades, ", DoubleToString(openP, 2), "\n",
+           "One stop (-", DoubleToString(InpStopMoney, 2), ") needs ", (int)MathCeil(InpStopMoney / InpTargetMoney), " wins to repay");
   }
 //+------------------------------------------------------------------+

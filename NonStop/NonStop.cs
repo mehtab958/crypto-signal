@@ -34,7 +34,10 @@ namespace cAlgo.Robots
         [Parameter("Gold lots per trade", DefaultValue = 0.01, MinValue = 0.01, Step = 0.01, Group = "Size")]
         public double GoldLots { get; set; }
 
-        [Parameter("Max open trades (all setups)", DefaultValue = 20, MinValue = 1, Group = "Size")]
+        [Parameter("Trades per signal (stack)", DefaultValue = 8, MinValue = 1, MaxValue = 20, Group = "Size")]
+        public int StackCount { get; set; }
+
+        [Parameter("Max open signals (all setups)", DefaultValue = 10, MinValue = 1, Group = "Size")]
         public int MaxOpen { get; set; }
 
         [Parameter("Close a trade after (minutes)", DefaultValue = 240, MinValue = 5, Group = "Exits")]
@@ -93,7 +96,8 @@ namespace cAlgo.Robots
             if (UseBtc) AddMarket("btc", BtcName, BtcLots);
             if (UseGold) AddMarket("gold", GoldName, GoldLots);
             Timer.Start(TimeSpan.FromSeconds(20));
-            Print("NonStop started: {0} setups on {1}. Account {2}.", _setups.Count(s => _markets.Any(m => m.Key == s.Mkt)),
+            Print("NonStop started: stack {0} trades per signal. Account {1}.", StackCount, Account.IsLive ? "LIVE" : "demo");
+            Print("NonStop: {0} setups on {1}. Account {2}.", _setups.Count(s => _markets.Any(m => m.Key == s.Mkt)),
                   string.Join(" + ", _markets.Select(m => m.Sym.Name)), Account.IsLive ? "LIVE" : "demo");
         }
 
@@ -170,8 +174,9 @@ namespace cAlgo.Robots
         {
             var sym = m.Sym;
             var mine = Positions.FindAll(Label);
-            if (mine.Any(p => p.Comment == s.Id)) return;                     // one trade per setup at a time
-            if (mine.Length >= MaxOpen) { Print("{0}: skipped, {1} trades already open", s.Id, mine.Length); return; }
+            if (mine.Any(p => p.Comment == s.Id)) return;                     // one signal (stack) per setup at a time
+            int openSignals = mine.Select(p => p.Comment).Distinct().Count();
+            if (openSignals >= MaxOpen) { Print("{0}: skipped, {1} signals already open", s.Id, openSignals); return; }
             if (!sym.MarketHours.IsOpened()) return;
             if (DailyLossLimit > 0 && TodayNet() + mine.Sum(p => p.NetProfit) <= -DailyLossLimit)
             {
@@ -191,11 +196,17 @@ namespace cAlgo.Robots
             double slPips = Math.Round(stopDist / sym.PipSize, 1);
             double tpPips = Math.Round(slPips * s.Tgt, 1);
             var type = dir > 0 ? TradeType.Buy : TradeType.Sell;
-            var r = ExecuteMarketOrder(type, sym.Name, volume, Label, slPips, tpPips, s.Id);
-            if (r.IsSuccessful)
-                Print("{0}: {1} {2} lots, stop {3:0.00} away, target {4:0.00} away", s.Id, type, m.Lots, stopDist, stopDist * s.Tgt);
-            else
-                Print("{0}: order failed: {1}", s.Id, r.Error);
+            // the stack: identical trades, same stop and target, so they all close together
+            int ok = 0;
+            for (int k = 0; k < StackCount; k++)
+            {
+                var r = ExecuteMarketOrder(type, sym.Name, volume, Label, slPips, tpPips, s.Id);
+                if (r.IsSuccessful) ok++;
+                else { Print("{0}: order {1} of {2} failed: {3}", s.Id, k + 1, StackCount, r.Error); break; }
+            }
+            if (ok > 0)
+                Print("{0}: {1} x {2} {3} lots (total {4:0.00} lots), stop {5:0.00} away, target {6:0.00} away",
+                      s.Id, ok, type, m.Lots, ok * m.Lots, stopDist, stopDist * s.Tgt);
         }
 
         protected override void OnTimer()

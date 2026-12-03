@@ -1,0 +1,56 @@
+name: Compile MT5 Expert Advisors
+
+on:
+  push:
+    branches: [mt5]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MetaTrader 5
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe" -OutFile mt5setup.exe
+          $p = Start-Process -FilePath .\mt5setup.exe -ArgumentList "/auto" -PassThru
+          $deadline = (Get-Date).AddMinutes(12)
+          while ((Get-Date) -lt $deadline -and -not (Test-Path "C:\Program Files\MetaTrader 5\metaeditor64.exe")) { Start-Sleep -Seconds 10 }
+          Start-Sleep -Seconds 20
+          Get-Process | Where-Object { $_.Name -match "terminal64|mt5setup" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          Get-ChildItem "C:\Program Files\MetaTrader 5" | Select-Object Name
+      - name: Compile
+        shell: pwsh
+        run: |
+          $mt = "C:\Program Files\MetaTrader 5"
+          $src = "$mt\MQL5\Experts\NonStop"
+          New-Item -ItemType Directory -Force -Path $src | Out-Null
+          Copy-Item mt5\*.mq5 $src
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          foreach ($f in Get-ChildItem "$src\*.mq5") {
+            $log = "$src\$($f.BaseName).log"
+            $p = Start-Process -FilePath "$mt\metaeditor64.exe" -ArgumentList "/compile:`"$($f.FullName)`"", "/include:`"$mt\MQL5`"", "/log:`"$log`"" -Wait -PassThru
+            $text = Get-Content $log -Encoding Unicode -ErrorAction SilentlyContinue
+            if (-not $text) { $text = Get-Content $log -ErrorAction SilentlyContinue }
+            $text | Write-Output
+            Copy-Item $log out\ -ErrorAction SilentlyContinue
+            $ex5 = "$src\$($f.BaseName).ex5"
+            if (Test-Path $ex5) { Copy-Item $ex5 out\ } else { Write-Output "NO EX5 for $($f.Name)"; exit 1 }
+          }
+          Copy-Item mt5\*.mq5 out\
+          Get-ChildItem out | Select-Object Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mt5-build
+          path: out/*
+      - name: Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "mt5-${{ github.run_number }}" (Get-ChildItem out\*.ex5, out\*.mq5 | ForEach-Object { $_.FullName }) --target ${{ github.sha }} --title "MT5 Expert Advisors build ${{ github.run_number }}" --notes "Compiled with MetaEditor. Copy the .ex5 (or .mq5) into MT5: File > Open Data Folder > MQL5 > Experts."

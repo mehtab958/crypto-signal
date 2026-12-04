@@ -1,4 +1,4 @@
-name: 8 trades every 5 minutes +20/-15 on 6 months of gold
+name: Flat gold grid (Nexus style) on 6 months
 
 on:
   push:
@@ -13,9 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: gold-180
+          pattern: gold-part-*
+          merge-multiple: true
           path: backtest
           github-token: ${{ github.token }}
           run-id: 47331639327
-      - name: VSA search
-        run: cd backtest && ls -la gold180.json.gz && python3 bt32a.py && python3 bt32b.py
+      - name: Backtest
+        run: cd backtest && python3 bt33.py

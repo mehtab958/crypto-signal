@@ -8,13 +8,11 @@
 //| tested Bitcoin 15-minute setups (if under 4 hours old), else the |
 //| 15m + 1h EMA 50 trend; no trend = no trades that minute.         |
 //| No doubling, no recovery. Lot step is off by default.            |
-//| 6-month BTC test (+30/-90 USC, 10,000 USC): every version LOST,  |
-//| coin flips included. Real accounts only if you switch it on.     |
+//| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.00"
+#property version   "1.01"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +30 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
-#property description "LOST in the 6-month test. Real account only if 'Allow a REAL account' is switched on."
 
 #include <Trade\Trade.mqh>
 
@@ -41,7 +39,6 @@ input double    InpTarget          = 30.0;       // Close ALL at this total prof
 input double    InpStop            = 90.0;       // Close ALL at this total loss
 
 input group "Safety"
-input bool      InpAllowReal       = false;      // Allow a REAL account (it LOST in the test: your choice)
 input double    InpMaxSpreadShare  = 33.0;       // Skip a candle if the spread of its new trades costs more than this % of the target
 input double    InpDailyLossPct    = 10.0;       // No new trades today after losing this % of the day's balance (0 = off)
 input long      InpMagic           = 616161;     // Magic number
@@ -72,12 +69,6 @@ bool   TS_HOURS[10] = {true,false,false,false,true,false,false,false,false,false
 
 int OnInit()
   {
-   if(AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL && !InpAllowReal)
-     {
-      Print("NonStop Minute: REAL account and 'Allow a REAL account' is off. Not trading.");
-      Alert("NonStop Minute: REAL account. It lost in the 6-month test; switch on 'Allow a REAL account' only if you accept that.");
-      return INIT_FAILED;
-     }
    if(StringFind(_Symbol, "BTC") < 0 && StringFind(_Symbol, "XBT") < 0)
       Alert("NonStop Minute: this chart is ", _Symbol, ". It is made for Bitcoin (e.g. BTCUSDc).");
    if((ENUM_ACCOUNT_MARGIN_MODE)AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)

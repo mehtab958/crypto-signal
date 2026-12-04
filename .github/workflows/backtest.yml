@@ -1,4 +1,4 @@
-name: Candle5 v3 45-day gold test
+name: Candle5 v4 45-day gold test
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
           url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=gold-m1&per_page=1" --jq '.artifacts[0] | select(.expired==false) | select((now - (.created_at | fromdate)) < 86400) | .archive_download_url' || true)
           if [ -n "$url" ]; then gh api "$url" > g.zip && unzip -o g.zip -d backtest && echo "using cache"; else echo "no cache"; fi
       - name: Backtest
-        run: pip install -q websockets && cd backtest && python3 bt19.py
+        run: pip install -q websockets && cd backtest && python3 bt20.py
       - uses: actions/upload-artifact@v4
         with:
           name: gold-m1

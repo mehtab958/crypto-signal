@@ -18,4 +18,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: Backtest
-        run: pip install -q websockets && cd backtest && ls -la gold180.json.gz && python3 bt26dbg.py
+        run: pip install -q websockets && cd backtest && ls -la gold180.json.gz && python3 bt26.py

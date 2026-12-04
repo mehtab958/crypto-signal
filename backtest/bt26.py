@@ -10,7 +10,7 @@ def run(per=5, base=1, step=0, maxoz=5, tgt=3.0, stop=15.0, spread=0.20, cap=25,
     """Candle5 v3: every 1-minute candle (same way as the last candle) opens 5 trades. While the basket is open
     (target not hit yet) each new candle's trades are one step bigger: 0.01, 0.02, ... up to the max lot.
     Close ALL at total +1 or total -stop. 0.01 lot = 1 oz; every trade pays the spread."""
-    pos = []; k = 0; cand = 0; ema = [0.0]
+    pos = []; k = 0; cand = 0; ema = [0.0]; prev_t1 = None; prev_c1 = None
     won = lost = trades = 0; net = 0.0; peak = 0.0; dd = 0.0; worst = 0.0; low = start; blown = None
     last_bucket = None; cur = None; prev = None; days_net = {}; biggest_open = 0
     def P(p): return sum(oz * d * (p - e) - spread * oz for d, e, oz in pos)
@@ -55,6 +55,8 @@ def run(per=5, base=1, step=0, maxoz=5, tgt=3.0, stop=15.0, spread=0.20, cap=25,
         else:
             cur[1] = c
         before = net
+        if prev_c1 is not None and t - prev_t1 <= 120: segment(prev_c1, o, t)
+        prev_t1, prev_c1 = t, c
         path = (o, l, h, c) if c >= o else (o, h, l, c)
         for a2, b2 in zip(path, path[1:]): segment(a2, b2, t)
         key = U(t).strftime("%m-%d"); days_net[key] = days_net.get(key, 0.0) + (net - before)
@@ -62,6 +64,9 @@ def run(per=5, base=1, step=0, maxoz=5, tgt=3.0, stop=15.0, spread=0.20, cap=25,
     return dict(trades=trades, won=won, lost=lost, net=net, dd=dd, worst=worst, low=low, blown=blown, big=biggest_open,
                 up=sum(1 for x in days_net.values() if x > 0), days=td)
 
+gaps = sorted(abs(m1[i][1] - m1[i - 1][4]) for i in range(1, len(m1)) if m1[i][0] - m1[i - 1][0] <= 120)
+print("jump from one minute's close to the next minute's open: median $%.2f, 90%% $%.2f, 99%% $%.2f" % (
+    gaps[len(gaps) // 2], gaps[int(len(gaps) * .9)], gaps[int(len(gaps) * .99)]))
 print("Start $10,000. 0.01 lot = 1 oz. Spread $0.20 per 0.01 lot per trade unless noted. 6 months of real gold.")
 for name, args in (("5-min candle, 5 trades, +$3 / -$15", {}),
                    ("5-min, 1 trade per candle, +$3 / -$15", dict(per=1, cap=5)),

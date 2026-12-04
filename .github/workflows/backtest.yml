@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - run: pip install numpy
       - name: Backtest
         run: cd backtest && python3 bt36.py
       - uses: actions/upload-artifact@v4

@@ -7,8 +7,11 @@
 //|   - VSA: no supply/demand, stopping volume, upthrust/spring, test|
 //|   - Raja Banks Malaysian SnR: fresh A/V level rejection, RBS/SBR |
 //|   - SMC + VSA confirmation                                       |
-//| Every setup was tested on 6 months of Bitcoin 1-minute prices;   |
-//| each family switch uses that family's best BTC setup.            |
+//| Every family was tested on 6 months of Bitcoin 1-minute prices.  |
+//| ON by default: classic, SMC and Raja Banks (their BTC setups made |
+//| money in 2 unseen months). MMC, VSA, SMC+VSA are in, but OFF:    |
+//| they lost on Bitcoin. Test, all 5 default setups together, 0.5%  |
+//| risk: about +17% in 6 months, worst dip about 15%.                |
 //| Exit: the setup's own stop and target (ATR based).               |
 //| Lots: risk % of balance per signal (works on cent accounts:      |
 //| the size comes from the symbol's own tick value).                |
@@ -28,19 +31,18 @@ enum ENUM_LOTMODE
    LOTS_FIXED = 1  // Fixed lots per trade
   };
 
-input group "Strategies (each family = its best setups on 6 months of Bitcoin)"
-input bool      InpClassic      = true;        // Classic v6 entries (pullback, engulfing, FVG, EMA cross ...)
-input bool      InpSmc          = true;        // SMC: order block, CHoCH, IDM
-input bool      InpMmc          = true;        // MMC: Asian range sweep and reclaim
-input bool      InpVsa          = true;        // VSA: no supply/demand, stopping volume, upthrust/spring, test
-input bool      InpRajaBanks    = true;        // Raja Banks Malaysian SnR: fresh level rejection, RBS/SBR
-input bool      InpSmcVsa       = true;        // SMC + VSA confirmation
-input bool      InpOnlyPassed   = true;        // Only setups that also made money in the 2 unseen test months
+input group "Strategies (Bitcoin-tested settings, 6 months of BTC)"
+input bool      InpClassic      = true;        // Classic v6: 15m stochastic (trend), 15m EMA cross, 15m pullback (made money)
+input bool      InpSmc          = true;        // SMC: 15m order block with trend, London+NY hours (made money)
+input bool      InpRajaBanks    = true;        // Raja Banks SnR: 15m RBS/SBR level retest with trend, London+NY (made money)
+input bool      InpMmc          = false;       // MMC: 15m Asian range sweep (LOST on BTC: 0 of 36 settings made money)
+input bool      InpVsa          = false;       // VSA: 15m upthrust/spring with trend (only 13 of 270 settings made money)
+input bool      InpSmcVsa       = false;       // SMC + VSA: 15m order block on a low-volume tap (lost in the last 2 months)
 input string    InpExtra        = "";          // More setups: minutes,strategy,trend,LNhours,stopATR,target;...
 
 input group "Trade size"
 input ENUM_LOTMODE InpLotMode   = LOTS_RISK;   // How to size trades
-input double    InpRiskPct      = 1.0;         // Risk per signal, % of balance (all trades together, at the stop)
+input double    InpRiskPct      = 0.5;         // Risk per signal, % of balance (all trades together, at the stop)
 input int       InpTrades       = 3;           // Trades per signal
 input double    InpLots         = 0.01;        // Fixed lots per trade (only when "Fixed lots" is chosen)
 
@@ -107,25 +109,25 @@ void AddSetup(int m, string strat, bool trend, bool hours, double stop, double t
    nS++;
   }
 
-// a setup from the Bitcoin test: family switch, minutes, strategy, trend filter, London+NY hours, stop ATR, target x stop,
-// made money in the 2 unseen months (P3)
-void Tested(bool family, int m, string strat, bool trend, bool hours, double stop, double tgt, bool passed)
+// Bitcoin setups from the 6-month test (minutes, strategy, 15m+1h trend filter, London+NY hours only, stop ATR, target x stop)
+void Fam(bool on, int m, string strat, bool trend, bool hours, double stop, double tgt, bool proven)
   {
-   if(!family) return;
-   if(InpOnlyPassed && !passed) return;
-   AddSetup(m, strat, trend, hours, stop, tgt, passed);
+   if(on) AddSetup(m, strat, trend, hours, stop, tgt, proven);
   }
 
 void AddTestedSetups()
   {
-   Tested(InpClassic,   15, "pullback",  false, true,  2.0, 2.0, true);
-   Tested(InpSmc,       15, "smc_choch", true,  false, 2.0, 2.0, true);
-   Tested(InpMmc,       15, "mmc_asia",  false, false, 2.0, 2.0, true);
-   Tested(InpVsa,        5, "vsa_sv",    false, false, 2.0, 2.0, true);
-   Tested(InpRajaBanks, 15, "msnr_rej",  false, false, 2.0, 2.0, true);
-   Tested(InpSmcVsa,    15, "choch+vsa", false, false, 2.0, 2.0, true);
+   // chosen on Jun-Oct, then made money in the unseen Oct-Dec months
+   Fam(InpClassic,   15, "stoch",     true,  false, 2.0, 2.0, true);
+   Fam(InpClassic,   15, "cross",     false, false, 2.0, 1.0, true);
+   Fam(InpRajaBanks, 15, "msnr_rbs",  true,  true,  1.0, 1.5, true);
+   Fam(InpSmc,       15, "smc_ob",    true,  true,  2.0, 1.0, true);
+   Fam(InpClassic,   15, "pullback",  false, false, 2.0, 2.0, true);
+   // best settings found for these families, but they did not hold up: off by default
+   Fam(InpMmc,       15, "mmc_asia",  false, false, 2.0, 1.5, false);
+   Fam(InpVsa,       15, "vsa_utsp",  true,  false, 2.0, 2.0, false);
+   Fam(InpSmcVsa,    15, "ob+lowvol", true,  true,  2.0, 1.0, false);
   }
-
 
 int OnInit()
   {
@@ -288,7 +290,7 @@ void OpenBasket(int s, int dir)
       g_openId = sId[s]; g_basketOpenTime = TimeCurrent(); g_hadBasket = true;
       g_last = StringFormat("%s: %s %d x %s, stop %.2f away, target %.2f away", sId[s], dir > 0 ? "BUY" : "SELL", ok,
                             DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), stopDist, stopDist * tgtMult);
-      Print("Candle5 BTC: ", g_last, sTested[s] ? "" : "  (untested setup)");
+      Print("Candle5 BTC: ", g_last, sTested[s] ? "" : "  (setup that lost in the BTC test)");
      }
   }
 

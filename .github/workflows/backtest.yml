@@ -1,4 +1,4 @@
-name: Candle5 BTC follow-up (R results, MMC/VSA best setups)
+name: NonStop every-minute basket on BTC (cent, +30 / -90)
 
 on:
   push:
@@ -19,4 +19,4 @@ jobs:
           run-id: 47437251399
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt36r.py
+        run: cd backtest && python3 bt37.py

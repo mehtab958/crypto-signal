@@ -1281,21 +1281,26 @@
   [
    1796347853,
    942.5
+  ],
+  [
+   1796391353,
+   942.5
   ]
  ],
- "cooldown": {
-  "spot:ADAUSDT": 1796347853,
-  "spot:AAVEUSDT": 1796347853,
-  "fut:ADAUSDT": 1796347853,
-  "fut:AAVEUSDT": 1796347853
- },
- "runs": 52,
+ "cooldown": {},
+ "runs": 53,
  "summary": {
-  "updated": 1796347853,
+  "updated": 1796391353,
   "api_ok": true,
-  "coins": 138,
+  "coins": 122,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "RAREUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": -1,
   "paused": [
    "oversold bounce"

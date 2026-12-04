@@ -1,4 +1,4 @@
-name: Ladder bot 6-month Nasdaq test (cached)
+name: Gold 1,872-setup search (6 months)
 
 on:
   push:
@@ -6,16 +6,40 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  download:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
-      - name: Cached 6-month Nasdaq candles
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=nas-180&per_page=1" --jq '.artifacts[0] | select(.expired==false) | .archive_download_url')
-          gh api "$url" > n.zip && unzip -o n.zip -d backtest && ls -la backtest/nas180.json.gz
-      - name: Backtest
-        run: cd backtest && python3 bt22.py
+      - name: Download gold days
+        run: cd backtest && python3 golddl.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gold-part-${{ matrix.part }}
+          path: backtest/gold_part_${{ matrix.part }}.json.gz
+
+  search:
+    needs: download
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gold-part-*
+          merge-multiple: true
+          path: backtest
+      - name: Search
+        run: pip install -q websockets numpy && cd backtest && SYM=gold python3 bt23.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gold-180
+          path: |
+            backtest/gold180.json.gz
+            backtest/survivors_gold.json

@@ -1,16 +1,19 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v3 - DEMO ONLY                                      |
+//| Candle5.mq5  v4 - DEMO ONLY                                      |
 //| Every new candle (1 minute by default) it opens 5 trades.        |
 //| All open trades close together when their total profit reaches  |
 //| the target, or their total loss reaches the stop.                |
 //| While the target has not been hit, each new candle's trades use  |
 //| a slightly bigger lot (0.01, 0.02, ... up to the max lot), and   |
 //| after the basket closes it goes back to the starting lot.        |
-//| No doubling after losses, no recovery trades.                    |
+//| After a stopped basket: recovery mode (slightly bigger lots, a   |
+//| target that wins the loss back in chunks, a slightly wider stop) |
+//| until the loss is repaid, then back to the basic settings.       |
+//| No doubling, no hedge trades.                                    |
 //| It refuses to run on a real account.                             |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "3.00"
+#property version   "4.00"
 #property description "DEMO ONLY. 5 trades every candle; closes them all at the total profit target or total stop."
 #property description "While the target is not hit, each new candle uses a slightly bigger lot (up to a max), then resets."
 
@@ -39,6 +42,14 @@ input group "Close all"
 input double          InpTargetMoney     = 1.0;       // Close ALL at this total profit
 input double          InpStopMoney       = 15.0;      // Close ALL at this total loss
 
+input group "After a loss (recovery mode)"
+input bool            InpRecovery        = true;      // Win back a stopped basket's loss, then go back to basics
+input double          InpRecLots         = 0.02;      // Starting lots per trade while recovering
+input double          InpRecMaxLots      = 0.06;      // Max lots per trade while recovering
+input double          InpRecChunk        = 5.0;       // Win back up to this much of the loss per basket (target = normal target + this)
+input double          InpRecStop         = 20.0;      // Close ALL at this total loss while recovering
+input double          InpRecGiveUp       = 60.0;      // If the loss to win back grows past this, accept it and go back to basics
+
 input long            InpMagic           = 515151;    // Magic number
 
 CTrade   trade;
@@ -48,6 +59,13 @@ bool     g_flip = false;
 int      g_won = 0, g_lost = 0;
 double   g_net = 0;
 int      g_candles = 0;    // candles that added trades to the open basket
+double   g_debt = 0;       // loss still to win back (recovery mode while > 0)
+int      g_recovered = 0, g_gaveUp = 0;
+
+string GVN() { return "C5_" + IntegerToString(InpMagic) + "_debt"; }
+bool   Recovering() { return InpRecovery && g_debt > 0; }
+double TargetNow() { return InpTargetMoney + (Recovering() ? MathMin(g_debt, InpRecChunk) : 0); }
+double StopNow() { return Recovering() ? InpRecStop : InpStopMoney; }
 
 int OnInit()
   {
@@ -64,10 +82,11 @@ int OnInit()
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(50);
    g_lastBar = iTime(_Symbol, InpTf, 0);
+   if(GlobalVariableCheck(GVN())) g_debt = GlobalVariableGet(GVN());   // keep the recovery state across restarts
    int n; double dummy;
    if(Basket(n, dummy) != 0 || n > 0) g_candles = 1;  // a basket from before a restart: continue one step up
    EventSetTimer(1);
-   Print("Candle5 v3 started on ", _Symbol, " ", EnumToString(InpTf), ": ", InpTradesPerCandle, " trades per candle, lots ",
+   Print("Candle5 v4 started on ", _Symbol, " ", EnumToString(InpTf), ": ", InpTradesPerCandle, " trades per candle, lots ",
          DoubleToString(InpLots, 2), " +", DoubleToString(InpLotStep, 2), " per candle up to ", DoubleToString(InpMaxLots, 2),
          ", close all at +", DoubleToString(InpTargetMoney, 2), " / -", DoubleToString(InpStopMoney, 2));
    return INIT_SUCCEEDED;
@@ -117,9 +136,32 @@ void CloseAll(string why, double total)
       if(Mine(t)) trade.PositionClose(t);
      }
    g_net += total;
-   if(total > 0) g_won++; else g_lost++;
+   if(total > 0)
+     {
+      g_won++;
+      if(g_debt > 0)
+        {
+         g_debt -= total;
+         if(g_debt <= 0) { g_debt = 0; g_recovered++; Print("Candle5: loss fully won back, back to basics"); }
+        }
+     }
+   else
+     {
+      g_lost++;
+      if(InpRecovery)
+        {
+         g_debt += -total;
+         if(g_debt > InpRecGiveUp)
+           {
+            Print("Candle5: loss to win back (", DoubleToString(g_debt, 2), ") is past ", DoubleToString(InpRecGiveUp, 2), ", accepting it and going back to basics");
+            g_debt = 0; g_gaveUp++;
+           }
+        }
+     }
+   GlobalVariableSet(GVN(), g_debt);
    g_candles = 0;
-   Print("Candle5: ", why, ", closed all at ", DoubleToString(total, 2), ". Next candle starts again at ", DoubleToString(InpLots, 2), " lots");
+   Print("Candle5: ", why, ", closed all at ", DoubleToString(total, 2),
+         Recovering() ? ". Recovery mode: " + DoubleToString(g_debt, 2) + " to win back" : ". Normal mode");
   }
 
 void CheckBasket()
@@ -127,8 +169,8 @@ void CheckBasket()
    int n; double lots;
    double p = Basket(n, lots);
    if(n == 0) { g_candles = 0; return; }
-   if(p >= InpTargetMoney) { CloseAll("target reached", p); return; }
-   if(InpStopMoney > 0 && p <= -InpStopMoney) CloseAll("STOP reached", p);
+   if(p >= TargetNow()) { CloseAll("target reached", p); return; }
+   if(StopNow() > 0 && p <= -StopNow()) CloseAll("STOP reached", p);
   }
 
 int Direction()
@@ -165,7 +207,8 @@ void OnTick()
 
    // target not hit yet on the open basket: this candle's trades are one step bigger
    if(n == 0) g_candles = 0;
-   double lots = NormLots(MathMin(InpLots + InpLotStep * g_candles, InpMaxLots));
+   double startLots = Recovering() ? InpRecLots : InpLots, maxLots = Recovering() ? InpRecMaxLots : InpMaxLots;
+   double lots = NormLots(MathMin(startLots + InpLotStep * g_candles, maxLots));
    int k = MathMin(InpTradesPerCandle, room);
    int ok = 0;
    for(int i = 0; i < k; i++)
@@ -187,11 +230,11 @@ void OnTimer()
    CheckBasket();
    int n; double lots;
    double p = Basket(n, lots);
-   double nextLots = MathMin(InpLots + InpLotStep * (n > 0 ? g_candles : 0), InpMaxLots);
-   Comment("Candle5 v3 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "   close all at +", DoubleToString(InpTargetMoney, 2),
-           " / -", DoubleToString(InpStopMoney, 2), "\n",
+   double nextLots = MathMin((Recovering() ? InpRecLots : InpLots) + InpLotStep * (n > 0 ? g_candles : 0), Recovering() ? InpRecMaxLots : InpMaxLots);
+   Comment("Candle5 v4 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "   close all at +", DoubleToString(TargetNow(), 2),
+           " / -", DoubleToString(StopNow(), 2), Recovering() ? "   RECOVERY MODE: " + DoubleToString(g_debt, 2) + " to win back" : "   normal mode", "\n",
            "Open: ", n, " trades, ", DoubleToString(lots, 2), " lots, profit ", DoubleToString(p, 2), "   next candle: ",
            DoubleToString(nextLots, 2), " lots\n",
-           "Since start: ", g_won, " baskets won, ", g_lost, " stopped, net ", DoubleToString(g_net, 2));
+           "Since start: ", g_won, " baskets won, ", g_lost, " stopped, ", g_recovered, " losses won back, ", g_gaveUp, " accepted, net ", DoubleToString(g_net, 2));
   }
 //+------------------------------------------------------------------+

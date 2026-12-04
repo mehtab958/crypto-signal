@@ -13,7 +13,7 @@ jobs:
       - name: Install Whisper
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu openai-whisper
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch && pip install -q openai-whisper
       - name: Transcribe (original language)
         run: |
           whisper audio.mp3 --model medium --task transcribe --output_format srt --output_dir out_tr --fp16 False

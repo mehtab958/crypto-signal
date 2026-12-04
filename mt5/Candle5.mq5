@@ -1,18 +1,19 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v5 - DEMO ONLY                                      |
+//| Candle5.mq5  v5.1 - DEMO ONLY                                    |
 //| No more trades on every candle. It opens the 5-trade basket only |
 //| when one of the gold setups from the 6-month test signals:       |
 //|   - 15-min pullback, London + New York hours                     |
 //|   - 15-min engulfing, London + New York hours                    |
 //|   - 15-min fair-value gap with the 15m/1h trend                  |
+//|   - 5-min EMA 9/21 cross on the EMA 50 side (added in v5.1)      |
 //| Default exit: the setup's own tested stop and target (ATR based).|
 //| The old basket exit (+$ / -$) and recovery mode are still there  |
 //| as settings, OFF by default, because they lost in the test.      |
 //| One basket at a time. It refuses to run on a real account.       |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "5.00"
-#property description "DEMO ONLY. Opens a 5-trade basket only on tested gold signals (pullback, engulfing, fair-value gap)."
+#property version   "5.10"
+#property description "DEMO ONLY. Opens a 5-trade basket only on tested gold signals (pullback, engulfing, fair-value gap, 5-min EMA cross)."
 #property description "Default exit: the setup's own stop and target. Basket exit and recovery mode are optional."
 
 #include <Trade\Trade.mqh>
@@ -27,6 +28,7 @@ input group "Entries (strategy signals only)"
 input bool      InpPullback     = true;        // 15-min pullback, London+NY hours (stop 2.0 ATR, target 2x)
 input bool      InpEngulf       = true;        // 15-min engulfing, London+NY hours (stop 2.0 ATR, target 1x)
 input bool      InpFvg          = true;        // 15-min fair-value gap with trend (stop 2.0 ATR, target 1x)
+input bool      InpCross        = true;        // 5-min EMA 9/21 cross on the EMA 50 side (stop 2.0 ATR, target 2x)
 input string    InpExtra        = "";          // More setups (UNTESTED): minutes,strategy,trend,LNhours,stopATR,target;...
 
 input group "Basket"
@@ -110,6 +112,7 @@ int OnInit()
    if(InpPullback) AddSetup(15, "pullback", false, true, 2.0, 2.0, true);
    if(InpEngulf)   AddSetup(15, "engulf",   false, true, 2.0, 1.0, true);
    if(InpFvg)      AddSetup(15, "fvg",      true,  false, 2.0, 1.0, true);
+   if(InpCross)    AddSetup(5,  "cross",    false, false, 2.0, 2.0, true);
    string parts[];
    int n = StringSplit(InpExtra, ';', parts);
    for(int i = 0; i < n; i++)
@@ -130,7 +133,7 @@ int OnInit()
    trade.SetDeviationInPoints(50);
    if(GlobalVariableCheck("C5v5_" + IntegerToString(InpMagic) + "_debt")) g_debt = GlobalVariableGet("C5v5_" + IntegerToString(InpMagic) + "_debt");
    EventSetTimer(1);
-   Print("Candle5 v5 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
+   Print("Candle5 v5.1 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
          InpExit == EXIT_SETUP ? "setup stop/target" : "basket +" + DoubleToString(InpBasketTarget, 2) + " / -" + DoubleToString(InpBasketStop, 2),
          ", recovery ", InpRecovery ? "on" : "off");
    return INIT_SUCCEEDED;
@@ -304,7 +307,7 @@ void OnTimer()
    int n = Basket(p, first);
    string setups = "";
    for(int s = 0; s < nS; s++) setups += (s > 0 ? ", " : "") + sId[s];
-   Comment("Candle5 v5 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
+   Comment("Candle5 v5.1 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
            "Exit: ", InpExit == EXIT_SETUP ? "setup stop/target" : StringFormat("basket +%.2f / -%.2f", InpBasketTarget, InpBasketStop),
            "   recovery ", InpRecovery ? (Recovering() ? "ON, " + DoubleToString(g_debt, 2) + " to win back" : "on, nothing to win back") : "off", "\n",
            "Open basket: ", n > 0 ? StringFormat("%s, %d trades, %.2f", g_openId, n, p) : "none, waiting for a signal", "\n",

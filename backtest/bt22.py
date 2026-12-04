@@ -31,7 +31,7 @@ def duka_day(t, tries=5):
 
 import glob
 m1 = {}
-for f in ["nas_m1.json.gz"] + sorted(glob.glob("nas_part_*.json.gz")):
+for f in ["nas180.json.gz", "nas_m1.json.gz"] + sorted(glob.glob("nas_part_*.json.gz")):
     if os.path.exists(f):
         for x in json.load(gzip.open(f, "rt")): m1[x[0]] = tuple(x)
 m1 = [m1[k] for k in sorted(m1) if U(k).weekday() < 5]
@@ -108,14 +108,14 @@ def run(gap=4.0, levels=20, base=0.01, every=2, tgt=10.0, stop=0.0, spread=1.5, 
                 up=sum(1 for x in days.values() if x > 0), days=len(days))
 
 months = {}
-for name, args in (("video: gap 4, +$10, no exits", {}),
-                   ("gap 8, +$10, no exits", dict(gap=8.0)),
-                   ("gap 8 + lock exit + 6h exit", dict(gap=8.0, lock=20, hours=6)),
-                   ("gap 8 + lock exit (15 each side) + 6h", dict(gap=8.0, lock=15, hours=6)),
-                   ("gap 8 + exits + stop $1000", dict(gap=8.0, lock=20, hours=6, stop=1000.0)),
-                   ("gap 12 + lock exit + 6h exit", dict(gap=12.0, lock=20, hours=6)),
-                   ("gap 8 + exits, target $20", dict(gap=8.0, lock=20, hours=6, tgt=20.0)),
-                   ("gap 8 + exits, spread 2.5", dict(gap=8.0, lock=20, hours=6, spread=2.5))):
+for name, args in (("gap 12 + exits (spread 1.5)", dict(gap=12.0, lock=20, hours=6)),
+                   ("gap 12 + exits, spread 1.0", dict(gap=12.0, lock=20, hours=6, spread=1.0)),
+                   ("gap 12 + exits, spread 2.0", dict(gap=12.0, lock=20, hours=6, spread=2.0)),
+                   ("gap 12 + exits, spread 2.5", dict(gap=12.0, lock=20, hours=6, spread=2.5)),
+                   ("gap 12 + exits, target $20", dict(gap=12.0, lock=20, hours=6, tgt=20.0)),
+                   ("gap 16 + exits", dict(gap=16.0, lock=20, hours=6)),
+                   ("gap 12 + exits, 3h", dict(gap=12.0, lock=20, hours=3)),
+                   ("gap 8 + exits, target $20, spread 2.0", dict(gap=8.0, lock=20, hours=6, tgt=20.0, spread=2.0))):
     r = run(**args)
     print("%-40s cycles %5d | won %5d, lost %4d | end %8.0f $ | lowest equity %8.0f $ %s| worst cycle %7.0f $ | most lots %.2f | lot-nights %.0f | exits %s | days up %d/%d" % (
         name, r["cycles"], r["won"], r["lost"], r["bal"], r["low"], ("(gone %s) " % r["blown"]) if r["blown"] else "", r["worst"], r["maxlots"],

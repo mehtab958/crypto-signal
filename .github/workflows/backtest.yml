@@ -1,4 +1,4 @@
-name: Ladder bot 6-month Nasdaq test
+name: Ladder bot 6-month Nasdaq test (cached)
 
 on:
   push:
@@ -6,43 +6,16 @@ on:
   workflow_dispatch:
 
 jobs:
-  download:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1, 2, 3]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Download older Nasdaq days
-        run: cd backtest && python3 nasdl.py ${{ matrix.part }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nas-part-${{ matrix.part }}
-          path: backtest/nas_part_${{ matrix.part }}.json.gz
-
   test:
-    needs: download
-    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Recent Nasdaq candles (cached)
+      - name: Cached 6-month Nasdaq candles
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=nas-m1&per_page=1" --jq '.artifacts[0] | select(.expired==false) | .archive_download_url' || true)
-          if [ -n "$url" ]; then gh api "$url" > n.zip && unzip -o n.zip -d backtest && echo "using cache"; else echo "no cache"; fi
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: nas-part-*
-          merge-multiple: true
-          path: backtest
+          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=nas-180&per_page=1" --jq '.artifacts[0] | select(.expired==false) | .archive_download_url')
+          gh api "$url" > n.zip && unzip -o n.zip -d backtest && ls -la backtest/nas180.json.gz
       - name: Backtest
-        run: cd backtest && ls -la nas*.json.gz && python3 bt22.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nas-180
-          path: backtest/nas180.json.gz
+        run: cd backtest && python3 bt22.py

@@ -44,15 +44,15 @@ print("1-minute candles %d, %s -> %s, price %.0f -> %.0f, avg 1-min range $%.2f"
     len(m1), U(m1[0][0]).date(), U(m1[-1][0]).date(), m1[0][4], m1[-1][4], sum(b[2] - b[3] for b in m1) / len(m1)))
 sys.stdout.flush()
 
-def run(gap=0.5, levels=10, base=0.01, every=1000, tgt=5.0, stop=0.0, spread=0.20, start=1000.0, lock=10, hours=6.0, value=100.0, first=1.0):
+def run(gap=0.5, levels=10, base=0.01, every=1000, tgt=5.0, stop=0.0, spread=0.20, start=1000.0, lock=10, hours=6.0, value=100.0, offset=1.0):
     lots = [round(base * 2 ** (i // every), 2) for i in range(levels)]
     buys, sells = [], []                 # open: [entry_price, lots]
     pb, ps = [], []                      # pending: [level_price, lots] (buy levels are ASK prices)
     bal = start; low = start; cycles = won = lost = 0; worst = 0.0; maxlots = 0.0; blown = None; days = {}
     first = [None]; why = {}; lotnights = [0.0]
     def ladder(mid):
-        pb[:] = [[mid + first + gap * i, lots[i]] for i in range(levels)]
-        ps[:] = [[mid - first - gap * i, lots[i]] for i in range(levels)]
+        pb[:] = [[mid + offset + gap * i, lots[i]] for i in range(levels)]
+        ps[:] = [[mid - offset - gap * i, lots[i]] for i in range(levels)]
     def P(p):     # p = bid
         return value * (sum(l * (p - e) for e, l in buys) + sum(l * (e - (p + spread)) for e, l in sells))
     def slope(): return value * (sum(l for _, l in buys) - sum(l for _, l in sells))

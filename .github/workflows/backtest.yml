@@ -1,4 +1,4 @@
-name: Asia-open volume profile sweep on 6 months of gold
+name: Candle5 for Bitcoin - all strategies (SMC, MMC, VSA, Raja Banks SnR) on 6 months
 
 on:
   push:
@@ -8,14 +8,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: gold-180
-          path: backtest
-          github-token: ${{ github.token }}
-          run-id: 47331639327
       - name: Backtest
-        run: cd backtest && python3 bt35.py
+        run: cd backtest && python3 bt36.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: btc-186
+          path: |
+            backtest/btc186.json.gz
+            backtest/bt36_btc_picks.json

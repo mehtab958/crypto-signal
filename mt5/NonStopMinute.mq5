@@ -11,7 +11,7 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.03"
+#property version   "1.04"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +30 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -41,6 +41,7 @@ input double    InpStop            = 90.0;       // Close ALL at this total loss
 input group "Safety"
 input double    InpMaxSpreadShare  = 33.0;       // Skip a candle if the spread of its new trades costs more than this % of the target
 input double    InpDailyLossPct    = 10.0;       // No new trades today after losing this % of the day's balance (0 = off)
+input int       InpOrderGapMs      = 300;        // Pause between the trades of one candle (milliseconds)
 input long      InpMagic           = 616161;     // Magic number
 
 CTrade   trade;
@@ -53,6 +54,7 @@ double   g_net = 0;
 int      g_day = -1;
 double   g_dayStart = 0;
 string   g_last = "waiting for the next candle";
+string   g_refuse = "";
 // feed for the strategy engine
 double   O[], H[], L[], C[], V[], E9[], E21[], E50[], R7[], R14[], BBU[], BBL[], MAC[], SIG[], KK[], DD[];
 datetime TT[];
@@ -242,20 +244,32 @@ void NewCandle()
    int ok = 0;
    for(int i = 0; i < k; i++)
      {
-      bool r = dir > 0 ? trade.Buy(lots, _Symbol, 0, 0, 0, "NonStopMinute") : trade.Sell(lots, _Symbol, 0, 0, 0, "NonStopMinute");
-      uint rc = trade.ResultRetcode();
-      if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL || rc == TRADE_RETCODE_PLACED)) ok++;
-      else
+      if(i > 0) Sleep(InpOrderGapMs);                     // space the orders out: some brokers refuse rapid-fire orders
+      bool done = false;
+      for(int tryN = 0; tryN < 2 && !done; tryN++)
         {
-         Print("NonStop Minute: order failed: ", rc, " ", trade.ResultRetcodeDescription());
-         if(ok == 0) g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" broker REFUSED the order: %s (code %d)", trade.ResultRetcodeDescription(), rc);
+         if(tryN > 0) { Sleep(1000); SymbolInfoDouble(_Symbol, SYMBOL_ASK); }
+         bool r = dir > 0 ? trade.Buy(lots, _Symbol, 0, 0, 0, "NonStopMinute") : trade.Sell(lots, _Symbol, 0, 0, 0, "NonStopMinute");
+         uint rc = trade.ResultRetcode();
+         if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL || rc == TRADE_RETCODE_PLACED)) { ok++; done = true; }
+         else
+           {
+            g_refuse = StringFormat("%s (code %d)%s", trade.ResultRetcodeDescription(), rc,
+                                    trade.ResultComment() != "" ? ", broker says: " + trade.ResultComment() : "");
+            Print("NonStop Minute: order refused, try ", tryN + 1, ": ", g_refuse);
+           }
+        }
+      if(!done)
+        {
+         g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" broker REFUSED order %d of %d: %s. Will try again next minute.", i + 1, k, g_refuse);
          break;
         }
      }
    if(ok > 0)
      {
       g_candles++;
-      g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" %d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why);
+      g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" %d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why)
+               + (ok < k ? StringFormat(", %d refused: %s", k - ok, g_refuse) : "");
       Print("NonStop Minute: ", g_last);
      }
   }

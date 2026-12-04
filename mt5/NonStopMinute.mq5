@@ -11,7 +11,7 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.02"
+#property version   "1.03"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +30 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -197,12 +197,20 @@ void OnTimer()
            " (", AccountInfoString(ACCOUNT_CURRENCY), ")   close all at +", DoubleToString(InpTarget, 2), " / -", DoubleToString(InpStop, 2), "\n",
            "NonStop signal: ", sig, "\n",
            "Open: ", n, " trades, ", DoubleToString(lots, 2), " lots, profit ", DoubleToString(p, 2), "\n",
-           "Last: ", g_last, "\n",
+           "Status: ", g_last, "\n",
            "Since start: ", g_won, " baskets won, ", g_lost, " stopped, net ", DoubleToString(g_net, 2));
   }
 
 void NewCandle()
   {
+   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED))
+     { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " the Algo Trading button at the top of MT5 is OFF: turn it on"; return; }
+   if(!MQLInfoInteger(MQL_TRADE_ALLOWED))
+     { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " 'Allow Algo Trading' is off in this bot's settings (Common tab)"; return; }
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED))
+     { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " MT5 is not connected to the broker"; return; }
+   if(SymbolInfoInteger(_Symbol, SYMBOL_TRADE_MODE) == SYMBOL_TRADE_MODE_DISABLED)
+     { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " trading on " + _Symbol + " is closed right now"; return; }
    int n; double openLots;
    BasketP(n, openLots);
    int room = InpMaxOpen - n;
@@ -224,13 +232,25 @@ void NewCandle()
                             k, DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), spreadCost, InpMaxSpreadShare, InpTarget);
       return;
      }
+   double margin = 0;
+   if(OrderCalcMargin(dir > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, lots * k, dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID), margin)
+      && margin > AccountInfoDouble(ACCOUNT_MARGIN_FREE))
+     {
+      g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" not enough free margin: %d trades need %.2f, free %.2f", k, margin, AccountInfoDouble(ACCOUNT_MARGIN_FREE));
+      return;
+     }
    int ok = 0;
    for(int i = 0; i < k; i++)
      {
       bool r = dir > 0 ? trade.Buy(lots, _Symbol, 0, 0, 0, "NonStopMinute") : trade.Sell(lots, _Symbol, 0, 0, 0, "NonStopMinute");
       uint rc = trade.ResultRetcode();
       if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL || rc == TRADE_RETCODE_PLACED)) ok++;
-      else { Print("NonStop Minute: order failed: ", rc, " ", trade.ResultRetcodeDescription()); break; }
+      else
+        {
+         Print("NonStop Minute: order failed: ", rc, " ", trade.ResultRetcodeDescription());
+         if(ok == 0) g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" broker REFUSED the order: %s (code %d)", trade.ResultRetcodeDescription(), rc);
+         break;
+        }
      }
    if(ok > 0)
      {

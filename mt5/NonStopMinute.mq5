@@ -11,7 +11,7 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.04"
+#property version   "1.05"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +30 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -42,6 +42,8 @@ input group "Safety"
 input double    InpMaxSpreadShare  = 33.0;       // Skip a candle if the spread of its new trades costs more than this % of the target
 input double    InpDailyLossPct    = 10.0;       // No new trades today after losing this % of the day's balance (0 = off)
 input int       InpOrderGapMs      = 300;        // Pause between the trades of one candle (milliseconds)
+input int       InpRetrySec        = 10;         // After a refusal ("price uncertainty"), retry after this many seconds
+input int       InpStaleSec        = 20;         // Wait if the broker has sent no new price for this many seconds
 input long      InpMagic           = 616161;     // Magic number
 
 CTrade   trade;
@@ -55,6 +57,8 @@ int      g_day = -1;
 double   g_dayStart = 0;
 string   g_last = "waiting for the next candle";
 string   g_refuse = "";
+int      g_pending = 0;
+datetime g_retryAt = 0;
 // feed for the strategy engine
 double   O[], H[], L[], C[], V[], E9[], E21[], E50[], R7[], R14[], BBU[], BBL[], MAC[], SIG[], KK[], DD[];
 datetime TT[];
@@ -189,7 +193,13 @@ void OnTimer()
    if(t0 != 0 && t0 != g_lastBar)
      {
       g_lastBar = t0;
-      NewCandle();
+      g_pending = 0;
+      NewCandle(InpTradesPerCandle);
+     }
+   else if(g_pending > 0 && TimeTradeServer() >= g_retryAt)
+     {
+      int w = g_pending; g_pending = 0;
+      NewCandle(w);                                      // retry the refused trades within the same minute
      }
    int n; double lots;
    double p = BasketP(n, lots);
@@ -203,7 +213,7 @@ void OnTimer()
            "Since start: ", g_won, " baskets won, ", g_lost, " stopped, net ", DoubleToString(g_net, 2));
   }
 
-void NewCandle()
+void NewCandle(int want)
   {
    if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED))
      { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " the Algo Trading button at the top of MT5 is OFF: turn it on"; return; }
@@ -213,6 +223,12 @@ void NewCandle()
      { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " MT5 is not connected to the broker"; return; }
    if(SymbolInfoInteger(_Symbol, SYMBOL_TRADE_MODE) == SYMBOL_TRADE_MODE_DISABLED)
      { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " trading on " + _Symbol + " is closed right now"; return; }
+   MqlTick tk;
+   if(SymbolInfoTick(_Symbol, tk) && TimeTradeServer() - tk.time > InpStaleSec)
+     {
+      g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" no fresh price from the broker for %d s (quiet market), will retry", (int)(TimeTradeServer() - tk.time));
+      g_pending = want; g_retryAt = TimeTradeServer() + InpRetrySec; return;
+     }
    int n; double openLots;
    BasketP(n, openLots);
    int room = InpMaxOpen - n;
@@ -224,7 +240,7 @@ void NewCandle()
    if(dir == 0) { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " no direction yet (chart history loading), no trades this minute"; return; }
    if(n == 0) g_candles = 0;
    double lots = NormLots(MathMin(InpLots + InpLotStep * g_candles, InpMaxLots));
-   int k = MathMin(InpTradesPerCandle, room);
+   int k = MathMin(want, room);
    double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE), ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0 || ts <= 0) return;
    double spreadCost = (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)) * tv / ts * lots * k;
@@ -261,13 +277,14 @@ void NewCandle()
         }
       if(!done)
         {
-         g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" broker REFUSED order %d of %d: %s. Will try again next minute.", i + 1, k, g_refuse);
+         g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" broker REFUSED order %d of %d: %s. Retrying in %d s.", i + 1, k, g_refuse, InpRetrySec);
+         g_pending = k - ok; g_retryAt = TimeTradeServer() + InpRetrySec;
          break;
         }
      }
    if(ok > 0)
      {
-      g_candles++;
+      if(want == InpTradesPerCandle) g_candles++;
       g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" %d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why)
                + (ok < k ? StringFormat(", %d refused: %s", k - ok, g_refuse) : "");
       Print("NonStop Minute: ", g_last);

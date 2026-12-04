@@ -1,4 +1,4 @@
-name: VSA search on 6 months of gold
+name: One trade every 5 minutes +3/-10 on 6 months of gold
 
 on:
   push:
@@ -18,4 +18,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: VSA search
-        run: pip install -q websockets numpy && cd backtest && ls -la gold180.json.gz && SYM=gold python3 bt27.py
+        run: cd backtest && ls -la gold180.json.gz && python3 bt28.py

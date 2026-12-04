@@ -1,4 +1,4 @@
-name: Flat gold grid (Nexus style) on 6 months
+name: HOD-LOD zone fade on 6 months of gold
 
 on:
   push:
@@ -13,10 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: gold-part-*
-          merge-multiple: true
+          name: gold-180
           path: backtest
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: Backtest
-        run: cd backtest && python3 bt33.py
+        run: cd backtest && python3 bt34.py

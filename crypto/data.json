@@ -1,71 +1,69 @@
 {
  "spot": {
-  "cash": 387.60475213731763,
-  "positions": [
-   {
-    "symbol": "ADAUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 0.14377184999999998,
-    "last": 0.1437,
-    "peak": 0.14377184999999998,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796258059,
-    "checked": 1796257800000,
-    "misses": 0
-   },
-   {
-    "symbol": "AAVEUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 94.877415,
-    "last": 94.83,
-    "peak": 94.877415,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796258059,
-    "checked": 1796257800000,
-    "misses": 0
-   }
-  ]
+  "cash": 484.4562521373176,
+  "positions": []
  },
  "fut": {
-  "cash": 415.7891772167907,
-  "positions": [
-   {
-    "symbol": "ADAUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 0.14377184999999998,
-    "last": 0.1437,
-    "peak": 0.14377184999999998,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796258059,
-    "checked": 1796257800000,
-    "misses": 0
-   },
-   {
-    "symbol": "AAVEUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 94.877415,
-    "last": 94.83,
-    "peak": 94.877415,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796258059,
-    "checked": 1796257800000,
-    "misses": 0
-   }
-  ]
+  "cash": 458.04292721679064,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "AAVEUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1796258059,
+   "exit_time": 1796347853,
+   "entry": 94.877415,
+   "exit": 91.985077003725,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "ADAUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1796258059,
+   "exit_time": 1796347853,
+   "entry": 0.14377184999999998,
+   "exit": 0.13938896515274998,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "AAVEUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1796258059,
+   "exit_time": 1796347853,
+   "entry": 94.877415,
+   "exit": 91.985077003725,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ADAUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1796258059,
+   "exit_time": 1796347853,
+   "entry": 0.14377184999999998,
+   "exit": 0.13938896515274998,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "UNIUSDT",
@@ -1279,63 +1277,43 @@
   [
    1796258059,
    953.22
+  ],
+  [
+   1796347853,
+   942.5
   ]
  ],
- "cooldown": {},
- "runs": 51,
+ "cooldown": {
+  "spot:ADAUSDT": 1796347853,
+  "spot:AAVEUSDT": 1796347853,
+  "fut:ADAUSDT": 1796347853,
+  "fut:AAVEUSDT": 1796347853
+ },
+ "runs": 52,
  "summary": {
-  "updated": 1796258059,
+  "updated": 1796347853,
   "api_ok": true,
-  "coins": 101,
+  "coins": 138,
   "studied": 60,
-  "signals": [
-   [
-    "PNUTUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "ADAUSDT",
-    1,
-    "oversold bounce"
-   ],
-   [
-    "MUBARAKUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "MRVLBUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "AAVEUSDT",
-    1,
-    "oversold bounce"
-   ],
-   [
-    "ETHFIUSDT",
-    1,
-    "pullback"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
-  "paused": [],
+  "paused": [
+   "oversold bounce"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 487.55,
-   "cash": 387.6,
-   "trades": 28,
-   "win_rate": 39.3
+   "equity": 484.46,
+   "cash": 484.46,
+   "trades": 30,
+   "win_rate": 36.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 465.66,
-   "cash": 415.79,
-   "trades": 44,
-   "win_rate": 38.6
+   "equity": 458.04,
+   "cash": 458.04,
+   "trades": 46,
+   "win_rate": 37.0
   },
   "strategies": [
    [
@@ -1352,9 +1330,9 @@
    ],
    [
     "oversold bounce",
-    16,
-    12,
-    -34.29
+    20,
+    10,
+    -45.41
    ],
    [
     "breakdown",

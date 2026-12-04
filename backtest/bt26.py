@@ -26,7 +26,7 @@ def run(per=5, base=1, step=0, maxoz=5, tgt=3.0, stop=15.0, spread=0.20, cap=25,
     def segment(a, b, t):
         while pos:
             Pa = P(a)
-            if Pa >= tgt or Pa <= -stop: close(a, t); return
+            if Pa >= tgt - 1e-9 or Pa <= -stop + 1e-9: close(a, t); return
             s = A()
             if s == 0 or a == b: return
             best = None
@@ -35,7 +35,7 @@ def run(per=5, base=1, step=0, maxoz=5, tgt=3.0, stop=15.0, spread=0.20, cap=25,
                 if (px - a) * (b - a) > 0 and abs(px - a) <= abs(b - a) + 1e-12:
                     if best is None or abs(px - a) < abs(best - a): best = px
             if best is None: return
-            a = best
+            close(best, t); return          # the basket closes exactly where the total hits the target or the stop
     for (t, o, h, l, c, v) in m1:
         bkt = t - t % (tf * 60)
         if bkt != last_bucket:

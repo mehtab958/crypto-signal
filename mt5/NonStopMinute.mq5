@@ -11,7 +11,7 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.06"
+#property version   "1.07"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +20 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -30,7 +30,7 @@ input ENUM_DIR  InpDir             = DIR_NONSTOP;// Which way to trade
 input int       InpSignalLifeMin   = 240;        // A NonStop signal steers the direction for this many minutes
 
 input group "Lots"
-input double    InpLots            = 0.01;       // Lots per trade
+input double    InpLots            = 0.02;       // Lots per trade
 input double    InpLotStep         = 0.0;        // Add this to the lot on each new candle while the target is not hit (0 = off)
 input double    InpMaxLots         = 0.05;       // Max lots per trade
 

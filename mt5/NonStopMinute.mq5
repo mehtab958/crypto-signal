@@ -6,12 +6,12 @@
 //| account), like the gold every-candle bot.                        |
 //| Direction from NonStop's analysis: the latest signal of its 10   |
 //| tested Bitcoin 15-minute setups (if under 4 hours old), else the |
-//| 15m + 1h EMA 50 trend; no trend = no trades that minute.         |
+//| 15m + 1h EMA 50 trend; if they disagree, the 15m trend.         |
 //| No doubling, no recovery. Lot step is off by default.            |
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.01"
+#property version   "1.02"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +30 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -168,8 +168,11 @@ int Direction(string &why)
      }
    if(InpDir == DIR_NONSTOP && g_sigDir != 0 && TimeCurrent() - g_sigTime < InpSignalLifeMin * 60)
      { why = "NonStop " + g_sigName; return g_sigDir; }
-   why = "trend";
-   return Trend(_Symbol, TimeCurrent());
+   why = "15m+1h trend";
+   int t = Trend(_Symbol, TimeCurrent());
+   if(t != 0) return t;
+   why = "15m trend";                                  // 15m and 1h disagree: follow the 15-minute trend
+   return Side(_Symbol, PERIOD_M15, 15, TimeCurrent());
   }
 
 void OnTick() { CheckBasket(); }
@@ -203,12 +206,12 @@ void NewCandle()
    int n; double openLots;
    BasketP(n, openLots);
    int room = InpMaxOpen - n;
-   if(room <= 0) { g_last = "max open trades reached, waiting for +target / -stop"; return; }
+   if(room <= 0) { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" max %d open trades reached, waiting for +%.2f / -%.2f", InpMaxOpen, InpTarget, InpStop); return; }
    if(InpDailyLossPct > 0 && g_dayStart > 0 && AccountInfoDouble(ACCOUNT_EQUITY) <= g_dayStart * (1 - InpDailyLossPct / 100.0))
-     { g_last = "daily loss limit reached, no new trades today"; return; }
+     { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" daily loss limit (%.0f%%) reached, no new trades until tomorrow", InpDailyLossPct); return; }
    string why = "";
    int dir = Direction(why);
-   if(dir == 0) { g_last = "no trend, no trades this minute"; return; }
+   if(dir == 0) { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " no direction yet (chart history loading), no trades this minute"; return; }
    if(n == 0) g_candles = 0;
    double lots = NormLots(MathMin(InpLots + InpLotStep * g_candles, InpMaxLots));
    int k = MathMin(InpTradesPerCandle, room);
@@ -217,7 +220,7 @@ void NewCandle()
    double spreadCost = (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)) * tv / ts * lots * k;
    if(InpMaxSpreadShare > 0 && spreadCost > InpTarget * InpMaxSpreadShare / 100.0)
      {
-      g_last = StringFormat("skipped: the spread of %d x %s lots costs %.2f, more than %.0f%% of the %.2f target (use smaller lots)",
+      g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" skipped: the spread of %d x %s lots costs %.2f, more than %.0f%% of the %.2f target (use smaller lots)",
                             k, DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), spreadCost, InpMaxSpreadShare, InpTarget);
       return;
      }
@@ -232,7 +235,7 @@ void NewCandle()
    if(ok > 0)
      {
       g_candles++;
-      g_last = StringFormat("%d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why);
+      g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" %d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why);
       Print("NonStop Minute: ", g_last);
      }
   }

@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v6 - DEMO ONLY                                      |
+//| Candle5.mq5  v6.1 - DEMO ONLY (risk:reward 1:3 by default)      |
 //| No more trades on every candle. It opens the 5-trade basket only |
 //| when one of the gold setups from the 6-month test signals:       |
 //|   - 15-min pullback, London + New York hours                     |
@@ -16,7 +16,7 @@
 //| One basket at a time. It refuses to run on a real account.       |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "6.00"
+#property version   "6.10"
 #property description "DEMO ONLY. Opens a 5-trade basket only on tested gold signals (pullback, engulfing, fair-value gap, 5-min EMA cross)."
 #property description "Default exit: the setup's own stop and target. Basket exit and recovery mode are optional."
 
@@ -61,6 +61,8 @@ input group "Exit"
 input ENUM_EXIT InpExit         = EXIT_SETUP;  // How to close the basket
 input double    InpBasketTarget = 1.0;         // Basket exit: close all at this total profit
 input double    InpBasketStop   = 15.0;        // Basket exit: close all at this total loss
+input double    InpRR           = 3.0;         // Risk:reward, target = this x stop (3 = 1:3). 0 = each setup's tested target
+input double    InpStopAtr      = 1.5;         // Stop in ATR for every setup. 0 = each setup's tested stop
 input int       InpMaxHoldMin   = 1440;        // Close the basket after (minutes)
 
 input group "Recovery mode (off: it lost more in the test)"
@@ -251,7 +253,8 @@ void BasketClosed()
 
 void OpenBasket(int s, int dir)
   {
-   double stopDist = sStop[s] * ATRV;
+   double stopDist = (InpStopAtr > 0 ? InpStopAtr : sStop[s]) * ATRV;
+   double tgtMult = InpRR > 0 ? InpRR : sTgt[s];
    if(stopDist <= 0) return;
    double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
    if(ask <= 0 || bid <= 0) return;
@@ -264,7 +267,7 @@ void OpenBasket(int s, int dir)
    if(InpExit == EXIT_SETUP)
      {
       sl = NormalizeDouble(price - dir * stopDist, digits);
-      tp = NormalizeDouble(price + dir * stopDist * sTgt[s], digits);
+      tp = NormalizeDouble(price + dir * stopDist * tgtMult, digits);
      }
    int ok = 0;
    for(int k = 0; k < InpTrades; k++)
@@ -278,7 +281,7 @@ void OpenBasket(int s, int dir)
      {
       g_openId = sId[s]; g_basketOpenTime = TimeCurrent(); g_hadBasket = true;
       g_last = StringFormat("%s: %s %d x %.2f", sId[s], dir > 0 ? "BUY" : "SELL", ok, lots);
-      Print("Candle5: ", g_last, InpExit == EXIT_SETUP ? StringFormat(", stop %.2f away, target %.2f away", stopDist, stopDist * sTgt[s]) : "",
+      Print("Candle5: ", g_last, InpExit == EXIT_SETUP ? StringFormat(", stop %.2f away, target %.2f away (1:%.1f)", stopDist, stopDist * tgtMult, tgtMult) : "",
             sTested[s] ? "" : "  (UNTESTED setup)");
      }
   }

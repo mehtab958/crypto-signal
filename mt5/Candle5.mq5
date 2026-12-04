@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v6.1 - DEMO ONLY (risk:reward 1:3 by default)      |
+//| Candle5.mq5  v6.2 - DEMO ONLY (recommended settings by default) |
 //| No more trades on every candle. It opens the 5-trade basket only |
 //| when one of the gold setups from the 6-month test signals:       |
 //|   - 15-min pullback, London + New York hours                     |
@@ -16,7 +16,7 @@
 //| One basket at a time. It refuses to run on a real account.       |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "6.10"
+#property version   "6.20"
 #property description "DEMO ONLY. Opens a 5-trade basket only on tested gold signals (pullback, engulfing, fair-value gap, 5-min EMA cross)."
 #property description "Default exit: the setup's own stop and target. Basket exit and recovery mode are optional."
 
@@ -54,15 +54,15 @@ input bool      InpVsaNdns      = false;       // 5-min VSA No Supply / No Deman
 input string    InpExtra        = "";          // More setups (UNTESTED): minutes,strategy,trend,LNhours,stopATR,target;...
 
 input group "Basket"
-input int       InpTrades       = 5;           // Trades per signal
+input int       InpTrades       = 5;           // Trades per signal (about 1 per $2,000 of balance)
 input double    InpLots         = 0.01;        // Lots per trade
 
 input group "Exit"
 input ENUM_EXIT InpExit         = EXIT_SETUP;  // How to close the basket
 input double    InpBasketTarget = 1.0;         // Basket exit: close all at this total profit
 input double    InpBasketStop   = 15.0;        // Basket exit: close all at this total loss
-input double    InpRR           = 3.0;         // Risk:reward, target = this x stop (3 = 1:3). 0 = each setup's tested target
-input double    InpStopAtr      = 1.5;         // Stop in ATR for every setup. 0 = each setup's tested stop
+input double    InpRR           = 0.0;         // Risk:reward, target = this x stop (3 = 1:3). 0 = each setup's tested target (recommended)
+input double    InpStopAtr      = 0.0;         // Stop in ATR for every setup. 0 = each setup's tested stop (recommended)
 input int       InpMaxHoldMin   = 1440;        // Close the basket after (minutes)
 
 input group "Recovery mode (off: it lost more in the test)"
@@ -165,7 +165,7 @@ int OnInit()
    trade.SetDeviationInPoints(50);
    if(GlobalVariableCheck("C5v5_" + IntegerToString(InpMagic) + "_debt")) g_debt = GlobalVariableGet("C5v5_" + IntegerToString(InpMagic) + "_debt");
    EventSetTimer(1);
-   Print("Candle5 v6 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
+   Print("Candle5 v6.2 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
          InpExit == EXIT_SETUP ? "setup stop/target" : "basket +" + DoubleToString(InpBasketTarget, 2) + " / -" + DoubleToString(InpBasketStop, 2),
          ", recovery ", InpRecovery ? "on" : "off");
    return INIT_SUCCEEDED;
@@ -340,7 +340,7 @@ void OnTimer()
    int n = Basket(p, first);
    string setups = "";
    for(int s = 0; s < nS; s++) setups += (s > 0 ? ", " : "") + sId[s];
-   Comment("Candle5 v6 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
+   Comment("Candle5 v6.2 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
            "Exit: ", InpExit == EXIT_SETUP ? "setup stop/target" : StringFormat("basket +%.2f / -%.2f", InpBasketTarget, InpBasketStop),
            "   recovery ", InpRecovery ? (Recovering() ? "ON, " + DoubleToString(g_debt, 2) + " to win back" : "on, nothing to win back") : "off", "\n",
            "Open basket: ", n > 0 ? StringFormat("%s, %d trades, %.2f", g_openId, n, p) : "none, waiting for a signal", "\n",

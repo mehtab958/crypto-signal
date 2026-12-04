@@ -1,71 +1,101 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v4 - DEMO ONLY                                      |
-//| Every new candle (1 minute by default) it opens 5 trades.        |
-//| All open trades close together when their total profit reaches  |
-//| the target, or their total loss reaches the stop.                |
-//| While the target has not been hit, each new candle's trades use  |
-//| a slightly bigger lot (0.01, 0.02, ... up to the max lot), and   |
-//| after the basket closes it goes back to the starting lot.        |
-//| After a stopped basket: recovery mode (slightly bigger lots, a   |
-//| target that wins the loss back in chunks, a slightly wider stop) |
-//| until the loss is repaid, then back to the basic settings.       |
-//| No doubling, no hedge trades.                                    |
-//| It refuses to run on a real account.                             |
+//| Candle5.mq5  v5 - DEMO ONLY                                      |
+//| No more trades on every candle. It opens the 5-trade basket only |
+//| when one of the gold setups from the 6-month test signals:       |
+//|   - 15-min pullback, London + New York hours                     |
+//|   - 15-min engulfing, London + New York hours                    |
+//|   - 15-min fair-value gap with the 15m/1h trend                  |
+//| Default exit: the setup's own tested stop and target (ATR based).|
+//| The old basket exit (+$ / -$) and recovery mode are still there  |
+//| as settings, OFF by default, because they lost in the test.      |
+//| One basket at a time. It refuses to run on a real account.       |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "4.00"
-#property description "DEMO ONLY. 5 trades every candle; closes them all at the total profit target or total stop."
-#property description "While the target is not hit, each new candle uses a slightly bigger lot (up to a max), then resets."
+#property version   "5.00"
+#property description "DEMO ONLY. Opens a 5-trade basket only on tested gold signals (pullback, engulfing, fair-value gap)."
+#property description "Default exit: the setup's own stop and target. Basket exit and recovery mode are optional."
 
 #include <Trade\Trade.mqh>
 
-enum ENUM_DIR
+enum ENUM_EXIT
   {
-   DIR_LAST  = 0, // Same way as the last candle
-   DIR_TREND = 1, // Same way as the EMA 50 trend
-   DIR_BOTH  = 2  // Both ways (buys and sells)
+   EXIT_SETUP  = 0, // Setup's own stop and target (best in the test)
+   EXIT_BASKET = 1  // Close all at a total +$ / -$ (old Candle5 style)
   };
 
-input group "Every candle"
-input ENUM_TIMEFRAMES InpTf              = PERIOD_M1; // Candle timeframe
-input int             InpTradesPerCandle = 5;         // Trades per candle
-input ENUM_DIR        InpDir             = DIR_LAST;  // Which way to trade
-input int             InpMaxOpen         = 25;        // Max open trades
-input double          InpMaxSpreadMoney  = 0.50;      // Skip a candle if the spread per 0.01 lot costs more than this
+input group "Entries (strategy signals only)"
+input bool      InpPullback     = true;        // 15-min pullback, London+NY hours (stop 2.0 ATR, target 2x)
+input bool      InpEngulf       = true;        // 15-min engulfing, London+NY hours (stop 2.0 ATR, target 1x)
+input bool      InpFvg          = true;        // 15-min fair-value gap with trend (stop 2.0 ATR, target 1x)
+input string    InpExtra        = "";          // More setups (UNTESTED): minutes,strategy,trend,LNhours,stopATR,target;...
 
-input group "Lots"
-input double          InpLots            = 0.01;      // Starting lots per trade
-input double          InpLotStep         = 0.01;      // Add this to the lot on each new candle while the target is not hit (0 = off)
-input double          InpMaxLots         = 0.05;      // Max lots per trade
+input group "Basket"
+input int       InpTrades       = 5;           // Trades per signal
+input double    InpLots         = 0.01;        // Lots per trade
 
-input group "Close all"
-input double          InpTargetMoney     = 1.0;       // Close ALL at this total profit
-input double          InpStopMoney       = 15.0;      // Close ALL at this total loss
+input group "Exit"
+input ENUM_EXIT InpExit         = EXIT_SETUP;  // How to close the basket
+input double    InpBasketTarget = 1.0;         // Basket exit: close all at this total profit
+input double    InpBasketStop   = 15.0;        // Basket exit: close all at this total loss
+input int       InpMaxHoldMin   = 1440;        // Close the basket after (minutes)
 
-input group "After a loss (recovery mode)"
-input bool            InpRecovery        = true;      // Win back a stopped basket's loss, then go back to basics
-input double          InpRecLots         = 0.02;      // Starting lots per trade while recovering
-input double          InpRecMaxLots      = 0.06;      // Max lots per trade while recovering
-input double          InpRecChunk        = 5.0;       // Win back up to this much of the loss per basket (target = normal target + this)
-input double          InpRecStop         = 20.0;      // Close ALL at this total loss while recovering
-input double          InpRecGiveUp       = 60.0;      // If the loss to win back grows past this, accept it and go back to basics
+input group "Recovery mode (off: it lost more in the test)"
+input bool      InpRecovery     = false;       // After a losing basket, bigger lots until the loss is won back
+input double    InpRecLots      = 0.02;        // Lots per trade while recovering
+input double    InpRecChunk     = 5.0;         // Basket exit only: win back up to this much per basket
+input double    InpRecStop      = 20.0;        // Basket exit only: stop while recovering
+input double    InpRecGiveUp    = 60.0;        // Accept the loss and reset if it grows past this
 
-input long            InpMagic           = 515151;    // Magic number
+input group "Safety"
+input double    InpMaxSpreadPct = 35.0;        // Skip a signal if the spread is above this % of the stop
+input double    InpDailyLossPct = 5.0;         // No new baskets today after losing this % of the day's balance (0 = off)
+input long      InpMagic        = 525252;      // Magic number
+
+string STRATS[13] = {"pullback","sweep","pinbar","engulf","bb","cross","snr","fvg","retest","macd","stoch","volclimax","volbreak"};
 
 CTrade   trade;
-datetime g_lastBar = 0;
-int      g_ema = INVALID_HANDLE;
-bool     g_flip = false;
-int      g_won = 0, g_lost = 0;
+// setups for this chart's symbol
+int      nS = 0;
+string   sStrat[], sId[];
+int      sTf[];
+bool     sTrend[], sHours[], sTested[];
+double   sStop[], sTgt[];
+int      nP = 0;
+int      pTf[];
+datetime pLast[];
+// feed (filled by BuildFeed)
+double   O[], H[], L[], C[], V[], E9[], E21[], E50[], R7[], R14[], BBU[], BBL[], MAC[], SIG[], KK[], DD[];
+int      I = 0;
+double   ATRV = 0;
+datetime FeedClose = 0;
+// state
+double   g_debt = 0;
+int      g_won = 0, g_lost = 0, g_gaveUp = 0;
 double   g_net = 0;
-int      g_candles = 0;    // candles that added trades to the open basket
-double   g_debt = 0;       // loss still to win back (recovery mode while > 0)
-int      g_recovered = 0, g_gaveUp = 0;
+int      g_day = -1;
+double   g_dayStart = 0;
+string   g_last = "waiting for the first signal";
+string   g_openId = "";
 
-string GVN() { return "C5_" + IntegerToString(InpMagic) + "_debt"; }
-bool   Recovering() { return InpRecovery && g_debt > 0; }
-double TargetNow() { return InpTargetMoney + (Recovering() ? MathMin(g_debt, InpRecChunk) : 0); }
-double StopNow() { return Recovering() ? InpRecStop : InpStopMoney; }
+ENUM_TIMEFRAMES Tf(int m)
+  {
+   if(m == 1) return PERIOD_M1;
+   if(m == 3) return PERIOD_M3;
+   if(m == 5) return PERIOD_M5;
+   return PERIOD_M15;
+  }
+
+void AddSetup(int m, string strat, bool trend, bool hours, double stop, double tgt, bool tested)
+  {
+   ArrayResize(sStrat, nS + 1); ArrayResize(sId, nS + 1); ArrayResize(sTf, nS + 1); ArrayResize(sTrend, nS + 1);
+   ArrayResize(sHours, nS + 1); ArrayResize(sTested, nS + 1); ArrayResize(sStop, nS + 1); ArrayResize(sTgt, nS + 1);
+   sStrat[nS] = strat; sTf[nS] = m; sTrend[nS] = trend; sHours[nS] = hours; sStop[nS] = stop; sTgt[nS] = tgt; sTested[nS] = tested;
+   sId[nS] = StringFormat("C5 m%d %s%s%s", m, strat, trend ? " T" : "", hours ? " LN" : "");
+   int pi = -1;
+   for(int k = 0; k < nP; k++) if(pTf[k] == m) pi = k;
+   if(pi < 0) { ArrayResize(pTf, nP + 1); ArrayResize(pLast, nP + 1); pTf[nP] = m; pLast[nP] = 0; nP++; }
+   nS++;
+  }
 
 int OnInit()
   {
@@ -76,47 +106,37 @@ int OnInit()
       return INIT_FAILED;
      }
    if((ENUM_ACCOUNT_MARGIN_MODE)AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
-      Print("Candle5 WARNING: not a hedging account, trades will merge into one position.");
-   g_ema = iMA(_Symbol, InpTf, 50, 0, MODE_EMA, PRICE_CLOSE);
+      Print("Candle5 WARNING: not a hedging account, the 5 trades will merge into one position.");
+   if(InpPullback) AddSetup(15, "pullback", false, true, 2.0, 2.0, true);
+   if(InpEngulf)   AddSetup(15, "engulf",   false, true, 2.0, 1.0, true);
+   if(InpFvg)      AddSetup(15, "fvg",      true,  false, 2.0, 1.0, true);
+   string parts[];
+   int n = StringSplit(InpExtra, ';', parts);
+   for(int i = 0; i < n; i++)
+     {
+      string p = parts[i]; StringTrimLeft(p); StringTrimRight(p);
+      if(StringLen(p) == 0) continue;
+      string f[];
+      if(StringSplit(p, ',', f) != 6) { Print("Candle5: bad extra setup '", p, "' (needs 6 fields)"); continue; }
+      bool known = false;
+      for(int k = 0; k < 13; k++) if(STRATS[k] == f[1]) known = true;
+      int m = (int)StringToInteger(f[0]);
+      if(!known || (m != 1 && m != 3 && m != 5 && m != 15)) { Print("Candle5: bad extra setup '", p, "'"); continue; }
+      AddSetup(m, f[1], f[2] == "1", f[3] == "1", StringToDouble(f[4]), StringToDouble(f[5]), false);
+     }
+   if(nS == 0) { Print("Candle5: no setups are on."); return INIT_PARAMETERS_INCORRECT; }
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(50);
-   g_lastBar = iTime(_Symbol, InpTf, 0);
-   if(GlobalVariableCheck(GVN())) g_debt = GlobalVariableGet(GVN());   // keep the recovery state across restarts
-   int n; double dummy;
-   if(Basket(n, dummy) != 0 || n > 0) g_candles = 1;  // a basket from before a restart: continue one step up
+   if(GlobalVariableCheck("C5v5_" + IntegerToString(InpMagic) + "_debt")) g_debt = GlobalVariableGet("C5v5_" + IntegerToString(InpMagic) + "_debt");
    EventSetTimer(1);
-   Print("Candle5 v4 started on ", _Symbol, " ", EnumToString(InpTf), ": ", InpTradesPerCandle, " trades per candle, lots ",
-         DoubleToString(InpLots, 2), " +", DoubleToString(InpLotStep, 2), " per candle up to ", DoubleToString(InpMaxLots, 2),
-         ", close all at +", DoubleToString(InpTargetMoney, 2), " / -", DoubleToString(InpStopMoney, 2));
+   Print("Candle5 v5 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
+         InpExit == EXIT_SETUP ? "setup stop/target" : "basket +" + DoubleToString(InpBasketTarget, 2) + " / -" + DoubleToString(InpBasketStop, 2),
+         ", recovery ", InpRecovery ? "on" : "off");
    return INIT_SUCCEEDED;
   }
 
-void OnDeinit(const int reason)
-  {
-   EventKillTimer();
-   if(g_ema != INVALID_HANDLE) IndicatorRelease(g_ema);
-   Comment("");
-  }
-
-bool Mine(ulong t)
-  {
-   return t != 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic;
-  }
-
-double Basket(int &n, double &lots)
-  {
-   double p = 0; n = 0; lots = 0;
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
-     {
-      ulong t = PositionGetTicket(i);
-      if(!Mine(t)) continue;
-      p += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
-      lots += PositionGetDouble(POSITION_VOLUME);
-      n++;
-     }
-   return p;
-  }
+void OnDeinit(const int reason) { EventKillTimer(); Comment(""); }
 
 double NormLots(double lots)
   {
@@ -128,22 +148,59 @@ double NormLots(double lots)
    return NormalizeDouble(v, 2);
   }
 
+int Basket(double &profit, datetime &first)
+  {
+   int n = 0; profit = 0; first = 0;
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+     {
+      ulong t = PositionGetTicket(i);
+      if(t == 0 || PositionGetInteger(POSITION_MAGIC) != InpMagic || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
+      profit += PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
+      datetime ot = (datetime)PositionGetInteger(POSITION_TIME);
+      if(first == 0 || ot < first) first = ot;
+      n++;
+     }
+   return n;
+  }
+
+bool Recovering() { return InpRecovery && g_debt > 0; }
+
 void CloseAll(string why, double total)
   {
    for(int i = PositionsTotal() - 1; i >= 0; i--)
      {
       ulong t = PositionGetTicket(i);
-      if(Mine(t)) trade.PositionClose(t);
+      if(t != 0 && PositionGetInteger(POSITION_MAGIC) == InpMagic && PositionGetString(POSITION_SYMBOL) == _Symbol) trade.PositionClose(t);
+     }
+   Print("Candle5: ", why, ", closed the basket");
+  }
+
+datetime g_basketOpenTime = 0;
+
+// called when the basket has just disappeared (closed by us, or by the broker at stop/target)
+double g_lastOpenProfit = 0;
+bool   g_hadBasket = false;
+
+void BasketClosed()
+  {
+   // realised result of the last basket from the deal history
+   double total = 0;
+   if(HistorySelect(TimeCurrent() - 7 * 86400, TimeCurrent() + 60))
+     {
+      for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+        {
+         ulong d = HistoryDealGetTicket(i);
+         if(d == 0 || HistoryDealGetInteger(d, DEAL_MAGIC) != InpMagic) continue;
+         if(HistoryDealGetInteger(d, DEAL_ENTRY) != DEAL_ENTRY_OUT) continue;
+         if((datetime)HistoryDealGetInteger(d, DEAL_TIME) < g_basketOpenTime) continue;
+         total += HistoryDealGetDouble(d, DEAL_PROFIT) + HistoryDealGetDouble(d, DEAL_COMMISSION) + HistoryDealGetDouble(d, DEAL_SWAP);
+        }
      }
    g_net += total;
    if(total > 0)
      {
       g_won++;
-      if(g_debt > 0)
-        {
-         g_debt -= total;
-         if(g_debt <= 0) { g_debt = 0; g_recovered++; Print("Candle5: loss fully won back, back to basics"); }
-        }
+      if(g_debt > 0) { g_debt -= total; if(g_debt <= 0) { g_debt = 0; Print("Candle5: loss won back, normal lots again"); } }
      }
    else
      {
@@ -151,90 +208,376 @@ void CloseAll(string why, double total)
       if(InpRecovery)
         {
          g_debt += -total;
-         if(g_debt > InpRecGiveUp)
-           {
-            Print("Candle5: loss to win back (", DoubleToString(g_debt, 2), ") is past ", DoubleToString(InpRecGiveUp, 2), ", accepting it and going back to basics");
-            g_debt = 0; g_gaveUp++;
-           }
+         if(g_debt > InpRecGiveUp) { Print("Candle5: loss to win back is past ", DoubleToString(InpRecGiveUp, 2), ", accepting it"); g_debt = 0; g_gaveUp++; }
         }
      }
-   GlobalVariableSet(GVN(), g_debt);
-   g_candles = 0;
-   Print("Candle5: ", why, ", closed all at ", DoubleToString(total, 2),
-         Recovering() ? ". Recovery mode: " + DoubleToString(g_debt, 2) + " to win back" : ". Normal mode");
+   GlobalVariableSet("C5v5_" + IntegerToString(InpMagic) + "_debt", g_debt);
+   g_last = StringFormat("%s closed at %.2f", g_openId, total);
+   Print("Candle5: basket ", g_openId, " result ", DoubleToString(total, 2), Recovering() ? ", recovering " + DoubleToString(g_debt, 2) : "");
   }
 
-void CheckBasket()
+void OpenBasket(int s, int dir)
   {
-   int n; double lots;
-   double p = Basket(n, lots);
-   if(n == 0) { g_candles = 0; return; }
-   if(p >= TargetNow()) { CloseAll("target reached", p); return; }
-   if(StopNow() > 0 && p <= -StopNow()) CloseAll("STOP reached", p);
-  }
-
-int Direction()
-  {
-   if(InpDir == DIR_BOTH) { g_flip = !g_flip; return g_flip ? 1 : -1; }
-   if(InpDir == DIR_TREND)
+   double stopDist = sStop[s] * ATRV;
+   if(stopDist <= 0) return;
+   double ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(ask <= 0 || bid <= 0) return;
+   if(ask - bid > stopDist * InpMaxSpreadPct / 100.0) { g_last = sId[s] + ": skipped, spread too wide"; Print("Candle5: ", g_last); return; }
+   if(InpDailyLossPct > 0 && g_dayStart > 0 && AccountInfoDouble(ACCOUNT_EQUITY) <= g_dayStart * (1 - InpDailyLossPct / 100.0))
+     { g_last = sId[s] + ": skipped, daily loss limit"; return; }
+   int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
+   double lots = NormLots(Recovering() ? InpRecLots : InpLots);
+   double price = dir > 0 ? ask : bid, sl = 0, tp = 0;
+   if(InpExit == EXIT_SETUP)
      {
-      double e[];
-      if(CopyBuffer(g_ema, 0, 1, 1, e) != 1) return 0;
-      double c = iClose(_Symbol, InpTf, 1);
-      return c > e[0] ? 1 : (c < e[0] ? -1 : 0);
+      sl = NormalizeDouble(price - dir * stopDist, digits);
+      tp = NormalizeDouble(price + dir * stopDist * sTgt[s], digits);
      }
-   double o = iOpen(_Symbol, InpTf, 1), c = iClose(_Symbol, InpTf, 1);
-   return c > o ? 1 : (c < o ? -1 : 0);
-  }
-
-void OnTick()
-  {
-   CheckBasket();
-   datetime t0 = iTime(_Symbol, InpTf, 0);
-   if(t0 == 0 || t0 == g_lastBar) return;
-   g_lastBar = t0;
-
-   int n; double openLots;
-   Basket(n, openLots);
-   int room = InpMaxOpen - n;
-   if(room <= 0) return;
-   double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE), ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
-   if(tv <= 0 || ts <= 0) return;
-   double spread001 = (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)) * tv / ts * 0.01;
-   if(spread001 > InpMaxSpreadMoney) { Print("Candle5: spread costs ", DoubleToString(spread001, 2), " per 0.01 lot, skipping this candle"); return; }
-   int dir = Direction();
-   if(dir == 0) return;
-
-   // target not hit yet on the open basket: this candle's trades are one step bigger
-   if(n == 0) g_candles = 0;
-   double startLots = Recovering() ? InpRecLots : InpLots, maxLots = Recovering() ? InpRecMaxLots : InpMaxLots;
-   double lots = NormLots(MathMin(startLots + InpLotStep * g_candles, maxLots));
-   int k = MathMin(InpTradesPerCandle, room);
    int ok = 0;
-   for(int i = 0; i < k; i++)
+   for(int k = 0; k < InpTrades; k++)
      {
-      bool r = dir > 0 ? trade.Buy(lots, _Symbol, 0, 0, 0, "Candle5") : trade.Sell(lots, _Symbol, 0, 0, 0, "Candle5");
+      bool r = dir > 0 ? trade.Buy(lots, _Symbol, 0, sl, tp, sId[s]) : trade.Sell(lots, _Symbol, 0, sl, tp, sId[s]);
       uint rc = trade.ResultRetcode();
       if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL || rc == TRADE_RETCODE_PLACED)) ok++;
       else { Print("Candle5: order failed: ", rc, " ", trade.ResultRetcodeDescription()); break; }
      }
    if(ok > 0)
      {
-      g_candles++;
-      Print("Candle5: ", ok, " x ", dir > 0 ? "BUY " : "SELL ", DoubleToString(lots, 2), " lots", n > 0 ? " (target not hit yet, lot stepped up)" : "");
+      g_openId = sId[s]; g_basketOpenTime = TimeCurrent(); g_hadBasket = true;
+      g_last = StringFormat("%s: %s %d x %.2f", sId[s], dir > 0 ? "BUY" : "SELL", ok, lots);
+      Print("Candle5: ", g_last, InpExit == EXIT_SETUP ? StringFormat(", stop %.2f away, target %.2f away", stopDist, stopDist * sTgt[s]) : "",
+            sTested[s] ? "" : "  (UNTESTED setup)");
      }
   }
 
+void Manage()
+  {
+   double p; datetime first;
+   int n = Basket(p, first);
+   if(n == 0)
+     {
+      if(g_hadBasket) { g_hadBasket = false; BasketClosed(); }
+      return;
+     }
+   if(InpMaxHoldMin > 0 && first > 0 && TimeCurrent() - first >= InpMaxHoldMin * 60) { CloseAll("max hold time reached", p); return; }
+   if(InpExit == EXIT_BASKET)
+     {
+      double tgt = InpBasketTarget + (Recovering() ? MathMin(g_debt, InpRecChunk) : 0);
+      double stp = Recovering() ? InpRecStop : InpBasketStop;
+      if(p >= tgt) CloseAll("basket target reached", p);
+      else if(stp > 0 && p <= -stp) CloseAll("basket STOP reached", p);
+     }
+  }
+
+void OnTick() { Manage(); }
+
 void OnTimer()
   {
-   CheckBasket();
-   int n; double lots;
-   double p = Basket(n, lots);
-   double nextLots = MathMin((Recovering() ? InpRecLots : InpLots) + InpLotStep * (n > 0 ? g_candles : 0), Recovering() ? InpRecMaxLots : InpMaxLots);
-   Comment("Candle5 v4 (DEMO ONLY)  ", _Symbol, " ", EnumToString(InpTf), "   close all at +", DoubleToString(TargetNow(), 2),
-           " / -", DoubleToString(StopNow(), 2), Recovering() ? "   RECOVERY MODE: " + DoubleToString(g_debt, 2) + " to win back" : "   normal mode", "\n",
-           "Open: ", n, " trades, ", DoubleToString(lots, 2), " lots, profit ", DoubleToString(p, 2), "   next candle: ",
-           DoubleToString(nextLots, 2), " lots\n",
-           "Since start: ", g_won, " baskets won, ", g_lost, " stopped, ", g_recovered, " losses won back, ", g_gaveUp, " accepted, net ", DoubleToString(g_net, 2));
+   int d = (int)(TimeGMT() / 86400);
+   if(d != g_day) { g_day = d; g_dayStart = AccountInfoDouble(ACCOUNT_BALANCE); }
+   Manage();
+   for(int p = 0; p < nP; p++)
+     {
+      datetime t0 = iTime(_Symbol, Tf(pTf[p]), 0);
+      if(t0 == 0) continue;
+      if(pLast[p] == 0) { pLast[p] = t0; continue; }
+      if(t0 == pLast[p]) continue;
+      if(!BuildFeed(_Symbol, Tf(pTf[p]))) continue;
+      pLast[p] = t0;
+      double pr; datetime fi;
+      if(Basket(pr, fi) > 0) continue;                       // one basket at a time
+      int trend = Trend(_Symbol, FeedClose);
+      int off = (int)MathRound((double)(TimeCurrent() - TimeGMT()) / 1800.0) * 1800;
+      MqlDateTime u; TimeToStruct(FeedClose - off, u);
+      for(int s = 0; s < nS; s++)
+        {
+         if(sTf[s] != pTf[p]) continue;
+         int dir = Signal(sStrat[s]);
+         if(dir == 0) continue;
+         if(sTrend[s] && trend != dir) continue;
+         if(sHours[s] && !(u.hour >= 7 && u.hour < 17)) continue;
+         OpenBasket(s, dir);
+         break;
+        }
+     }
+   double p; datetime first;
+   int n = Basket(p, first);
+   string setups = "";
+   for(int s = 0; s < nS; s++) setups += (s > 0 ? ", " : "") + sId[s];
+   Comment("Candle5 v5 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
+           "Exit: ", InpExit == EXIT_SETUP ? "setup stop/target" : StringFormat("basket +%.2f / -%.2f", InpBasketTarget, InpBasketStop),
+           "   recovery ", InpRecovery ? (Recovering() ? "ON, " + DoubleToString(g_debt, 2) + " to win back" : "on, nothing to win back") : "off", "\n",
+           "Open basket: ", n > 0 ? StringFormat("%s, %d trades, %.2f", g_openId, n, p) : "none, waiting for a signal", "\n",
+           "Last: ", g_last, "\n",
+           "Since start: ", g_won, " baskets won, ", g_lost, " lost, net ", DoubleToString(g_net, 2));
+  }
+
+//+------------------------------------------------------------------+
+//| trend: last closed m15 and h1 candles vs their EMA 50            |
+//+------------------------------------------------------------------+
+int Side(string sym, ENUM_TIMEFRAMES tf, int mins, datetime t)
+  {
+   MqlRates r[];
+   int got = CopyRates(sym, tf, 0, 470, r);
+   if(got < 70) return 0;
+   int idx = got - 1;
+   while(idx >= 0 && r[idx].time + mins * 60 > t) idx--;
+   if(idx < 60) return 0;
+   int st = MathMax(0, idx - 400);
+   double k = 2.0 / 51.0, e = r[st].close;
+   for(int j = st + 1; j <= idx; j++) e = r[j].close * k + e * (1 - k);
+   return r[idx].close > e ? 1 : -1;
+  }
+
+int Trend(string sym, datetime t)
+  {
+   int a = Side(sym, PERIOD_M15, 15, t), b = Side(sym, PERIOD_H1, 60, t);
+   if(a == 1 && b == 1) return 1;
+   if(a == -1 && b == -1) return -1;
+   return 0;
+  }
+
+//+------------------------------------------------------------------+
+//| indicators on the last 400 closed candles (same formulas as the test)
+//+------------------------------------------------------------------+
+void EmaArr(const double &v[], int n, double &o[])
+  {
+   int len = ArraySize(v); ArrayResize(o, len);
+   double k = 2.0 / (n + 1), e = v[0];
+   for(int x = 0; x < len; x++) { e = (x == 0) ? v[0] : v[x] * k + e * (1 - k); o[x] = e; }
+  }
+
+void SmaArr(const double &v[], int n, double &o[])
+  {
+   int len = ArraySize(v); ArrayResize(o, len);
+   double s = 0;
+   for(int x = 0; x < len; x++) { s += v[x]; if(x >= n) s -= v[x - n]; o[x] = s / MathMin(x + 1, n); }
+  }
+
+void RsiArr(const double &v[], int n, double &o[])
+  {
+   int len = ArraySize(v); ArrayResize(o, len);
+   o[0] = 50; double g = 0, l = 0;
+   for(int x = 1; x < len; x++)
+     {
+      double d = v[x] - v[x - 1], up = MathMax(d, 0), dn = MathMax(-d, 0);
+      if(x <= n) { g += up / n; l += dn / n; }
+      else { g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn) / n; }
+      o[x] = x < n ? 50 : (l == 0 ? 100 : 100 - 100 / (1 + g / l));
+     }
+  }
+
+bool BuildFeed(string sym, ENUM_TIMEFRAMES tf)
+  {
+   MqlRates r[];
+   int got = CopyRates(sym, tf, 1, 400, r);      // closed candles, oldest first
+   if(got < 130) return false;
+   ArrayResize(O, got); ArrayResize(H, got); ArrayResize(L, got); ArrayResize(C, got); ArrayResize(V, got);
+   for(int x = 0; x < got; x++) { O[x] = r[x].open; H[x] = r[x].high; L[x] = r[x].low; C[x] = r[x].close; V[x] = (double)r[x].tick_volume; }
+   I = got - 1;
+   FeedClose = r[I].time + PeriodSeconds(tf);
+   EmaArr(C, 9, E9); EmaArr(C, 21, E21); EmaArr(C, 50, E50);
+   RsiArr(C, 7, R7); RsiArr(C, 14, R14);
+   double mid[]; SmaArr(C, 20, mid);
+   ArrayResize(BBU, got); ArrayResize(BBL, got);
+   for(int x = 0; x < got; x++)
+     {
+      int s0 = MathMax(0, x - 19); double m = 0;
+      for(int y = s0; y <= x; y++) m += C[y];
+      m /= (x - s0 + 1);
+      double v = 0;
+      for(int y = s0; y <= x; y++) v += (C[y] - m) * (C[y] - m);
+      double sd = MathSqrt(v / (x - s0 + 1));
+      BBU[x] = mid[x] + 2 * sd; BBL[x] = mid[x] - 2 * sd;
+     }
+   double e12[], e26[];
+   EmaArr(C, 12, e12); EmaArr(C, 26, e26);
+   ArrayResize(MAC, got);
+   for(int x = 0; x < got; x++) MAC[x] = e12[x] - e26[x];
+   EmaArr(MAC, 9, SIG);
+   double kraw[]; ArrayResize(kraw, got);
+   for(int x = 0; x < got; x++)
+     {
+      int s0 = MathMax(0, x - 13); double hh = -DBL_MAX, ll = DBL_MAX;
+      for(int y = s0; y <= x; y++) { hh = MathMax(hh, H[y]); ll = MathMin(ll, L[y]); }
+      kraw[x] = (hh == ll) ? 50 : (C[x] - ll) / (hh - ll) * 100;
+     }
+   SmaArr(kraw, 3, KK); SmaArr(KK, 3, DD);
+   double sum = 0; int cnt = 0;                     // ATR 14: simple average of true range
+   for(int x = MathMax(1, I - 13); x <= I; x++)
+     {
+      double pc = C[x - 1];
+      sum += MathMax(H[x] - L[x], MathMax(MathAbs(H[x] - pc), MathAbs(L[x] - pc))); cnt++;
+     }
+   ATRV = cnt > 0 ? sum / cnt : 0;
+   return true;
+  }
+
+double Hh(int end, int n) { double m = -DBL_MAX; for(int x = end - n; x < end; x++) m = MathMax(m, H[x]); return m; }
+double Ll(int end, int n) { double m = DBL_MAX;  for(int x = end - n; x < end; x++) m = MathMin(m, L[x]); return m; }
+double Av(int end, int n) { double s = 0; for(int x = end - n; x < end; x++) s += V[x]; return s / n; }
+
+//+------------------------------------------------------------------+
+//| the 13 strategies, as tested                                     |
+//+------------------------------------------------------------------+
+int Signal(string name)
+  {
+   if(name == "pullback")  return Pullback();
+   if(name == "sweep")     return Sweep();
+   if(name == "pinbar")    return Pinbar();
+   if(name == "engulf")    return Engulf();
+   if(name == "bb")        return Boll();
+   if(name == "cross")     return Cross();
+   if(name == "snr")       return Snr();
+   if(name == "fvg")       return Fvg();
+   if(name == "retest")    return Retest();
+   if(name == "macd")      return Macd();
+   if(name == "stoch")     return Stoch();
+   if(name == "volclimax") return VolClimax();
+   if(name == "volbreak")  return VolBreak();
+   return 0;
+  }
+
+int Pullback()
+  {
+   int i = I;
+   double lo = MathMin(R7[i - 1], MathMin(R7[i - 2], R7[i - 3])), hi = MathMax(R7[i - 1], MathMax(R7[i - 2], R7[i - 3]));
+   bool up = C[i] > E50[i] && E21[i] > E50[i], dn = C[i] < E50[i] && E21[i] < E50[i];
+   if(up && lo < 35 && C[i] > O[i] && C[i] > E9[i] && R7[i] > R7[i - 1]) return 1;
+   if(dn && hi > 65 && C[i] < O[i] && C[i] < E9[i] && R7[i] < R7[i - 1]) return -1;
+   return 0;
+  }
+
+int Sweep()
+  {
+   int i = I; double hi = Hh(i, 20), lo = Ll(i, 20);
+   if(L[i] < lo && C[i] > lo && C[i] > O[i]) return 1;
+   if(H[i] > hi && C[i] < hi && C[i] < O[i]) return -1;
+   return 0;
+  }
+
+int Pinbar()
+  {
+   int i = I; double o = O[i], h = H[i], l = L[i], c = C[i], body = MathAbs(c - o), full = h - l;
+   if(full <= 0) return 0;
+   double lw = MathMin(o, c) - l, uw = h - MathMax(o, c), hi = Hh(i, 20), lo = Ll(i, 20), near = (hi - lo) * 0.15;
+   if(lw >= 2 * body && lw >= 0.6 * full && l <= lo + near) return 1;
+   if(uw >= 2 * body && uw >= 0.6 * full && h >= hi - near) return -1;
+   return 0;
+  }
+
+int Engulf()
+  {
+   int i = I, p = i - 1;
+   if(C[p] < O[p] && C[i] > O[i] && C[i] >= O[p] && O[i] <= C[p] && C[i] > E50[i]) return 1;
+   if(C[p] > O[p] && C[i] < O[i] && C[i] <= O[p] && O[i] >= C[p] && C[i] < E50[i]) return -1;
+   return 0;
+  }
+
+int Boll()
+  {
+   int i = I;
+   if(C[i - 1] < BBL[i - 1] && C[i] > BBL[i] && R14[i - 1] < 30) return 1;
+   if(C[i - 1] > BBU[i - 1] && C[i] < BBU[i] && R14[i - 1] > 70) return -1;
+   return 0;
+  }
+
+int Cross()
+  {
+   int i = I; double was = E9[i - 1] - E21[i - 1], now = E9[i] - E21[i];
+   if(was <= 0 && now > 0 && C[i] > E50[i]) return 1;
+   if(was >= 0 && now < 0 && C[i] < E50[i]) return -1;
+   return 0;
+  }
+
+int Snr()
+  {
+   int i = I;
+   for(int j = i - 4; j > i - 101; j--)
+     {
+      double lv = C[j];
+      if(lv > C[j - 1] && lv > C[j - 2] && lv > C[j + 1] && lv > C[j + 2])
+        {
+         if(!(H[i] >= lv && C[i] < lv && C[i] < O[i])) continue;
+         bool fresh = true;
+         for(int m = j + 2; m < i; m++) if(!(H[m] < lv)) { fresh = false; break; }
+         if(fresh) return -1;
+        }
+      else if(lv < C[j - 1] && lv < C[j - 2] && lv < C[j + 1] && lv < C[j + 2])
+        {
+         if(!(L[i] <= lv && C[i] > lv && C[i] > O[i])) continue;
+         bool fresh = true;
+         for(int m = j + 2; m < i; m++) if(!(L[m] > lv)) { fresh = false; break; }
+         if(fresh) return 1;
+        }
+     }
+   return 0;
+  }
+
+int Fvg()
+  {
+   int i = I;
+   for(int a = i - 1; a > i - 13; a--)
+     {
+      if(L[a] > H[a - 2])
+        {
+         double top = L[a], bot = H[a - 2]; bool ok = true;
+         for(int m = a + 1; m < i; m++) if(!(L[m] > top)) { ok = false; break; }
+         if(ok && L[i] <= top && C[i] > bot && C[i] > O[i]) return 1;
+        }
+      else if(H[a] < L[a - 2])
+        {
+         double bot = H[a], top = L[a - 2]; bool ok = true;
+         for(int m = a + 1; m < i; m++) if(!(H[m] < bot)) { ok = false; break; }
+         if(ok && H[i] >= bot && C[i] < top && C[i] < O[i]) return -1;
+        }
+     }
+   return 0;
+  }
+
+int Retest()
+  {
+   int i = I; double hi = Hh(i - 5, 20), lo = Ll(i - 5, 20);
+   bool bu = false, bd = false;
+   for(int j = i - 5; j < i; j++) { if(C[j] > hi) bu = true; if(C[j] < lo) bd = true; }
+   if(bu && !bd && L[i] <= hi && C[i] > hi && C[i] > O[i]) return 1;
+   if(bd && !bu && H[i] >= lo && C[i] < lo && C[i] < O[i]) return -1;
+   return 0;
+  }
+
+int Macd()
+  {
+   int i = I; double was = MAC[i - 1] - SIG[i - 1], now = MAC[i] - SIG[i];
+   if(was <= 0 && now > 0 && C[i] > E50[i]) return 1;
+   if(was >= 0 && now < 0 && C[i] < E50[i]) return -1;
+   return 0;
+  }
+
+int Stoch()
+  {
+   int i = I; double was = KK[i - 1] - DD[i - 1], now = KK[i] - DD[i];
+   if(was <= 0 && now > 0 && KK[i - 1] < 20) return 1;
+   if(was >= 0 && now < 0 && KK[i - 1] > 80) return -1;
+   return 0;
+  }
+
+int VolClimax()
+  {
+   int i = I; double a = Av(i, 20), full = H[i] - L[i];
+   if(a <= 0 || full <= 0 || V[i] < 2 * a) return 0;
+   double lw = MathMin(O[i], C[i]) - L[i], uw = H[i] - MathMax(O[i], C[i]);
+   if(lw >= 0.5 * full && L[i] <= Ll(i, 10)) return 1;
+   if(uw >= 0.5 * full && H[i] >= Hh(i, 10)) return -1;
+   return 0;
+  }
+
+int VolBreak()
+  {
+   int i = I; double a = Av(i, 20);
+   if(a <= 0 || V[i] < 1.5 * a) return 0;
+   if(C[i] > Hh(i, 20) && C[i] > O[i]) return 1;
+   if(C[i] < Ll(i, 20) && C[i] < O[i]) return -1;
+   return 0;
   }
 //+------------------------------------------------------------------+
+

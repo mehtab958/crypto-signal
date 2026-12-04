@@ -1,0 +1,24 @@
+name: Transcribe audio (Whisper)
+
+on:
+  push:
+    branches: [transcribe]
+
+jobs:
+  whisper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Whisper
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu openai-whisper
+      - name: Transcribe (original language)
+        run: |
+          whisper audio.mp3 --model medium --task transcribe --output_format srt --output_dir out_tr --fp16 False
+          echo "=== TRANSCRIPT ==="; cat out_tr/audio.srt
+      - name: Translate to English
+        run: |
+          whisper audio.mp3 --model medium --task translate --output_format srt --output_dir out_en --fp16 False
+          echo "=== ENGLISH ==="; cat out_en/audio.srt

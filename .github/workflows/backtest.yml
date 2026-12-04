@@ -1,4 +1,4 @@
-name: Candle5 v5 + m5 cross on 6 months of gold
+name: VSA search on 6 months of gold
 
 on:
   push:
@@ -17,5 +17,5 @@ jobs:
           path: backtest
           github-token: ${{ github.token }}
           run-id: 47331639327
-      - name: Backtest
-        run: pip install -q websockets && cd backtest && ls -la gold180.json.gz && python3 bt24b.py
+      - name: VSA search
+        run: pip install -q websockets numpy && cd backtest && ls -la gold180.json.gz && SYM=gold python3 bt27.py

@@ -1285,22 +1285,20 @@
   [
    1796391353,
    942.5
+  ],
+  [
+   1796420446,
+   942.5
   ]
  ],
  "cooldown": {},
- "runs": 53,
+ "runs": 54,
  "summary": {
-  "updated": 1796391353,
+  "updated": 1796420446,
   "api_ok": true,
   "coins": 122,
   "studied": 60,
-  "signals": [
-   [
-    "RAREUSDT",
-    1,
-    "pullback"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
   "paused": [
    "oversold bounce"

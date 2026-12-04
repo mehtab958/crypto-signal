@@ -1,4 +1,4 @@
-name: One trade every 5 minutes +3/-10 on 6 months of gold
+name: Malaysian SnR search on 6 months of gold
 
 on:
   push:
@@ -18,4 +18,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: VSA search
-        run: cd backtest && ls -la gold180.json.gz && python3 bt28.py
+        run: cd backtest && ls -la gold180.json.gz && pip install -q numpy && SYM=gold python3 bt29.py

@@ -89,3 +89,27 @@ def smc_all(d, i):
     return p["idm"][i] or p["choch"][i] or p["mmc"][i] or p["ob"][i]
 
 SMC = [("smc_ob", smc_ob), ("smc_choch", smc_choch), ("smc_idm", smc_idm), ("mmc_asia", mmc_asia), ("smc_all", smc_all)]
+
+# ---- SMC + VSA confirmation ----
+from vsa import vsa_ndns, vsa_sv, vsa_utsp, vsa_test
+
+def _vsa_any(d, i, s):
+    for k in (i, i - 1):
+        for f in (vsa_sv, vsa_utsp, vsa_test, vsa_ndns):
+            if f(d, k) == s: return True
+    return False
+
+def _with(fn, mode):
+    def g(d, i):
+        s = fn(d, i)
+        if not s: return 0
+        if mode == "any": return s if _vsa_any(d, i, s) else 0
+        a = d.av(i, 20)
+        if mode == "low": return s if d.V[i] < a else 0              # quiet tap: no supply / no demand at the zone
+        if mode == "high": return s if d.V[i] > 1.5 * a else 0       # strong reaction: stopping volume at the zone
+        return 0
+    return g
+
+SMC_VSA = [("smc_ob", smc_ob), ("smc_choch", smc_choch), ("smc_all", smc_all),
+           ("ob+vsa", _with(smc_ob, "any")), ("ob+lowvol", _with(smc_ob, "low")), ("ob+highvol", _with(smc_ob, "high")),
+           ("choch+vsa", _with(smc_choch, "any")), ("all+vsa", _with(smc_all, "any")), ("mmc+vsa", _with(mmc_asia, "any"))]

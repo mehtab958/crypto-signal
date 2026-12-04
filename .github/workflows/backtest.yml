@@ -1,4 +1,4 @@
-name: Gold 1,872-setup search (6 months)
+name: Gold ladder 6-month test
 
 on:
   push:
@@ -6,27 +6,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  download:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1, 2, 3]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Download gold days
-        run: cd backtest && python3 golddl.py ${{ matrix.part }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gold-part-${{ matrix.part }}
-          path: backtest/gold_part_${{ matrix.part }}.json.gz
-
-  search:
-    needs: download
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -34,12 +16,7 @@ jobs:
           pattern: gold-part-*
           merge-multiple: true
           path: backtest
-      - name: Search
-        run: pip install -q websockets numpy && cd backtest && SYM=gold python3 bt23.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: gold-180
-          path: |
-            backtest/gold180.json.gz
-            backtest/survivors_gold.json
+          github-token: ${{ github.token }}
+          run-id: 47331639327
+      - name: Backtest
+        run: cd backtest && ls -la gold_part_*.json.gz && python3 bt25.py

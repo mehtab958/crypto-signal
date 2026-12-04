@@ -1,4 +1,4 @@
-name: HOD-LOD zone fade on 6 months of gold
+name: Asia-open volume profile sweep on 6 months of gold
 
 on:
   push:
@@ -18,4 +18,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: Backtest
-        run: cd backtest && python3 bt34.py
+        run: cd backtest && python3 bt35.py

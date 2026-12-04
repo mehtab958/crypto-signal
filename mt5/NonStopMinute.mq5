@@ -1,7 +1,7 @@
 //+------------------------------------------------------------------+
 //| NonStop Minute v1.0 - Bitcoin, every 1-minute candle             |
 //| Every new 1-minute candle it opens 5 trades (max 25 open).       |
-//| ALL trades close together at the total profit target (+30) or   |
+//| ALL trades close together at the total profit target (+20) or   |
 //| the total loss (-90), in your account currency (cents on a cent  |
 //| account), like the gold every-candle bot.                        |
 //| Direction from NonStop's analysis: the latest signal of its 10   |
@@ -11,8 +11,8 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.05"
-#property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +30 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
+#property version   "1.06"
+#property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +20 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
 
@@ -35,7 +35,7 @@ input double    InpLotStep         = 0.0;        // Add this to the lot on each 
 input double    InpMaxLots         = 0.05;       // Max lots per trade
 
 input group "Close all (account currency: cents on a cent account)"
-input double    InpTarget          = 30.0;       // Close ALL at this total profit
+input double    InpTarget          = 20.0;       // Close ALL at this total profit
 input double    InpStop            = 90.0;       // Close ALL at this total loss
 
 input group "Safety"

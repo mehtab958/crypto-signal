@@ -122,13 +122,13 @@ def run(per=5, base=1, step=1, maxoz=5, tgt=1.0, stop=15.0, spread=0.20, cap=25,
                 recovered=recovered, gaveup=gaveup, recb=rec_baskets, up=sum(1 for x in days_net.values() if x > 0), days=len(days_net))
 
 print("Start $10,000. Spread $0.20 per 0.01 lot per trade unless noted.")
-for name, args in (("v4 as designed", {}),
-                   ("v3 (no recovery mode)", dict(rec=False)),
-                   ("v4, recovery lots same as normal", dict(rbase=1, rmax=5)),
-                   ("v4, give up at $30", dict(giveup=30.0)),
-                   ("v4, give up at $150", dict(giveup=150.0)),
-                   ("v4, chunk $15 (whole loss at once)", dict(chunk=15.0)),
-                   ("v4, spread 0.30", dict(spread=0.30))):
+for name, args in (("v4 as built (up to $5 per basket)", {}),
+                   ("up to $3 per basket", dict(chunk=3.0)),
+                   ("up to $2 per basket", dict(chunk=2.0)),
+                   ("up to $1 per basket", dict(chunk=1.0)),
+                   ("$2 per basket, never give up", dict(chunk=2.0, giveup=1e9)),
+                   ("$2 per basket, normal lots", dict(chunk=2.0, rbase=1, rmax=5, rstop=15.0)),
+                   ("$2, normal lots, never give up", dict(chunk=2.0, rbase=1, rmax=5, rstop=15.0, giveup=1e9))):
     r = run(**args)
     print("%-36s trades %6d | baskets won %5d, stopped %4d (%.0f%% won) | losses fully recovered %4d, given up %3d | net %+7.0f $ | lowest %6.0f $ %s| biggest loss %4.0f $ | days up %d/%d" % (
         name, r["trades"], r["won"], r["lost"], 100 * r["won"] / max(1, r["won"] + r["lost"]), r["recovered"], r["gaveup"], r["net"],

@@ -1,4 +1,4 @@
-name: Gold ladder 6-month test
+name: Candle5 v5 candidates (signal entries) on 6 months of gold
 
 on:
   push:
@@ -13,10 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: gold-part-*
-          merge-multiple: true
+          name: gold-180
           path: backtest
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: Backtest
-        run: cd backtest && ls -la gold_part_*.json.gz && python3 bt25.py
+        run: pip install -q websockets && cd backtest && ls -la gold180.json.gz && python3 bt24.py

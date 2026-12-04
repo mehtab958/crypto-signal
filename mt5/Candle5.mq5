@@ -1,18 +1,22 @@
 //+------------------------------------------------------------------+
-//| Candle5.mq5  v5.1 - DEMO ONLY                                    |
+//| Candle5.mq5  v6 - DEMO ONLY                                      |
 //| No more trades on every candle. It opens the 5-trade basket only |
 //| when one of the gold setups from the 6-month test signals:       |
 //|   - 15-min pullback, London + New York hours                     |
 //|   - 15-min engulfing, London + New York hours                    |
 //|   - 15-min fair-value gap with the 15m/1h trend                  |
 //|   - 5-min EMA 9/21 cross on the EMA 50 side (added in v5.1)      |
+//|   - 15-min SMC CHoCH order block with the trend (added in v6)     |
+//| Also built in (off by default, they did not help in the test):  |
+//|   SMC order blocks, IDM (inducement sweep), MMC (Asian range      |
+//|   manipulation), VSA confirmation and VSA No Supply/No Demand.   |
 //| Default exit: the setup's own tested stop and target (ATR based).|
 //| The old basket exit (+$ / -$) and recovery mode are still there  |
 //| as settings, OFF by default, because they lost in the test.      |
 //| One basket at a time. It refuses to run on a real account.       |
 //+------------------------------------------------------------------+
 #property copyright "Candle5 (demo only)"
-#property version   "5.10"
+#property version   "6.00"
 #property description "DEMO ONLY. Opens a 5-trade basket only on tested gold signals (pullback, engulfing, fair-value gap, 5-min EMA cross)."
 #property description "Default exit: the setup's own stop and target. Basket exit and recovery mode are optional."
 
@@ -29,6 +33,24 @@ input bool      InpPullback     = true;        // 15-min pullback, London+NY hou
 input bool      InpEngulf       = true;        // 15-min engulfing, London+NY hours (stop 2.0 ATR, target 1x)
 input bool      InpFvg          = true;        // 15-min fair-value gap with trend (stop 2.0 ATR, target 1x)
 input bool      InpCross        = true;        // 5-min EMA 9/21 cross on the EMA 50 side (stop 2.0 ATR, target 2x)
+
+enum ENUM_VSA_CONFIRM
+  {
+   VSA_OFF  = 0, // Off
+   VSA_ANY  = 1, // Any VSA signal the same way (tap candle or the one before)
+   VSA_LOW  = 2, // Low-volume tap (No Supply / No Demand at the zone)
+   VSA_HIGH = 3  // High-volume reaction (stopping volume at the zone)
+  };
+
+input group "SMC / IDM / MMC (15-min)"
+input bool      InpSmcChoch     = true;        // SMC CHoCH order block, with the 15m/1h trend (improved v5.1 in the test)
+input bool      InpSmcOb        = false;       // SMC order block after any break (BOS or CHoCH), with the trend
+input bool      InpSmcIdm       = false;       // SMC order block only after the inducement (IDM) was swept, with the trend
+input bool      InpMmc          = false;       // MMC: Asian range (00-06 UTC) swept and reclaimed 07-16 UTC (lost in the test)
+input ENUM_VSA_CONFIRM InpVsaConfirm = VSA_OFF; // VSA confirmation for SMC / IDM / MMC entries
+
+input group "VSA"
+input bool      InpVsaNdns      = false;       // 5-min VSA No Supply / No Demand with the EMA trend (UNTESTED as a signal)
 input string    InpExtra        = "";          // More setups (UNTESTED): minutes,strategy,trend,LNhours,stopATR,target;...
 
 input group "Basket"
@@ -67,6 +89,9 @@ int      pTf[];
 datetime pLast[];
 // feed (filled by BuildFeed)
 double   O[], H[], L[], C[], V[], E9[], E21[], E50[], R7[], R14[], BBU[], BBL[], MAC[], SIG[], KK[], DD[];
+datetime TT[];
+bool     g_smcReady = false;
+int      g_sOb = 0, g_sChoch = 0, g_sIdm = 0, g_sMmc = 0;
 int      I = 0;
 double   ATRV = 0;
 datetime FeedClose = 0;
@@ -113,6 +138,11 @@ int OnInit()
    if(InpEngulf)   AddSetup(15, "engulf",   false, true, 2.0, 1.0, true);
    if(InpFvg)      AddSetup(15, "fvg",      true,  false, 2.0, 1.0, true);
    if(InpCross)    AddSetup(5,  "cross",    false, false, 2.0, 2.0, true);
+   if(InpSmcChoch) AddSetup(15, "smc_choch", true, false, 2.0, 2.0, true);
+   if(InpSmcOb)    AddSetup(15, "smc_ob",    true, false, 2.0, 2.0, false);
+   if(InpSmcIdm)   AddSetup(15, "smc_idm",   true, false, 2.0, 2.0, false);
+   if(InpMmc)      AddSetup(15, "mmc_asia",  false, false, 2.0, 2.0, false);
+   if(InpVsaNdns)  AddSetup(5,  "vsa_ndns",  false, false, 2.0, 2.0, false);
    string parts[];
    int n = StringSplit(InpExtra, ';', parts);
    for(int i = 0; i < n; i++)
@@ -133,7 +163,7 @@ int OnInit()
    trade.SetDeviationInPoints(50);
    if(GlobalVariableCheck("C5v5_" + IntegerToString(InpMagic) + "_debt")) g_debt = GlobalVariableGet("C5v5_" + IntegerToString(InpMagic) + "_debt");
    EventSetTimer(1);
-   Print("Candle5 v5.1 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
+   Print("Candle5 v6 started on ", _Symbol, ": ", nS, " setups, ", InpTrades, " x ", DoubleToString(InpLots, 2), " lots per signal, exit ",
          InpExit == EXIT_SETUP ? "setup stop/target" : "basket +" + DoubleToString(InpBasketTarget, 2) + " / -" + DoubleToString(InpBasketStop, 2),
          ", recovery ", InpRecovery ? "on" : "off");
    return INIT_SUCCEEDED;
@@ -307,7 +337,7 @@ void OnTimer()
    int n = Basket(p, first);
    string setups = "";
    for(int s = 0; s < nS; s++) setups += (s > 0 ? ", " : "") + sId[s];
-   Comment("Candle5 v5.1 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
+   Comment("Candle5 v6 (DEMO ONLY)  ", _Symbol, "   entries: ", setups, "\n",
            "Exit: ", InpExit == EXIT_SETUP ? "setup stop/target" : StringFormat("basket +%.2f / -%.2f", InpBasketTarget, InpBasketStop),
            "   recovery ", InpRecovery ? (Recovering() ? "ON, " + DoubleToString(g_debt, 2) + " to win back" : "on, nothing to win back") : "off", "\n",
            "Open basket: ", n > 0 ? StringFormat("%s, %d trades, %.2f", g_openId, n, p) : "none, waiting for a signal", "\n",
@@ -376,7 +406,9 @@ bool BuildFeed(string sym, ENUM_TIMEFRAMES tf)
    int got = CopyRates(sym, tf, 1, 400, r);      // closed candles, oldest first
    if(got < 130) return false;
    ArrayResize(O, got); ArrayResize(H, got); ArrayResize(L, got); ArrayResize(C, got); ArrayResize(V, got);
-   for(int x = 0; x < got; x++) { O[x] = r[x].open; H[x] = r[x].high; L[x] = r[x].low; C[x] = r[x].close; V[x] = (double)r[x].tick_volume; }
+   ArrayResize(TT, got);
+   for(int x = 0; x < got; x++) { O[x] = r[x].open; H[x] = r[x].high; L[x] = r[x].low; C[x] = r[x].close; V[x] = (double)r[x].tick_volume; TT[x] = r[x].time; }
+   g_smcReady = false;
    I = got - 1;
    FeedClose = r[I].time + PeriodSeconds(tf);
    EmaArr(C, 9, E9); EmaArr(C, 21, E21); EmaArr(C, 50, E50);
@@ -438,6 +470,17 @@ int Signal(string name)
    if(name == "stoch")     return Stoch();
    if(name == "volclimax") return VolClimax();
    if(name == "volbreak")  return VolBreak();
+   if(name == "vsa_ndns")  return VsaNdns(I);
+   if(name == "smc_ob" || name == "smc_choch" || name == "smc_idm" || name == "mmc_asia")
+     {
+      if(!g_smcReady) { SmcCompute(); g_smcReady = true; }
+      int sg = name == "smc_ob" ? g_sOb : (name == "smc_choch" ? g_sChoch : (name == "smc_idm" ? g_sIdm : g_sMmc));
+      if(sg == 0 || InpVsaConfirm == VSA_OFF) return sg;
+      if(InpVsaConfirm == VSA_ANY) return VsaAny(sg) ? sg : 0;
+      double av = Av(I, 20);
+      if(InpVsaConfirm == VSA_LOW)  return V[I] < av ? sg : 0;
+      return V[I] > 1.5 * av ? sg : 0;
+     }
    return 0;
   }
 
@@ -584,3 +627,167 @@ int VolBreak()
   }
 //+------------------------------------------------------------------+
 
+//+------------------------------------------------------------------+
+//| VSA (spread = candle range, volume = tick volume, vs last 20)    |
+//+------------------------------------------------------------------+
+double AvSpread(int i, int n = 20) { double s = 0; for(int k = i - n; k < i; k++) s += H[k] - L[k]; return s / n; }
+double ClosePos(int i) { double r = H[i] - L[i]; return r > 0 ? (C[i] - L[i]) / r : 0.5; }
+double HhAt(int end, int n) { double m = -DBL_MAX; for(int x = end - n; x < end; x++) m = MathMax(m, H[x]); return m; }
+double LlAt(int end, int n) { double m = DBL_MAX; for(int x = end - n; x < end; x++) m = MathMin(m, L[x]); return m; }
+
+int VsaNdns(int i)
+  {
+   if(!(H[i] - L[i] < 0.7 * AvSpread(i) && V[i] < V[i - 1] && V[i] < V[i - 2])) return 0;
+   if(C[i] < O[i] && C[i] > E50[i] && E21[i] > E50[i]) return 1;     // No Supply in an uptrend
+   if(C[i] > O[i] && C[i] < E50[i] && E21[i] < E50[i]) return -1;    // No Demand in a downtrend
+   return 0;
+  }
+int VsaSv(int i)
+  {
+   if(V[i] < 2.0 * Av(i, 20) || H[i] - L[i] < 1.2 * AvSpread(i)) return 0;
+   double p = ClosePos(i);
+   if(L[i] <= LlAt(i, 10) && p >= 0.5) return 1;                     // stopping volume
+   if(H[i] >= HhAt(i, 10) && p <= 0.5) return -1;                    // buying climax
+   return 0;
+  }
+int VsaUtsp(int i)
+  {
+   if(V[i] < 1.3 * Av(i, 20)) return 0;
+   double p = ClosePos(i);
+   if(H[i] > HhAt(i, 20) && p <= 1.0 / 3) return -1;                 // upthrust
+   if(L[i] < LlAt(i, 20) && p >= 2.0 / 3) return 1;                  // spring
+   return 0;
+  }
+int VsaTest(int i)
+  {
+   double mx = 0; for(int k = i - 10; k < i; k++) mx = MathMax(mx, V[k]);
+   if(!(mx > 2.0 * Av(i - 10, 20))) return 0;
+   if(!(H[i] - L[i] < 0.8 * AvSpread(i) && V[i] < V[i - 1] && V[i] < V[i - 2])) return 0;
+   double p = ClosePos(i);
+   if(L[i] < MathMin(L[i - 1], L[i - 2]) && p >= 0.5) return 1;
+   if(H[i] > MathMax(H[i - 1], H[i - 2]) && p <= 0.5) return -1;
+   return 0;
+  }
+bool VsaAny(int s)
+  {
+   for(int k = I; k >= I - 1; k--)
+      if(VsaSv(k) == s || VsaUtsp(k) == s || VsaTest(k) == s || VsaNdns(k) == s) return true;
+   return false;
+  }
+
+//+------------------------------------------------------------------+
+//| SMC / IDM / MMC on the feed (same rules as the Python test)      |
+//+------------------------------------------------------------------+
+struct SmcZone
+  {
+   int    dir;
+   double lo, hi;
+   int    born;
+   bool   choch, hasIdm, swept, done;
+   double idm;
+  };
+
+void SmcCompute()
+  {
+   g_sOb = 0; g_sChoch = 0; g_sIdm = 0; g_sMmc = 0;
+   int n = I + 1;
+   if(n < 30) return;
+   bool sh[], sl[];
+   ArrayResize(sh, n); ArrayResize(sl, n);
+   for(int j = 0; j < n; j++) { sh[j] = false; sl[j] = false; }
+   for(int j = 2; j < n - 2; j++)
+     {
+      if(H[j] > MathMax(H[j - 1], H[j - 2]) && H[j] > MathMax(H[j + 1], H[j + 2])) sh[j] = true;
+      if(L[j] < MathMin(L[j - 1], L[j - 2]) && L[j] < MathMin(L[j + 1], L[j + 2])) sl[j] = true;
+     }
+   SmcZone z[];
+   int nz = 0;
+   int lastSh = -1, lastSl = -1, trend = 0;
+   bool shUsed = false, slUsed = false;
+   for(int i = 4; i < n; i++)
+     {
+      int j = i - 2;
+      if(j < n - 2 && sh[j]) { lastSh = j; shUsed = false; }
+      if(j < n - 2 && sl[j]) { lastSl = j; slUsed = false; }
+      for(int q = 0; q < nz; q++)
+        {
+         if(z[q].done) continue;
+         if(!z[q].hasIdm && i - z[q].born >= 3 && j < n - 2)
+           {
+            if(z[q].dir > 0 && sl[j] && j > z[q].born) { z[q].idm = L[j]; z[q].hasIdm = true; }
+            if(z[q].dir < 0 && sh[j] && j > z[q].born) { z[q].idm = H[j]; z[q].hasIdm = true; }
+           }
+         if(z[q].hasIdm && !z[q].swept)
+            if((z[q].dir > 0 && L[i] < z[q].idm) || (z[q].dir < 0 && H[i] > z[q].idm)) z[q].swept = true;
+        }
+      for(int q = 0; q < nz; q++)
+        {
+         if(z[q].done || i <= z[q].born) continue;
+         if(i - z[q].born > 150) { z[q].done = true; continue; }
+         if(z[q].dir > 0)
+           {
+            if(C[i] < z[q].lo) { z[q].done = true; continue; }
+            if(L[i] <= z[q].hi && C[i] > z[q].lo && C[i] > O[i])
+              {
+               if(i == I) { g_sOb = 1; if(z[q].choch) g_sChoch = 1; if(z[q].swept) g_sIdm = 1; }
+               z[q].done = true;
+              }
+           }
+         else
+           {
+            if(C[i] > z[q].hi) { z[q].done = true; continue; }
+            if(H[i] >= z[q].lo && C[i] < z[q].hi && C[i] < O[i])
+              {
+               if(i == I) { g_sOb = -1; if(z[q].choch) g_sChoch = -1; if(z[q].swept) g_sIdm = -1; }
+               z[q].done = true;
+              }
+           }
+        }
+      if(lastSh >= 0 && !shUsed && C[i] > H[lastSh])
+        {
+         shUsed = true; bool ch = trend < 0; trend = 1;
+         int start = (lastSl >= 0 && lastSl < i) ? lastSl : MathMax(0, i - 20);
+         int ob = -1;
+         for(int m = i - 1; m >= start; m--) if(C[m] < O[m]) { ob = m; break; }
+         if(ob >= 0)
+           {
+            ArrayResize(z, nz + 1);
+            z[nz].dir = 1; z[nz].lo = L[ob]; z[nz].hi = H[ob]; z[nz].born = i; z[nz].choch = ch;
+            z[nz].hasIdm = false; z[nz].swept = false; z[nz].done = false; z[nz].idm = 0; nz++;
+           }
+        }
+      if(lastSl >= 0 && !slUsed && C[i] < L[lastSl])
+        {
+         slUsed = true; bool ch = trend > 0; trend = -1;
+         int start = (lastSh >= 0 && lastSh < i) ? lastSh : MathMax(0, i - 20);
+         int ob = -1;
+         for(int m = i - 1; m >= start; m--) if(C[m] > O[m]) { ob = m; break; }
+         if(ob >= 0)
+           {
+            ArrayResize(z, nz + 1);
+            z[nz].dir = -1; z[nz].lo = L[ob]; z[nz].hi = H[ob]; z[nz].born = i; z[nz].choch = ch;
+            z[nz].hasIdm = false; z[nz].swept = false; z[nz].done = false; z[nz].idm = 0; nz++;
+           }
+        }
+     }
+   // MMC: the Asian range (00-06 UTC) of the last candle's day, swept and reclaimed between 07 and 16 UTC
+   int off = (int)MathRound((double)(TimeCurrent() - TimeGMT()) / 1800.0) * 1800;
+   MqlDateTime ul; TimeToStruct(TT[I] - off, ul);
+   if(ul.hour >= 7 && ul.hour < 16)
+     {
+      double ah = -DBL_MAX, al = DBL_MAX;
+      bool usedS = false, usedB = false;
+      for(int i = 0; i <= I; i++)
+        {
+         MqlDateTime u; TimeToStruct(TT[i] - off, u);
+         if(u.year != ul.year || u.day_of_year != ul.day_of_year) continue;
+         if(u.hour < 6) { ah = MathMax(ah, H[i]); al = MathMin(al, L[i]); continue; }
+         if(u.hour < 7 || u.hour >= 16 || ah == -DBL_MAX) continue;
+         int sg = 0;
+         if(H[i] > ah && C[i] < ah && !usedS) { sg = -1; usedS = true; }
+         else if(L[i] < al && C[i] > al && !usedB) { sg = 1; usedB = true; }
+         if(i == I) g_sMmc = sg;
+        }
+     }
+  }
+//+------------------------------------------------------------------+

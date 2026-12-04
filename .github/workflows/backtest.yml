@@ -1,4 +1,4 @@
-name: Candle5 for Bitcoin - all strategies (SMC, MMC, VSA, Raja Banks SnR) on 6 months
+name: Candle5 BTC follow-up (R results, MMC/VSA best setups)
 
 on:
   push:
@@ -8,16 +8,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: pip install numpy
-      - name: Backtest
-        run: cd backtest && python3 bt36.py
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
           name: btc-186
-          path: |
-            backtest/btc186.json.gz
-            backtest/bt36_btc_picks.json
+          path: backtest
+          github-token: ${{ github.token }}
+          run-id: 47437251399
+      - run: pip install numpy
+      - name: Backtest
+        run: cd backtest && python3 bt36r.py

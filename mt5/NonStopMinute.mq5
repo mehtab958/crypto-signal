@@ -7,11 +7,13 @@
 //| Direction from NonStop's analysis: the latest signal of its 10   |
 //| tested Bitcoin 15-minute setups (if under 4 hours old), else the |
 //| 15m + 1h EMA 50 trend; if they disagree, the 15m trend.         |
-//| No doubling, no recovery. Lot step is off by default.            |
+//| When all 25 are open and the target is not hit: up to 5 bigger   |
+//| final entries, only on the confirmed side (analysis direction    |
+//| and the last 1-minute candle agree). The -90 stop still caps it. |
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.07"
+#property version   "1.08"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +20 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -33,6 +35,11 @@ input group "Lots"
 input double    InpLots            = 0.02;       // Lots per trade
 input double    InpLotStep         = 0.0;        // Add this to the lot on each new candle while the target is not hit (0 = off)
 input double    InpMaxLots         = 0.05;       // Max lots per trade
+
+input group "Final entries (all trades open, target not hit yet)"
+input bool      InpFinal           = true;       // Add bigger final entries on the confirmed side
+input int       InpFinalTrades     = 5;          // How many final entries per basket
+input double    InpFinalLots       = 0.04;       // Lots per final entry
 
 input group "Close all (account currency: cents on a cent account)"
 input double    InpTarget          = 20.0;       // Close ALL at this total profit
@@ -57,6 +64,7 @@ int      g_day = -1;
 double   g_dayStart = 0;
 string   g_last = "waiting for the next candle";
 string   g_refuse = "";
+int      g_finalLeft = 5;
 int      g_pending = 0;
 datetime g_retryAt = 0;
 // feed for the strategy engine
@@ -83,6 +91,7 @@ int OnInit()
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(500);
    g_lastBar = iTime(_Symbol, PERIOD_M1, 0);
+   g_finalLeft = InpFinalTrades;
    EventSetTimer(1);
    Print("NonStop Minute started on ", _Symbol, " (", AccountInfoString(ACCOUNT_CURRENCY), "): ", InpTradesPerCandle, " trades per 1-minute candle, ",
          DoubleToString(InpLots, 2), " lots, close all at +", DoubleToString(InpTarget, 2), " / -", DoubleToString(InpStop, 2));
@@ -137,7 +146,7 @@ void CheckBasket()
   {
    int n; double lots;
    double p = BasketP(n, lots);
-   if(n == 0) { g_candles = 0; return; }
+   if(n == 0) { g_candles = 0; g_finalLeft = InpFinalTrades; return; }
    if(p >= InpTarget) { CloseAll("target reached", p); return; }
    if(InpStop > 0 && p <= -InpStop) CloseAll("STOP reached", p);
   }
@@ -232,7 +241,13 @@ void NewCandle(int want)
    int n; double openLots;
    BasketP(n, openLots);
    int room = InpMaxOpen - n;
-   if(room <= 0) { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" max %d open trades reached, waiting for +%.2f / -%.2f", InpMaxOpen, InpTarget, InpStop); return; }
+   bool fin = false;
+   if(room <= 0)
+     {
+      if(!InpFinal || g_finalLeft <= 0)
+        { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" all %d trades open, waiting for +%.2f / -%.2f", n, InpTarget, InpStop); return; }
+      fin = true;                                        // all trades open, target not hit: bigger final entries
+     }
    if(InpDailyLossPct > 0 && g_dayStart > 0 && AccountInfoDouble(ACCOUNT_EQUITY) <= g_dayStart * (1 - InpDailyLossPct / 100.0))
      { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" daily loss limit (%.0f%%) reached, no new trades until tomorrow", InpDailyLossPct); return; }
    string why = "";
@@ -241,6 +256,20 @@ void NewCandle(int want)
    if(n == 0) g_candles = 0;
    double lots = NormLots(MathMin(InpLots + InpLotStep * g_candles, InpMaxLots));
    int k = MathMin(want, room);
+   if(fin)
+     {
+      // confirmed side: the analysis direction AND the last closed 1-minute candle agree
+      double o1 = iOpen(_Symbol, PERIOD_M1, 1), c1 = iClose(_Symbol, PERIOD_M1, 1);
+      int cdir = c1 > o1 ? 1 : (c1 < o1 ? -1 : 0);
+      if(cdir != dir)
+        {
+         g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" all %d trades open; final entries wait for a %s candle to confirm the %s side", n, dir > 0 ? "green" : "red", dir > 0 ? "BUY" : "SELL");
+         return;
+        }
+      lots = NormLots(InpFinalLots);
+      k = MathMin(want, g_finalLeft);
+      why = why + ", FINAL entry, confirmed";
+     }
    double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE), ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0 || ts <= 0) return;
    double spreadCost = (SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID)) * tv / ts * lots * k;
@@ -282,9 +311,10 @@ void NewCandle(int want)
          break;
         }
      }
+   if(fin) g_finalLeft -= ok;
    if(ok > 0)
      {
-      if(want == InpTradesPerCandle) g_candles++;
+      if(want == InpTradesPerCandle && !fin) g_candles++;
       g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" %d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why)
                + (ok < k ? StringFormat(", %d refused: %s", k - ok, g_refuse) : "");
       Print("NonStop Minute: ", g_last);

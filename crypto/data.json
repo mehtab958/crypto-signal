@@ -1,43 +1,41 @@
 {
  "spot": {
-  "cash": 434.4062521373176,
-  "positions": [
-   {
-    "symbol": "ZECUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 832.185885,
-    "last": 831.77,
-    "peak": 832.185885,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796440102,
-    "checked": 1796439600000,
-    "misses": 0
-   }
-  ]
+  "cash": 482.8320021373176,
+  "positions": []
  },
  "fut": {
-  "cash": 432.98042721679064,
-  "positions": [
-   {
-    "symbol": "ZECUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 832.185885,
-    "last": 831.77,
-    "peak": 832.185885,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796440102,
-    "checked": 1796439600000,
-    "misses": 0
-   }
-  ]
+  "cash": 454.10730221679063,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ZECUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1796440102,
+   "exit_time": 1796472121,
+   "entry": 832.185885,
+   "exit": 806.816698295775,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ZECUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1796440102,
+   "exit_time": 1796472121,
+   "entry": 832.185885,
+   "exit": 806.816698295775,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "AAVEUSDT",
@@ -1323,38 +1321,41 @@
   [
    1796440102,
    942.3
+  ],
+  [
+   1796472121,
+   936.94
   ]
  ],
- "cooldown": {},
- "runs": 55,
+ "cooldown": {
+  "spot:ZECUSDT": 1796472121,
+  "fut:ZECUSDT": 1796472121
+ },
+ "runs": 56,
  "summary": {
-  "updated": 1796440102,
+  "updated": 1796472121,
   "api_ok": true,
-  "coins": 149,
+  "coins": 145,
   "studied": 60,
-  "signals": [
-   [
-    "ZECUSDT",
-    1,
-    "oversold bounce"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
-  "paused": [],
+  "paused": [
+   "oversold bounce"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 484.38,
-   "cash": 434.41,
-   "trades": 30,
-   "win_rate": 36.7
+   "equity": 482.83,
+   "cash": 482.83,
+   "trades": 31,
+   "win_rate": 35.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 457.92,
-   "cash": 432.98,
-   "trades": 46,
-   "win_rate": 37.0
+   "equity": 454.11,
+   "cash": 454.11,
+   "trades": 47,
+   "win_rate": 36.2
   },
   "strategies": [
    [
@@ -1371,9 +1372,9 @@
    ],
    [
     "oversold bounce",
-    20,
-    10,
-    -45.41
+    22,
+    9,
+    -50.97
    ],
    [
     "breakdown",

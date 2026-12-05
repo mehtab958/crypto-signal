@@ -1,11 +1,41 @@
 {
  "spot": {
-  "cash": 484.4562521373176,
-  "positions": []
+  "cash": 434.4062521373176,
+  "positions": [
+   {
+    "symbol": "ZECUSDT",
+    "dir": 1,
+    "strategy": "oversold bounce",
+    "entry": 832.185885,
+    "last": 831.77,
+    "peak": 832.185885,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1796440102,
+    "checked": 1796439600000,
+    "misses": 0
+   }
+  ]
  },
  "fut": {
-  "cash": 458.04292721679064,
-  "positions": []
+  "cash": 432.98042721679064,
+  "positions": [
+   {
+    "symbol": "ZECUSDT",
+    "dir": 1,
+    "strategy": "oversold bounce",
+    "entry": 832.185885,
+    "last": 831.77,
+    "peak": 832.185885,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1796440102,
+    "checked": 1796439600000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -1289,32 +1319,40 @@
   [
    1796420446,
    942.5
+  ],
+  [
+   1796440102,
+   942.3
   ]
  ],
  "cooldown": {},
- "runs": 54,
+ "runs": 55,
  "summary": {
-  "updated": 1796420446,
+  "updated": 1796440102,
   "api_ok": true,
-  "coins": 122,
+  "coins": 149,
   "studied": 60,
-  "signals": [],
-  "mood": -1,
-  "paused": [
-   "oversold bounce"
+  "signals": [
+   [
+    "ZECUSDT",
+    1,
+    "oversold bounce"
+   ]
   ],
+  "mood": -1,
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 484.46,
-   "cash": 484.46,
+   "equity": 484.38,
+   "cash": 434.41,
    "trades": 30,
    "win_rate": 36.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 458.04,
-   "cash": 458.04,
+   "equity": 457.92,
+   "cash": 432.98,
    "trades": 46,
    "win_rate": 37.0
   },

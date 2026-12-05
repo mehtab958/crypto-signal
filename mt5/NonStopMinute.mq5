@@ -14,7 +14,7 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.09"
+#property version   "1.10"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +20 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -36,6 +36,12 @@ input group "Lots"
 input double    InpLots            = 0.02;       // Lots per trade
 input double    InpLotStep         = 0.0;        // Add this to the lot on each new candle while the target is not hit (0 = off)
 input double    InpMaxLots         = 0.05;       // Max lots per trade
+
+input group "Extra entries inside the same candle"
+input bool      InpIntra           = true;       // Add more trades in the same candle when the move is going our way
+input int       InpMaxBatches      = 3;          // Max batches of trades per 1-minute candle (the first one included)
+input int       InpIntraGapSec     = 15;         // At least this many seconds between batches
+input double    InpIntraMoveAtr    = 0.3;        // Price must have moved our way by this x 1-minute ATR since the last batch
 
 input group "Support / resistance (1, 5 and 15 minute)"
 input bool      InpSnr             = true;       // Sell at resistance, buy at support (beats the trend near a level)
@@ -73,6 +79,10 @@ string   g_last = "waiting for the next candle";
 string   g_refuse = "";
 int      g_finalLeft = 5;
 double   g_res = 0, g_sup = 0, g_zone = 0;
+int      g_batches = 0, g_lastEntryDir = 0;
+double   g_lastEntryPrice = 0;
+datetime g_lastEntryTime = 0;
+bool     g_intra = false;
 string   g_resTf = "", g_supTf = "";
 int      g_pending = 0;
 datetime g_retryAt = 0;
@@ -207,6 +217,16 @@ void SnrScan(ENUM_TIMEFRAMES tf, string tag, int strength, double price)
      }
   }
 
+double Atr1()
+  {
+   MqlRates r[];
+   int n = CopyRates(_Symbol, PERIOD_M1, 1, 15, r);
+   if(n < 15) return 0;
+   double sum = 0;
+   for(int x = 1; x < n; x++) sum += MathMax(r[x].high - r[x].low, MathMax(MathAbs(r[x].high - r[x - 1].close), MathAbs(r[x].low - r[x - 1].close)));
+   return sum / (n - 1);
+  }
+
 double Atr5()
   {
    MqlRates r[];
@@ -281,12 +301,26 @@ void OnTimer()
      {
       g_lastBar = t0;
       g_pending = 0;
+      g_batches = 0;
       NewCandle(InpTradesPerCandle);
      }
    else if(g_pending > 0 && TimeTradeServer() >= g_retryAt)
      {
       int w = g_pending; g_pending = 0;
       NewCandle(w);                                      // retry the refused trades within the same minute
+     }
+   else if(InpIntra && g_batches > 0 && g_batches < InpMaxBatches && g_lastEntryDir != 0 && TimeTradeServer() - g_lastEntryTime >= InpIntraGapSec)
+     {
+      // the move is going our way inside this candle: catch it with another batch
+      double a1 = Atr1(), bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), o0 = iOpen(_Symbol, PERIOD_M1, 0);
+      double moved = g_lastEntryDir > 0 ? bid - g_lastEntryPrice : g_lastEntryPrice - bid;
+      bool candleWith = g_lastEntryDir > 0 ? bid > o0 : bid < o0;
+      if(a1 > 0 && moved >= InpIntraMoveAtr * a1 && candleWith)
+        {
+         string w2 = "";
+         if(Direction(w2) == g_lastEntryDir) { g_intra = true; NewCandle(InpTradesPerCandle); g_intra = false; }
+         else g_lastEntryTime = TimeTradeServer();      // direction changed: check again later
+        }
      }
    int n; double lots;
    double p = BasketP(n, lots);
@@ -397,7 +431,10 @@ void NewCandle(int want)
    if(fin) g_finalLeft -= ok;
    if(ok > 0)
      {
-      if(want == InpTradesPerCandle && !fin) g_candles++;
+      if(want == InpTradesPerCandle && !fin && !g_intra) g_candles++;
+      g_batches++; g_lastEntryDir = dir; g_lastEntryTime = TimeTradeServer();
+      g_lastEntryPrice = dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+      if(g_intra) why = why + StringFormat(", EXTRA batch %d in this candle", g_batches);
       g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" %d x %s %s lots (%s)", ok, dir > 0 ? "BUY" : "SELL", DoubleToString(lots, StepDigits(SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP))), why)
                + (ok < k ? StringFormat(", %d refused: %s", k - ok, g_refuse) : "");
       Print("NonStop Minute: ", g_last);

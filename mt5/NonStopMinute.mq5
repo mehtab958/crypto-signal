@@ -1,8 +1,8 @@
 //+------------------------------------------------------------------+
 //| NonStop Minute v1.0 - Bitcoin, every 1-minute candle             |
 //| Every new 1-minute candle it opens 5 trades (max 25 open).       |
-//| ALL trades close together at the total profit target (+50) or   |
-//| the total loss (-200), in your account currency (cents on a cent  |
+//| ALL trades close together at the total profit target (+200) or   |
+//| the total loss (-80), in your account currency (cents on a cent  |
 //| account), like the gold every-candle bot.                        |
 //| Near a 1m/5m/15m support it buys, near a resistance it sells.    |
 //| Between levels, direction from NonStop's analysis: the latest signal of its 10 |
@@ -10,12 +10,12 @@
 //| 15m + 1h EMA 50 trend; if they disagree, the 15m trend.         |
 //| When all 25 are open and the target is not hit: up to 5 bigger   |
 //| final entries, only on the confirmed side (analysis direction    |
-//| and the last 1-minute candle agree). The -200 stop still caps it. |
+//| and the last 1-minute candle agree). The -80 stop still caps it. |
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.12"
-#property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +50 / -200 (account currency). Direction from NonStop's tested BTC setups + trend."
+#property version   "1.13"
+#property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +200 / -80 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
 
@@ -55,8 +55,8 @@ input int       InpFinalTrades     = 5;          // How many final entries per b
 input double    InpFinalLots       = 0.2;        // Lots per final entry
 
 input group "Close all (account currency: cents on a cent account)"
-input double    InpTarget          = 50.0;       // Close ALL at this total profit
-input double    InpStop            = 200.0;      // Close ALL at this total loss
+input double    InpTarget          = 200.0;      // Close ALL at this total profit
+input double    InpStop            = 80.0;       // Close ALL at this total loss
 
 input group "Safety"
 input double    InpMaxSpreadShare  = 33.0;       // Skip a candle if the spread of its new trades costs more than this % of the target

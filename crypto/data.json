@@ -1325,17 +1325,18 @@
   [
    1796472121,
    936.94
+  ],
+  [
+   1796502017,
+   936.94
   ]
  ],
- "cooldown": {
-  "spot:ZECUSDT": 1796472121,
-  "fut:ZECUSDT": 1796472121
- },
- "runs": 56,
+ "cooldown": {},
+ "runs": 57,
  "summary": {
-  "updated": 1796472121,
+  "updated": 1796502017,
   "api_ok": true,
-  "coins": 145,
+  "coins": 143,
   "studied": 60,
   "signals": [],
   "mood": -1,

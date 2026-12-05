@@ -1,8 +1,8 @@
 //+------------------------------------------------------------------+
 //| NonStop Minute v1.0 - Bitcoin, every 1-minute candle             |
 //| Every new 1-minute candle it opens 5 trades (max 25 open).       |
-//| ALL trades close together at the total profit target (+20) or   |
-//| the total loss (-90), in your account currency (cents on a cent  |
+//| ALL trades close together at the total profit target (+150) or   |
+//| the total loss (-200), in your account currency (cents on a cent  |
 //| account), like the gold every-candle bot.                        |
 //| Near a 1m/5m/15m support it buys, near a resistance it sells.    |
 //| Between levels, direction from NonStop's analysis: the latest signal of its 10 |
@@ -10,12 +10,12 @@
 //| 15m + 1h EMA 50 trend; if they disagree, the 15m trend.         |
 //| When all 25 are open and the target is not hit: up to 5 bigger   |
 //| final entries, only on the confirmed side (analysis direction    |
-//| and the last 1-minute candle agree). The -90 stop still caps it. |
+//| and the last 1-minute candle agree). The -200 stop still caps it. |
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.10"
-#property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +20 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
+#property version   "1.11"
+#property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +150 / -200 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
 
@@ -33,9 +33,9 @@ input ENUM_DIR  InpDir             = DIR_NONSTOP;// Which way to trade
 input int       InpSignalLifeMin   = 240;        // A NonStop signal steers the direction for this many minutes
 
 input group "Lots"
-input double    InpLots            = 0.02;       // Lots per trade
+input double    InpLots            = 0.1;        // Lots per trade
 input double    InpLotStep         = 0.0;        // Add this to the lot on each new candle while the target is not hit (0 = off)
-input double    InpMaxLots         = 0.05;       // Max lots per trade
+input double    InpMaxLots         = 1.0;        // Max lots per trade (only used with the lot step)
 
 input group "Extra entries inside the same candle"
 input bool      InpIntra           = true;       // Add more trades in the same candle when the move is going our way
@@ -52,11 +52,11 @@ input group "Final entries (many trades open, target not hit yet)"
 input bool      InpFinal           = true;       // Add bigger final entries on the confirmed side
 input int       InpFinalAfter      = 25;         // Final entries start once this many trades are open
 input int       InpFinalTrades     = 5;          // How many final entries per basket
-input double    InpFinalLots       = 0.04;       // Lots per final entry
+input double    InpFinalLots       = 0.2;        // Lots per final entry
 
 input group "Close all (account currency: cents on a cent account)"
-input double    InpTarget          = 20.0;       // Close ALL at this total profit
-input double    InpStop            = 90.0;       // Close ALL at this total loss
+input double    InpTarget          = 150.0;      // Close ALL at this total profit
+input double    InpStop            = 200.0;      // Close ALL at this total loss
 
 input group "Safety"
 input double    InpMaxSpreadShare  = 33.0;       // Skip a candle if the spread of its new trades costs more than this % of the target
@@ -364,7 +364,7 @@ void NewCandle(int want)
    int dir = Direction(why);
    if(dir == 0) { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + " no direction yet (chart history loading), no trades this minute"; return; }
    if(n == 0) g_candles = 0;
-   double lots = NormLots(MathMin(InpLots + InpLotStep * g_candles, InpMaxLots));
+   double lots = NormLots(InpLotStep > 0 ? MathMin(InpLots + InpLotStep * g_candles, InpMaxLots) : InpLots);
    int k = MathMin(want, room);
    if(fin)
      {

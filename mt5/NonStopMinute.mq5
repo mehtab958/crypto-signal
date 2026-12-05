@@ -4,7 +4,8 @@
 //| ALL trades close together at the total profit target (+20) or   |
 //| the total loss (-90), in your account currency (cents on a cent  |
 //| account), like the gold every-candle bot.                        |
-//| Direction from NonStop's analysis: the latest signal of its 10   |
+//| Near a 1m/5m/15m support it buys, near a resistance it sells.    |
+//| Between levels, direction from NonStop's analysis: the latest signal of its 10 |
 //| tested Bitcoin 15-minute setups (if under 4 hours old), else the |
 //| 15m + 1h EMA 50 trend; if they disagree, the 15m trend.         |
 //| When all 25 are open and the target is not hit: up to 5 bigger   |
@@ -13,7 +14,7 @@
 //| Runs on demo and real accounts (cent accounts included).         |
 //+------------------------------------------------------------------+
 #property copyright "NonStop Minute"
-#property version   "1.08"
+#property version   "1.09"
 #property description "Bitcoin: 5 trades every 1-minute candle, close ALL at +20 / -90 (account currency). Direction from NonStop's tested BTC setups + trend."
 
 #include <Trade\Trade.mqh>
@@ -27,7 +28,7 @@ enum ENUM_DIR
 
 input group "Every 1-minute candle"
 input int       InpTradesPerCandle = 5;          // Trades per candle
-input int       InpMaxOpen         = 25;         // Max open trades
+input int       InpMaxOpen         = 0;          // Max open trades (0 = no limit, keeps trading every minute)
 input ENUM_DIR  InpDir             = DIR_NONSTOP;// Which way to trade
 input int       InpSignalLifeMin   = 240;        // A NonStop signal steers the direction for this many minutes
 
@@ -36,8 +37,14 @@ input double    InpLots            = 0.02;       // Lots per trade
 input double    InpLotStep         = 0.0;        // Add this to the lot on each new candle while the target is not hit (0 = off)
 input double    InpMaxLots         = 0.05;       // Max lots per trade
 
-input group "Final entries (all trades open, target not hit yet)"
+input group "Support / resistance (1, 5 and 15 minute)"
+input bool      InpSnr             = true;       // Sell at resistance, buy at support (beats the trend near a level)
+input double    InpSnrZoneAtr      = 0.5;        // How close to a level counts as "at" it (x 5-minute ATR)
+input int       InpSnrLookback     = 100;        // Candles to look back for swing highs/lows on each timeframe
+
+input group "Final entries (many trades open, target not hit yet)"
 input bool      InpFinal           = true;       // Add bigger final entries on the confirmed side
+input int       InpFinalAfter      = 25;         // Final entries start once this many trades are open
 input int       InpFinalTrades     = 5;          // How many final entries per basket
 input double    InpFinalLots       = 0.04;       // Lots per final entry
 
@@ -47,7 +54,7 @@ input double    InpStop            = 90.0;       // Close ALL at this total loss
 
 input group "Safety"
 input double    InpMaxSpreadShare  = 33.0;       // Skip a candle if the spread of its new trades costs more than this % of the target
-input double    InpDailyLossPct    = 10.0;       // No new trades today after losing this % of the day's balance (0 = off)
+input double    InpDailyLossPct    = 0.0;        // No new trades today after losing this % of the day's balance (0 = off)
 input int       InpOrderGapMs      = 300;        // Pause between the trades of one candle (milliseconds)
 input int       InpRetrySec        = 10;         // After a refusal ("price uncertainty"), retry after this many seconds
 input int       InpStaleSec        = 20;         // Wait if the broker has sent no new price for this many seconds
@@ -65,6 +72,8 @@ double   g_dayStart = 0;
 string   g_last = "waiting for the next candle";
 string   g_refuse = "";
 int      g_finalLeft = 5;
+double   g_res = 0, g_sup = 0, g_zone = 0;
+string   g_resTf = "", g_supTf = "";
 int      g_pending = 0;
 datetime g_retryAt = 0;
 // feed for the strategy engine
@@ -98,7 +107,7 @@ int OnInit()
    return INIT_SUCCEEDED;
   }
 
-void OnDeinit(const int reason) { EventKillTimer(); Comment(""); }
+void OnDeinit(const int reason) { EventKillTimer(); ObjectDelete(0, "NSM_RES"); ObjectDelete(0, "NSM_SUP"); Comment(""); }
 
 bool Mine(ulong t) { return t != 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic; }
 
@@ -173,8 +182,77 @@ void UpdateSignals()
      }
   }
 
+// swing highs/lows of one timeframe: nearest level above price (resistance) and below price (support)
+void SnrScan(ENUM_TIMEFRAMES tf, string tag, int strength, double price)
+  {
+   MqlRates r[];
+   int n = CopyRates(_Symbol, tf, 1, InpSnrLookback, r);
+   if(n < 2 * strength + 5) return;
+   for(int j = strength; j < n - strength; j++)
+     {
+      bool sh = true, sl = true;
+      for(int m = 1; m <= strength; m++)
+        {
+         if(!(r[j].high > r[j - m].high && r[j].high > r[j + m].high)) sh = false;
+         if(!(r[j].low < r[j - m].low && r[j].low < r[j + m].low)) sl = false;
+        }
+      double lv[2]; int cnt = 0;
+      if(sh) lv[cnt++] = r[j].high;
+      if(sl) lv[cnt++] = r[j].low;
+      for(int q = 0; q < cnt; q++)
+        {
+         if(lv[q] >= price) { if(g_res == 0 || lv[q] < g_res) { g_res = lv[q]; g_resTf = tag; } }
+         else               { if(g_sup == 0 || lv[q] > g_sup) { g_sup = lv[q]; g_supTf = tag; } }
+        }
+     }
+  }
+
+double Atr5()
+  {
+   MqlRates r[];
+   int n = CopyRates(_Symbol, PERIOD_M5, 1, 15, r);
+   if(n < 15) return 0;
+   double sum = 0;
+   for(int x = 1; x < n; x++) sum += MathMax(r[x].high - r[x].low, MathMax(MathAbs(r[x].high - r[x - 1].close), MathAbs(r[x].low - r[x - 1].close)));
+   return sum / (n - 1);
+  }
+
+void HLine(string name, double price, color c, string txt)
+  {
+   if(price <= 0) { ObjectDelete(0, name); return; }
+   if(ObjectFind(0, name) < 0) ObjectCreate(0, name, OBJ_HLINE, 0, 0, price);
+   ObjectSetDouble(0, name, OBJPROP_PRICE, price);
+   ObjectSetInteger(0, name, OBJPROP_COLOR, c);
+   ObjectSetInteger(0, name, OBJPROP_STYLE, STYLE_DASH);
+   ObjectSetString(0, name, OBJPROP_TEXT, txt);
+  }
+
+// +1 at support, -1 at resistance, 0 between levels
+int SnrDir(string &why)
+  {
+   g_res = 0; g_sup = 0; g_resTf = ""; g_supTf = "";
+   double p = SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(p <= 0) return 0;
+   SnrScan(PERIOD_M1, "1m", 3, p);
+   SnrScan(PERIOD_M5, "5m", 2, p);
+   SnrScan(PERIOD_M15, "15m", 2, p);
+   g_zone = InpSnrZoneAtr * Atr5();
+   HLine("NSM_RES", g_res, clrTomato, "resistance " + g_resTf);
+   HLine("NSM_SUP", g_sup, clrMediumSeaGreen, "support " + g_supTf);
+   if(g_zone <= 0) return 0;
+   bool atR = g_res > 0 && g_res - p <= g_zone, atS = g_sup > 0 && p - g_sup <= g_zone;
+   if(atR && (!atS || g_res - p < p - g_sup)) { why = "at resistance " + DoubleToString(g_res, _Digits) + " (" + g_resTf + ")"; return -1; }
+   if(atS) { why = "at support " + DoubleToString(g_sup, _Digits) + " (" + g_supTf + ")"; return 1; }
+   return 0;
+  }
+
 int Direction(string &why)
   {
+   if(InpSnr)
+     {
+      int sd = SnrDir(why);
+      if(sd != 0) return sd;
+     }
    if(InpDir == DIR_LAST)
      {
       double o = iOpen(_Symbol, PERIOD_M1, 1), c = iClose(_Symbol, PERIOD_M1, 1);
@@ -217,6 +295,8 @@ void OnTimer()
    Comment("NonStop Minute  ", _Symbol, "   ", AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_REAL ? "REAL" : "demo",
            " (", AccountInfoString(ACCOUNT_CURRENCY), ")   close all at +", DoubleToString(InpTarget, 2), " / -", DoubleToString(InpStop, 2), "\n",
            "NonStop signal: ", sig, "\n",
+           InpSnr ? StringFormat("SnR: resistance %s (%s)   support %s (%s)   zone %.2f\n", g_res > 0 ? DoubleToString(g_res, _Digits) : "-", g_resTf,
+                                 g_sup > 0 ? DoubleToString(g_sup, _Digits) : "-", g_supTf, g_zone) : "",
            "Open: ", n, " trades, ", DoubleToString(lots, 2), " lots, profit ", DoubleToString(p, 2), "\n",
            "Status: ", g_last, "\n",
            "Since start: ", g_won, " baskets won, ", g_lost, " stopped, net ", DoubleToString(g_net, 2));
@@ -240,14 +320,10 @@ void NewCandle(int want)
      }
    int n; double openLots;
    BasketP(n, openLots);
-   int room = InpMaxOpen - n;
-   bool fin = false;
-   if(room <= 0)
-     {
-      if(!InpFinal || g_finalLeft <= 0)
-        { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" all %d trades open, waiting for +%.2f / -%.2f", n, InpTarget, InpStop); return; }
-      fin = true;                                        // all trades open, target not hit: bigger final entries
-     }
+   int room = InpMaxOpen > 0 ? InpMaxOpen - n : 1000000;
+   bool fin = InpFinal && g_finalLeft > 0 && n >= InpFinalAfter;   // many trades open, target not hit: bigger final entries
+   if(room <= 0 && !fin)
+     { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" all %d trades open, waiting for +%.2f / -%.2f", n, InpTarget, InpStop); return; }
    if(InpDailyLossPct > 0 && g_dayStart > 0 && AccountInfoDouble(ACCOUNT_EQUITY) <= g_dayStart * (1 - InpDailyLossPct / 100.0))
      { g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" daily loss limit (%.0f%%) reached, no new trades until tomorrow", InpDailyLossPct); return; }
    string why = "";
@@ -263,12 +339,19 @@ void NewCandle(int want)
       int cdir = c1 > o1 ? 1 : (c1 < o1 ? -1 : 0);
       if(cdir != dir)
         {
-         g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" all %d trades open; final entries wait for a %s candle to confirm the %s side", n, dir > 0 ? "green" : "red", dir > 0 ? "BUY" : "SELL");
-         return;
+         if(room <= 0)
+           {
+            g_last = TimeToString(TimeCurrent(), TIME_MINUTES) + StringFormat(" all %d trades open; final entries wait for a %s candle to confirm the %s side", n, dir > 0 ? "green" : "red", dir > 0 ? "BUY" : "SELL");
+            return;
+           }
+         fin = false;                                    // not confirmed this minute: normal entries
         }
-      lots = NormLots(InpFinalLots);
-      k = MathMin(want, g_finalLeft);
-      why = why + ", FINAL entry, confirmed";
+      else
+        {
+         lots = NormLots(InpFinalLots);
+         k = MathMin(want, g_finalLeft);
+         why = why + ", FINAL entry, confirmed";
+        }
      }
    double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE), ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
    if(tv <= 0 || ts <= 0) return;

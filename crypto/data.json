@@ -1329,16 +1329,46 @@
   [
    1796502017,
    936.94
+  ],
+  [
+   1796521885,
+   936.94
   ]
  ],
  "cooldown": {},
- "runs": 57,
+ "runs": 58,
  "summary": {
-  "updated": 1796502017,
+  "updated": 1796521885,
   "api_ok": true,
-  "coins": 143,
+  "coins": 112,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "ZKUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "EULUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "APTUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "\u725b\u6765USDT",
+    1,
+    "breakout"
+   ],
+   [
+    "BOMEUSDT",
+    1,
+    "breakout"
+   ]
+  ],
   "mood": -1,
   "paused": [
    "oversold bounce"

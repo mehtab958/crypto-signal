@@ -1333,25 +1333,29 @@
   [
    1796521885,
    936.94
+  ],
+  [
+   1796551606,
+   936.94
   ]
  ],
  "cooldown": {},
- "runs": 58,
+ "runs": 59,
  "summary": {
-  "updated": 1796521885,
+  "updated": 1796551606,
   "api_ok": true,
-  "coins": 112,
+  "coins": 108,
   "studied": 60,
   "signals": [
    [
-    "ZKUSDT",
+    "GRAMUSDT",
     1,
-    "breakout"
+    "pullback"
    ],
    [
-    "EULUSDT",
+    "XRPUSDT",
     1,
-    "breakout"
+    "pullback"
    ],
    [
     "APTUSDT",
@@ -1359,12 +1363,32 @@
     "breakout"
    ],
    [
-    "\u725b\u6765USDT",
+    "DOGEUSDT",
     1,
     "breakout"
    ],
    [
-    "BOMEUSDT",
+    "LINKUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "\u725b\u6765USDT",
+    1,
+    "pullback"
+   ],
+   [
+    "MSTRBUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "TIAUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "CRCLBUSDT",
     1,
     "breakout"
    ]

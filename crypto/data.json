@@ -1,33 +1,19 @@
 {
  "spot": {
-  "cash": 282.63200213731756,
+  "cash": 379.48350213731754,
   "positions": [
-   {
-    "symbol": "NEARUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 2.9744865,
-    "last": 2.973,
-    "peak": 2.9744865,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796582692,
-    "checked": 1796581800000,
-    "misses": 0
-   },
    {
     "symbol": "UNIUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 4.020009,
-    "last": 4.018,
-    "peak": 4.020009,
+    "last": 4.014,
+    "peak": 4.073,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1796582692,
-    "checked": 1796582700000,
+    "checked": 1796603400000,
     "misses": 0
    },
    {
@@ -35,60 +21,32 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 62.421195,
-    "last": 62.39,
-    "peak": 62.421195,
+    "last": 62.05,
+    "peak": 63.36,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1796582692,
-    "checked": 1796582700000,
-    "misses": 0
-   },
-   {
-    "symbol": "ZECUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 838.9192499999999,
-    "last": 838.5,
-    "peak": 838.9192499999999,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796582692,
-    "checked": 1796582700000,
+    "checked": 1796603400000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 353.85730221679063,
+  "cash": 396.11105221679065,
   "positions": [
-   {
-    "symbol": "NEARUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 2.9744865,
-    "last": 2.973,
-    "peak": 2.9744865,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796582692,
-    "checked": 1796581800000,
-    "misses": 0
-   },
    {
     "symbol": "UNIUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 4.020009,
-    "last": 4.018,
-    "peak": 4.020009,
+    "last": 4.014,
+    "peak": 4.073,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1796582692,
-    "checked": 1796582700000,
+    "checked": 1796603400000,
     "misses": 0
    },
    {
@@ -96,32 +54,74 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 62.421195,
-    "last": 62.39,
-    "peak": 62.421195,
+    "last": 62.05,
+    "peak": 63.36,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1796582692,
-    "checked": 1796582700000,
-    "misses": 0
-   },
-   {
-    "symbol": "ZECUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 838.9192499999999,
-    "last": 838.5,
-    "peak": 838.9192499999999,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796582692,
-    "checked": 1796582700000,
+    "checked": 1796603400000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ZECUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796582692,
+   "exit_time": 1796604123,
+   "entry": 838.9192499999999,
+   "exit": 813.34479666375,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "NEARUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796582692,
+   "exit_time": 1796604123,
+   "entry": 2.9744865,
+   "exit": 2.8838092790474996,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ZECUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796582692,
+   "exit_time": 1796604123,
+   "entry": 838.9192499999999,
+   "exit": 813.34479666375,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "NEARUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796582692,
+   "exit_time": 1796604123,
+   "entry": 2.9744865,
+   "exit": 2.8838092790474996,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "ZECUSDT",
@@ -1455,53 +1455,49 @@
   [
    1796582692,
    936.14
+  ],
+  [
+   1796604123,
+   924.29
   ]
  ],
- "cooldown": {},
- "runs": 60,
+ "cooldown": {
+  "spot:NEARUSDT": 1796604123,
+  "spot:ZECUSDT": 1796604123,
+  "fut:NEARUSDT": 1796604123,
+  "fut:ZECUSDT": 1796604123
+ },
+ "runs": 61,
  "summary": {
-  "updated": 1796582692,
+  "updated": 1796604123,
   "api_ok": true,
-  "coins": 99,
+  "coins": 92,
   "studied": 60,
   "signals": [
    [
-    "NEARUSDT",
-    1,
-    "pullback"
-   ],
-   [
     "UNIUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "HYPEUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "ZECUSDT",
     1,
     "pullback"
    ]
   ],
   "mood": 1,
-  "paused": [],
+  "paused": [
+   "pullback"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 482.53,
-   "cash": 282.63,
-   "trades": 31,
-   "win_rate": 35.5
+   "equity": 479.11,
+   "cash": 379.48,
+   "trades": 33,
+   "win_rate": 33.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 453.61,
-   "cash": 353.86,
-   "trades": 47,
-   "win_rate": 36.2
+   "equity": 445.18,
+   "cash": 396.11,
+   "trades": 49,
+   "win_rate": 34.7
   },
   "strategies": [
    [
@@ -1512,9 +1508,9 @@
    ],
    [
     "pullback",
-    16,
-    19,
-    -30.91
+    20,
+    15,
+    -42.03
    ],
    [
     "oversold bounce",

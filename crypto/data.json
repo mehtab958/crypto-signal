@@ -1,71 +1,69 @@
 {
  "spot": {
-  "cash": 329.43350213731753,
-  "positions": [
-   {
-    "symbol": "UNIUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 4.020009,
-    "last": 4.091,
-    "peak": 4.12,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796582692,
-    "checked": 1796633100000,
-    "misses": 0
-   },
-   {
-    "symbol": "HYPEUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 62.421195,
-    "last": 62.69,
-    "peak": 63.42,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796582692,
-    "checked": 1796633100000,
-    "misses": 0
-   },
-   {
-    "symbol": "XRPUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.8088042,
-    "last": 0.8084,
-    "peak": 0.8088042,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796633992,
-    "checked": 1796633100000,
-    "misses": 0
-   }
-  ]
+  "cash": 474.7107521373175,
+  "positions": []
  },
  "fut": {
-  "cash": 423.54289472662487,
-  "positions": [
-   {
-    "symbol": "XRPUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.8088042,
-    "last": 0.8084,
-    "peak": 0.8088042,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796633992,
-    "checked": 1796633100000,
-    "misses": 0
-   }
-  ]
+  "cash": 444.66976972662485,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "XRPUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1796633992,
+   "exit_time": 1796683395,
+   "entry": 0.8088042,
+   "exit": 0.784147803963,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "XRPUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1796633992,
+   "exit_time": 1796683395,
+   "entry": 0.8088042,
+   "exit": 0.784147803963,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "HYPEUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796582692,
+   "exit_time": 1796683395,
+   "entry": 62.421195,
+   "exit": 60.518284870425,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "UNIUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796582692,
+   "exit_time": 1796683395,
+   "entry": 4.020009,
+   "exit": 3.897459025635,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "HYPEUSDT",
@@ -1491,36 +1489,27 @@
   [
    1796633992,
    928.99
+  ],
+  [
+   1796683395,
+   919.38
   ]
  ],
  "cooldown": {
-  "fut:UNIUSDT": 1796633992,
-  "fut:HYPEUSDT": 1796633992
+  "spot:UNIUSDT": 1796683395,
+  "spot:HYPEUSDT": 1796683395,
+  "spot:XRPUSDT": 1796683395,
+  "fut:XRPUSDT": 1796683395
  },
- "runs": 62,
+ "runs": 63,
  "summary": {
-  "updated": 1796633992,
+  "updated": 1796683395,
   "api_ok": true,
-  "coins": 100,
+  "coins": 99,
   "studied": 60,
   "signals": [
    [
-    "XRPUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "PROMUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "MARSCOINUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "\u725b\u6765USDT",
+    "ACEUSDT",
     1,
     "pullback"
    ]
@@ -1532,30 +1521,30 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 480.51,
-   "cash": 329.43,
-   "trades": 33,
-   "win_rate": 33.3
+   "equity": 474.71,
+   "cash": 474.71,
+   "trades": 36,
+   "win_rate": 30.6
   },
   "fut": {
    "start": 500.0,
-   "equity": 448.48,
-   "cash": 423.54,
-   "trades": 51,
-   "win_rate": 37.3
+   "equity": 444.67,
+   "cash": 444.67,
+   "trades": 52,
+   "win_rate": 36.5
   },
   "strategies": [
    [
     "breakout",
-    26,
-    58,
-    13.9
+    28,
+    54,
+    8.34
    ],
    [
     "pullback",
-    22,
-    23,
-    -39.66
+    24,
+    21,
+    -42.9
    ],
    [
     "oversold bounce",

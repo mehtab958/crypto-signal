@@ -1,11 +1,41 @@
 {
  "spot": {
-  "cash": 474.7107521373175,
-  "positions": []
+  "cash": 424.6607521373175,
+  "positions": [
+   {
+    "symbol": "MARSCOINUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.036718350000000004,
+    "last": 0.0367,
+    "peak": 0.036718350000000004,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1796716406,
+    "checked": 1796715900000,
+    "misses": 0
+   }
+  ]
  },
  "fut": {
-  "cash": 444.66976972662485,
-  "positions": []
+  "cash": 419.60726972662485,
+  "positions": [
+   {
+    "symbol": "MARSCOINUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.036718350000000004,
+    "last": 0.0367,
+    "peak": 0.036718350000000004,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1796716406,
+    "checked": 1796715900000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -1493,25 +1523,34 @@
   [
    1796683395,
    919.38
+  ],
+  [
+   1796716406,
+   919.18
   ]
  ],
- "cooldown": {
-  "spot:UNIUSDT": 1796683395,
-  "spot:HYPEUSDT": 1796683395,
-  "spot:XRPUSDT": 1796683395,
-  "fut:XRPUSDT": 1796683395
- },
- "runs": 63,
+ "cooldown": {},
+ "runs": 64,
  "summary": {
-  "updated": 1796683395,
+  "updated": 1796716406,
   "api_ok": true,
-  "coins": 99,
+  "coins": 103,
   "studied": 60,
   "signals": [
    [
-    "ACEUSDT",
+    "XPLUSDT",
     1,
     "pullback"
+   ],
+   [
+    "MARSCOINUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "INJUSDT",
+    -1,
+    "breakdown"
    ]
   ],
   "mood": 1,
@@ -1521,15 +1560,15 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 474.71,
-   "cash": 474.71,
+   "equity": 474.64,
+   "cash": 424.66,
    "trades": 36,
    "win_rate": 30.6
   },
   "fut": {
    "start": 500.0,
-   "equity": 444.67,
-   "cash": 444.67,
+   "equity": 444.54,
+   "cash": 419.61,
    "trades": 52,
    "win_rate": 36.5
   },

@@ -1529,23 +1529,22 @@
   [
    1796760559,
    923.9
+  ],
+  [
+   1796791784,
+   923.9
   ]
  ],
- "cooldown": {
-  "spot:MARSCOINUSDT": 1796760559,
-  "fut:MARSCOINUSDT": 1796760559
- },
- "runs": 65,
+ "cooldown": {},
+ "runs": 66,
  "summary": {
-  "updated": 1796760559,
+  "updated": 1796791784,
   "api_ok": true,
-  "coins": 98,
+  "coins": 99,
   "studied": 60,
   "signals": [],
   "mood": 1,
-  "paused": [
-   "pullback"
-  ],
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,

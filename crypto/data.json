@@ -1,11 +1,41 @@
 {
  "spot": {
-  "cash": 475.9660469013796,
-  "positions": []
+  "cash": 425.9160469013796,
+  "positions": [
+   {
+    "symbol": "FETUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.08424209999999999,
+    "last": 0.0842,
+    "peak": 0.08424209999999999,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1796841914,
+    "checked": 1796841900000,
+    "misses": 0
+   }
+  ]
  },
  "fut": {
-  "cash": 447.9330066367801,
-  "positions": []
+  "cash": 422.8705066367801,
+  "positions": [
+   {
+    "symbol": "FETUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.08424209999999999,
+    "last": 0.0842,
+    "peak": 0.08424209999999999,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1796841914,
+    "checked": 1796841900000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -1533,30 +1563,40 @@
   [
    1796791784,
    923.9
+  ],
+  [
+   1796841914,
+   923.7
   ]
  ],
  "cooldown": {},
- "runs": 66,
+ "runs": 67,
  "summary": {
-  "updated": 1796791784,
+  "updated": 1796841914,
   "api_ok": true,
-  "coins": 99,
+  "coins": 103,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "FETUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": 1,
   "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 475.97,
-   "cash": 475.97,
+   "equity": 475.89,
+   "cash": 425.92,
    "trades": 37,
    "win_rate": 32.4
   },
   "fut": {
    "start": 500.0,
-   "equity": 447.93,
-   "cash": 447.93,
+   "equity": 447.81,
+   "cash": 422.87,
    "trades": 53,
    "win_rate": 37.7
   },

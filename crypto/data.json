@@ -1,43 +1,56 @@
 {
  "spot": {
-  "cash": 425.9160469013796,
-  "positions": [
-   {
-    "symbol": "FETUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.08424209999999999,
-    "last": 0.0842,
-    "peak": 0.08424209999999999,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1796841914,
-    "checked": 1796841900000,
-    "misses": 0
-   }
-  ]
+  "cash": 476.6495610231786,
+  "positions": []
  },
  "fut": {
-  "cash": 422.8705066367801,
+  "cash": 433.92738163678007,
   "positions": [
    {
-    "symbol": "FETUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.08424209999999999,
-    "last": 0.0842,
-    "peak": 0.08424209999999999,
+    "symbol": "STRKUSDT",
+    "dir": -1,
+    "strategy": "breakdown",
+    "entry": 0.04109944,
+    "last": 0.04112,
+    "peak": 0.04109944,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1796841914,
-    "checked": 1796841900000,
+    "time": 1796889388,
+    "checked": 1796888700000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "FETUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796841914,
+   "exit_time": 1796889388,
+   "entry": 0.08424209999999999,
+   "exit": 0.09177797705549999,
+   "stake": 25.0,
+   "pnl": 11.06,
+   "pnl_pct": 44.2,
+   "why": "take profit"
+  },
+  {
+   "account": "spot",
+   "symbol": "FETUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1796841914,
+   "exit_time": 1796889388,
+   "entry": 0.08424209999999999,
+   "exit": 0.0855621975,
+   "stake": 50.0,
+   "pnl": 0.68,
+   "pnl_pct": 1.4,
+   "why": "trailing stop"
+  },
   {
    "account": "fut",
    "symbol": "MARSCOINUSDT",
@@ -1567,38 +1580,62 @@
   [
    1796841914,
    923.7
+  ],
+  [
+   1796889388,
+   935.51
   ]
  ],
- "cooldown": {},
- "runs": 67,
+ "cooldown": {
+  "spot:FETUSDT": 1796889388,
+  "fut:FETUSDT": 1796889388
+ },
+ "runs": 68,
  "summary": {
-  "updated": 1796841914,
+  "updated": 1796889388,
   "api_ok": true,
-  "coins": 103,
+  "coins": 109,
   "studied": 60,
   "signals": [
    [
     "FETUSDT",
     1,
+    "breakout"
+   ],
+   [
+    "STRKUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "ZECUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "AEROUSDT",
+    1,
     "pullback"
    ]
   ],
-  "mood": 1,
-  "paused": [],
+  "mood": -1,
+  "paused": [
+   "pullback"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 475.89,
-   "cash": 425.92,
-   "trades": 37,
-   "win_rate": 32.4
+   "equity": 476.65,
+   "cash": 476.65,
+   "trades": 38,
+   "win_rate": 34.2
   },
   "fut": {
    "start": 500.0,
-   "equity": 447.81,
-   "cash": 422.87,
-   "trades": 53,
-   "win_rate": 37.7
+   "equity": 458.86,
+   "cash": 433.93,
+   "trades": 54,
+   "win_rate": 38.9
   },
   "strategies": [
    [
@@ -1609,9 +1646,9 @@
    ],
    [
     "pullback",
-    24,
-    21,
-    -42.9
+    26,
+    27,
+    -31.16
    ],
    [
     "oversold bounce",

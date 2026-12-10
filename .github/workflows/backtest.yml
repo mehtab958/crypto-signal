@@ -1,4 +1,4 @@
-name: NonStop every-minute basket on BTC (cent, +30 / -90)
+name: News trading on gold (straddle at US news times, spike catcher)
 
 on:
   push:
@@ -13,10 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: btc-186
+          name: gold-180
           path: backtest
           github-token: ${{ github.token }}
-          run-id: 47437251399
-      - run: pip install numpy
+          run-id: 47331639327
       - name: Backtest
-        run: cd backtest && python3 bt37.py
+        run: cd backtest && ls -la gold180.json.gz && python3 bt38.py

@@ -1587,27 +1587,33 @@
   [
    1796952010,
    931.7
+  ],
+  [
+   1797008388,
+   931.7
   ]
  ],
- "cooldown": {
-  "fut:STRKUSDT": 1796952010
- },
- "runs": 69,
+ "cooldown": {},
+ "runs": 70,
  "summary": {
-  "updated": 1796952010,
+  "updated": 1797008388,
   "api_ok": true,
-  "coins": 106,
+  "coins": 111,
   "studied": 60,
   "signals": [
    [
-    "APEUSDT",
+    "BABYUSDT",
     1,
     "pullback"
+   ],
+   [
+    "GIGGLEUSDT",
+    1,
+    "breakout"
    ]
   ],
   "mood": -1,
   "paused": [
-   "pullback",
    "breakdown"
   ],
   "source": "https://data-api.binance.vision",

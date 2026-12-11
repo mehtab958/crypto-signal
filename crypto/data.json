@@ -4,25 +4,24 @@
   "positions": []
  },
  "fut": {
-  "cash": 433.92738163678007,
-  "positions": [
-   {
-    "symbol": "STRKUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 0.04109944,
-    "last": 0.04112,
-    "peak": 0.04109944,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1796889388,
-    "checked": 1796888700000,
-    "misses": 0
-   }
-  ]
+  "cash": 455.0505066367801,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "STRKUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1796889388,
+   "exit_time": 1796952010,
+   "entry": 0.04109944,
+   "exit": 0.0423535894116,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "FETUSDT",
@@ -1584,43 +1583,32 @@
   [
    1796889388,
    935.51
+  ],
+  [
+   1796952010,
+   931.7
   ]
  ],
  "cooldown": {
-  "spot:FETUSDT": 1796889388,
-  "fut:FETUSDT": 1796889388
+  "fut:STRKUSDT": 1796952010
  },
- "runs": 68,
+ "runs": 69,
  "summary": {
-  "updated": 1796889388,
+  "updated": 1796952010,
   "api_ok": true,
-  "coins": 109,
+  "coins": 106,
   "studied": 60,
   "signals": [
    [
-    "FETUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "STRKUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "ZECUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "AEROUSDT",
+    "APEUSDT",
     1,
     "pullback"
    ]
   ],
   "mood": -1,
   "paused": [
-   "pullback"
+   "pullback",
+   "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
@@ -1632,10 +1620,10 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 458.86,
-   "cash": 433.93,
-   "trades": 54,
-   "win_rate": 38.9
+   "equity": 455.05,
+   "cash": 455.05,
+   "trades": 55,
+   "win_rate": 38.2
   },
   "strategies": [
    [
@@ -1658,9 +1646,9 @@
    ],
    [
     "breakdown",
-    11,
-    55,
-    -0.07
+    12,
+    50,
+    -4.01
    ],
    [
     "overbought fade",

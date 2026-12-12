@@ -4,8 +4,23 @@
   "positions": []
  },
  "fut": {
-  "cash": 455.0505066367801,
-  "positions": []
+  "cash": 429.9880066367801,
+  "positions": [
+   {
+    "symbol": "BARDUSDT",
+    "dir": -1,
+    "strategy": "overbought fade",
+    "entry": 0.09085455,
+    "last": 0.0909,
+    "peak": 0.09085455,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1797064874,
+    "checked": 1797064200000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -1591,31 +1606,38 @@
   [
    1797008388,
    931.7
+  ],
+  [
+   1797064874,
+   931.58
   ]
  ],
  "cooldown": {},
- "runs": 70,
+ "runs": 71,
  "summary": {
-  "updated": 1797008388,
+  "updated": 1797064874,
   "api_ok": true,
-  "coins": 111,
+  "coins": 103,
   "studied": 60,
   "signals": [
    [
-    "BABYUSDT",
+    "BARDUSDT",
+    -1,
+    "overbought fade"
+   ],
+   [
+    "LTCUSDT",
     1,
     "pullback"
    ],
    [
-    "GIGGLEUSDT",
+    "INITUSDT",
     1,
     "breakout"
    ]
   ],
   "mood": -1,
-  "paused": [
-   "breakdown"
-  ],
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
@@ -1626,8 +1648,8 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 455.05,
-   "cash": 455.05,
+   "equity": 454.93,
+   "cash": 429.99,
    "trades": 55,
    "win_rate": 38.2
   },

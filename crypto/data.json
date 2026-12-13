@@ -1,33 +1,19 @@
 {
  "spot": {
-  "cash": 226.39956102317853,
+  "cash": 229.7484444060279,
   "positions": [
-   {
-    "symbol": "AAVEUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 90.08502,
-    "last": 90.04,
-    "peak": 90.08502,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797122132,
-    "checked": 1797121800000,
-    "misses": 0
-   },
    {
     "symbol": "BNBUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 451.54565999999994,
-    "last": 451.32,
-    "peak": 451.54565999999994,
+    "last": 451.28,
+    "peak": 460.0,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797122132,
-    "checked": 1797121800000,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
@@ -35,13 +21,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 148.8744,
-    "last": 148.8,
-    "peak": 148.8744,
+    "last": 149.6,
+    "peak": 151.9,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797122132,
-    "checked": 1797121800000,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
@@ -49,107 +35,219 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 62.59128,
-    "last": 62.56,
-    "peak": 62.59128,
+    "last": 62.82,
+    "peak": 64.6,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797122132,
-    "checked": 1797121800000,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
-    "symbol": "UNIUSDT",
+    "symbol": "ETHUSDT",
     "dir": 1,
     "strategy": "pullback",
-    "entry": 3.811905,
-    "last": 3.81,
-    "peak": 3.811905,
+    "entry": 1479.5293949999998,
+    "last": 1478.79,
+    "peak": 1479.5293949999998,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1797122132,
-    "checked": 1797121800000,
+    "time": 1797170108,
+    "checked": 1797169500000,
+    "misses": 0
+   },
+   {
+    "symbol": "WLDUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.2087043,
+    "last": 0.2086,
+    "peak": 0.2087043,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1797170108,
+    "checked": 1797169500000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 325.7986316367801,
+  "cash": 334.85031330014385,
   "positions": [
    {
-    "symbol": "AAVEUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 90.08502,
-    "last": 90.04,
-    "peak": 90.08502,
+    "symbol": "JOEUSDT",
+    "dir": -1,
+    "strategy": "overbought fade",
+    "entry": 0.0245877,
+    "last": 0.0246,
+    "peak": 0.0245877,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797122132,
-    "checked": 1797121800000,
+    "time": 1797170108,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
-    "symbol": "BNBUSDT",
+    "symbol": "ETHUSDT",
     "dir": 1,
     "strategy": "pullback",
-    "entry": 451.54565999999994,
-    "last": 451.32,
-    "peak": 451.54565999999994,
+    "entry": 1479.5293949999998,
+    "last": 1478.79,
+    "peak": 1479.5293949999998,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797122132,
-    "checked": 1797121800000,
+    "time": 1797170108,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
-    "symbol": "TAOUSDT",
+    "symbol": "WLDUSDT",
     "dir": 1,
     "strategy": "pullback",
-    "entry": 148.8744,
-    "last": 148.8,
-    "peak": 148.8744,
+    "entry": 0.2087043,
+    "last": 0.2086,
+    "peak": 0.2087043,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797122132,
-    "checked": 1797121800000,
+    "time": 1797170108,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
-    "symbol": "MSTRBUSDT",
+    "symbol": "PEPEUSDT",
     "dir": 1,
     "strategy": "pullback",
-    "entry": 62.59128,
-    "last": 62.56,
-    "peak": 62.59128,
+    "entry": 3.66183e-06,
+    "last": 3.66e-06,
+    "peak": 3.66183e-06,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797122132,
-    "checked": 1797121800000,
+    "time": 1797170108,
+    "checked": 1797169500000,
     "misses": 0
    },
    {
-    "symbol": "UNIUSDT",
+    "symbol": "ENAUSDT",
     "dir": 1,
     "strategy": "pullback",
-    "entry": 3.811905,
-    "last": 3.81,
-    "peak": 3.811905,
+    "entry": 0.10005,
+    "last": 0.1,
+    "peak": 0.10005,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797122132,
-    "checked": 1797121800000,
+    "time": 1797170108,
+    "checked": 1797169500000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "UNIUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 3.811905,
+   "exit": 3.9847816125000004,
+   "stake": 25.0,
+   "pnl": 5.54,
+   "pnl_pct": 22.2,
+   "why": "trailing stop"
+  },
+  {
+   "account": "fut",
+   "symbol": "MSTRBUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 62.59128,
+   "exit": 62.788590000000006,
+   "stake": 25.0,
+   "pnl": 0.27,
+   "pnl_pct": 1.1,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "TAOUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 148.8744,
+   "exit": 149.5252,
+   "stake": 25.0,
+   "pnl": 0.42,
+   "pnl_pct": 1.7,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "BNBUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 451.54565999999994,
+   "exit": 451.05436,
+   "stake": 25.0,
+   "pnl": -0.26,
+   "pnl_pct": -1.0,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "AAVEUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 90.08502,
+   "exit": 92.39353012500001,
+   "stake": 25.0,
+   "pnl": 3.08,
+   "pnl_pct": 12.3,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "UNIUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 3.811905,
+   "exit": 3.9847816125000004,
+   "stake": 50.0,
+   "pnl": 2.17,
+   "pnl_pct": 4.3,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "AAVEUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797170108,
+   "entry": 90.08502,
+   "exit": 92.39353012500001,
+   "stake": 50.0,
+   "pnl": 1.18,
+   "pnl_pct": 2.4,
+   "why": "trailing stop"
+  },
   {
    "account": "fut",
    "symbol": "BARDUSDT",
@@ -1755,25 +1853,55 @@
   [
    1797122132,
    926.76
+  ],
+  [
+   1797170108,
+   939.63
   ]
  ],
  "cooldown": {
-  "fut:BARDUSDT": 1797122132
+  "spot:AAVEUSDT": 1797170108,
+  "spot:UNIUSDT": 1797170108,
+  "fut:AAVEUSDT": 1797170108,
+  "fut:BNBUSDT": 1797170108,
+  "fut:TAOUSDT": 1797170108,
+  "fut:MSTRBUSDT": 1797170108,
+  "fut:UNIUSDT": 1797170108
  },
- "runs": 72,
+ "runs": 73,
  "summary": {
-  "updated": 1797122132,
+  "updated": 1797170108,
   "api_ok": true,
   "coins": 70,
   "studied": 60,
   "signals": [
    [
-    "AAVEUSDT",
+    "JOEUSDT",
+    -1,
+    "overbought fade"
+   ],
+   [
+    "ETHUSDT",
     1,
     "pullback"
    ],
    [
-    "BNBUSDT",
+    "WLDUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "PEPEUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "ENAUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "ARBUSDT",
     1,
     "pullback"
    ],
@@ -1783,19 +1911,24 @@
     "pullback"
    ],
    [
-    "MSTRBUSDT",
+    "MUBARAKUSDT",
     1,
     "pullback"
    ],
    [
-    "UNIUSDT",
+    "HBARUSDT",
     1,
     "pullback"
    ],
    [
-    "XPLUSDT",
+    "XLMUSDT",
     1,
-    "breakout"
+    "pullback"
+   ],
+   [
+    "LINKUSDT",
+    1,
+    "pullback"
    ]
   ],
   "mood": 1,
@@ -1803,17 +1936,17 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 476.27,
-   "cash": 226.4,
-   "trades": 38,
-   "win_rate": 34.2
+   "equity": 480.1,
+   "cash": 229.75,
+   "trades": 40,
+   "win_rate": 37.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 450.49,
-   "cash": 325.8,
-   "trades": 56,
-   "win_rate": 37.5
+   "equity": 459.54,
+   "cash": 334.85,
+   "trades": 61,
+   "win_rate": 41.0
   },
   "strategies": [
    [
@@ -1824,9 +1957,9 @@
    ],
    [
     "pullback",
-    26,
-    27,
-    -31.16
+    33,
+    39,
+    -18.76
    ],
    [
     "oversold bounce",

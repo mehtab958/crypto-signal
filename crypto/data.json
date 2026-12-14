@@ -1,61 +1,19 @@
 {
  "spot": {
-  "cash": 229.7484444060279,
+  "cash": 378.27024212005557,
   "positions": [
-   {
-    "symbol": "BNBUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 451.54565999999994,
-    "last": 451.28,
-    "peak": 460.0,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797122132,
-    "checked": 1797169500000,
-    "misses": 0
-   },
-   {
-    "symbol": "TAOUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 148.8744,
-    "last": 149.6,
-    "peak": 151.9,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797122132,
-    "checked": 1797169500000,
-    "misses": 0
-   },
-   {
-    "symbol": "MSTRBUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 62.59128,
-    "last": 62.82,
-    "peak": 64.6,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797122132,
-    "checked": 1797169500000,
-    "misses": 0
-   },
    {
     "symbol": "ETHUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 1479.5293949999998,
-    "last": 1478.79,
-    "peak": 1479.5293949999998,
+    "last": 1474.77,
+    "peak": 1489.35,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797170108,
-    "checked": 1797169500000,
+    "checked": 1797223500000,
     "misses": 0
    },
    {
@@ -63,93 +21,134 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.2087043,
-    "last": 0.2086,
-    "peak": 0.2087043,
+    "last": 0.2093,
+    "peak": 0.2124,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797170108,
-    "checked": 1797169500000,
+    "checked": 1797223500000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 334.85031330014385,
-  "positions": [
-   {
-    "symbol": "JOEUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.0245877,
-    "last": 0.0246,
-    "peak": 0.0245877,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797170108,
-    "checked": 1797169500000,
-    "misses": 0
-   },
-   {
-    "symbol": "ETHUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 1479.5293949999998,
-    "last": 1478.79,
-    "peak": 1479.5293949999998,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797170108,
-    "checked": 1797169500000,
-    "misses": 0
-   },
-   {
-    "symbol": "WLDUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.2087043,
-    "last": 0.2086,
-    "peak": 0.2087043,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797170108,
-    "checked": 1797169500000,
-    "misses": 0
-   },
-   {
-    "symbol": "PEPEUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 3.66183e-06,
-    "last": 3.66e-06,
-    "peak": 3.66183e-06,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797170108,
-    "checked": 1797169500000,
-    "misses": 0
-   },
-   {
-    "symbol": "ENAUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.10005,
-    "last": 0.1,
-    "peak": 0.10005,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797170108,
-    "checked": 1797169500000,
-    "misses": 0
-   }
-  ]
+  "cash": 469.99810663366225,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ENAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797170108,
+   "exit_time": 1797224075,
+   "entry": 0.10005,
+   "exit": 0.1051474,
+   "stake": 25.0,
+   "pnl": 6.24,
+   "pnl_pct": 25.0,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "PEPEUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797170108,
+   "exit_time": 1797224075,
+   "entry": 3.66183e-06,
+   "exit": 3.6681650000000004e-06,
+   "stake": 25.0,
+   "pnl": 0.09,
+   "pnl_pct": 0.4,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "WLDUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797170108,
+   "exit_time": 1797224075,
+   "entry": 0.2087043,
+   "exit": 0.20919535000000003,
+   "stake": 25.0,
+   "pnl": 0.17,
+   "pnl_pct": 0.7,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "ETHUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797170108,
+   "exit_time": 1797224075,
+   "entry": 1479.5293949999998,
+   "exit": 1474.032615,
+   "stake": 25.0,
+   "pnl": -0.59,
+   "pnl_pct": -2.4,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "JOEUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1797170108,
+   "exit_time": 1797224075,
+   "entry": 0.0245877,
+   "exit": 0.023791889999999993,
+   "stake": 25.0,
+   "pnl": 3.92,
+   "pnl_pct": 15.7,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "MSTRBUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797224075,
+   "entry": 62.59128,
+   "exit": 61.62917,
+   "stake": 50.0,
+   "pnl": -0.87,
+   "pnl_pct": -1.7,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "TAOUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797224075,
+   "entry": 148.8744,
+   "exit": 149.22535000000002,
+   "stake": 50.0,
+   "pnl": 0.02,
+   "pnl_pct": 0.0,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "BNBUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797122132,
+   "exit_time": 1797224075,
+   "entry": 451.54565999999994,
+   "exit": 445.427175,
+   "stake": 50.0,
+   "pnl": -0.78,
+   "pnl_pct": -1.6,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "UNIUSDT",
@@ -1857,96 +1856,45 @@
   [
    1797170108,
    939.63
+  ],
+  [
+   1797224075,
+   948.25
   ]
  ],
  "cooldown": {
-  "spot:AAVEUSDT": 1797170108,
-  "spot:UNIUSDT": 1797170108,
-  "fut:AAVEUSDT": 1797170108,
-  "fut:BNBUSDT": 1797170108,
-  "fut:TAOUSDT": 1797170108,
-  "fut:MSTRBUSDT": 1797170108,
-  "fut:UNIUSDT": 1797170108
+  "spot:BNBUSDT": 1797224075,
+  "spot:TAOUSDT": 1797224075,
+  "spot:MSTRBUSDT": 1797224075,
+  "fut:JOEUSDT": 1797224075,
+  "fut:ETHUSDT": 1797224075,
+  "fut:WLDUSDT": 1797224075,
+  "fut:PEPEUSDT": 1797224075,
+  "fut:ENAUSDT": 1797224075
  },
- "runs": 73,
+ "runs": 74,
  "summary": {
-  "updated": 1797170108,
+  "updated": 1797224075,
   "api_ok": true,
-  "coins": 70,
+  "coins": 78,
   "studied": 60,
-  "signals": [
-   [
-    "JOEUSDT",
-    -1,
-    "overbought fade"
-   ],
-   [
-    "ETHUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "WLDUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "PEPEUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "ENAUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "ARBUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "TAOUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "MUBARAKUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "HBARUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "XLMUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "LINKUSDT",
-    1,
-    "pullback"
-   ]
-  ],
-  "mood": 1,
+  "signals": [],
+  "mood": -1,
   "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 480.1,
-   "cash": 229.75,
-   "trades": 40,
-   "win_rate": 37.5
+   "equity": 478.25,
+   "cash": 378.27,
+   "trades": 43,
+   "win_rate": 37.2
   },
   "fut": {
    "start": 500.0,
-   "equity": 459.54,
-   "cash": 334.85,
-   "trades": 61,
-   "win_rate": 41.0
+   "equity": 470.0,
+   "cash": 470.0,
+   "trades": 66,
+   "win_rate": 43.9
   },
   "strategies": [
    [
@@ -1957,9 +1905,9 @@
    ],
    [
     "pullback",
-    33,
-    39,
-    -18.76
+    40,
+    42,
+    -14.48
    ],
    [
     "oversold bounce",
@@ -1975,9 +1923,9 @@
    ],
    [
     "overbought fade",
-    4,
-    50,
-    1.03
+    5,
+    60,
+    4.95
    ]
   ]
  },

@@ -1863,21 +1863,32 @@
   [
    1797286274,
    945.12
+  ],
+  [
+   1797350560,
+   945.12
   ]
  ],
- "cooldown": {
-  "spot:ETHUSDT": 1797286274,
-  "spot:WLDUSDT": 1797286274
- },
- "runs": 75,
+ "cooldown": {},
+ "runs": 76,
  "summary": {
-  "updated": 1797286274,
+  "updated": 1797350560,
   "api_ok": true,
-  "coins": 99,
+  "coins": 123,
   "studied": 60,
   "signals": [
    [
-    "MIRAUSDT",
+    "BANKUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "BNBUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "LINKUSDT",
     1,
     "pullback"
    ]

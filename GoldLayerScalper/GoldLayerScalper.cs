@@ -2,7 +2,9 @@
 //  GoldLayerScalper  -  cTrader cBot for XAUUSD (needs a HEDGING account)
 // -------------------------------------------------------------------------------------
 //  HOW IT WORKS
-//  * At the open of every 1-minute candle (while flat) it arms two virtual layers:
+//  * EVERY 1-minute candle it adds a layer in the direction of the candle that just closed
+//    (bearish -> sell layer, bullish -> buy layer, reversal sizing when it flips).
+//  * At the open of every 1-minute candle (while flat) it also arms two virtual layers:
 //      BUY layer  = Ask + gap   (blue line)
 //      SELL layer = Bid - gap   (red line)
 //    gap = ATR(M1) x multiplier (never smaller than "Min gap").
@@ -72,6 +74,9 @@ namespace cAlgo.Robots
 
         [Parameter("Trailing distance (x gap)", Group = "Layering", DefaultValue = 1.0, MinValue = 0.2, Step = 0.1)]
         public double TrailGapMultiple { get; set; }
+
+        [Parameter("Layer on every 1-minute candle", Group = "Layering", DefaultValue = true)]
+        public bool LayerEveryCandle { get; set; }
 
         [Parameter("Draw layer lines", Group = "Layering", DefaultValue = true)]
         public bool DrawLevels { get; set; }
@@ -195,15 +200,35 @@ namespace cAlgo.Robots
             CheckNewDay();
             RefreshClosedToday();
 
-            if (_closing || MyPositions().Length > 0)
+            if (_closing || _haltedToday)
                 return;
 
-            if (CanStartCycle(out _status))
-                StartCycle();
-            else
+            if (MyPositions().Length == 0)
             {
-                _cycleActive = false;
-                RemoveLevelLines();
+                if (CanStartCycle(out _status))
+                    StartCycle();
+                else
+                {
+                    _cycleActive = false;
+                    RemoveLevelLines();
+                    LogStatus();
+                    return;
+                }
+            }
+
+            // every new 1-minute candle: add a layer in the direction of the candle that just closed
+            if (LayerEveryCandle && _cycleActive)
+            {
+                double o = _m1.OpenPrices.Last(1), c = _m1.ClosePrices.Last(1);
+                if (c != o)
+                {
+                    var side = c > o ? TradeType.Buy : TradeType.Sell;
+                    if (TryLayer(side, MyPositions()))
+                    {
+                        if (side == TradeType.Buy) _nextBuy = Symbol.Ask + _gap;
+                        else _nextSell = Symbol.Bid - _gap;
+                    }
+                }
             }
             LogStatus();
         }

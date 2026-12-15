@@ -17,7 +17,7 @@
 //    flips long and the total profit grows as price climbs. Further buys layer in every gap.
 //    (Mirror image for sells after a rally.)
 //  * The whole group closes as soon as its total NET profit (after commission & swap)
-//    reaches the target, e.g. $10.
+//    turns green (target 0), or reaches the profit target if you set one.
 //  * Compounding: the base lot grows with equity (e.g. +0.01 per $1,000) and the $ target
 //    scales with it.
 //
@@ -56,7 +56,7 @@ namespace cAlgo.Robots
         [Parameter("Reversal lot (x net opposite lots)", Group = "Lots & compounding", DefaultValue = 2.0, MinValue = 1.0, MaxValue = 4.0, Step = 0.1)]
         public double ReversalMultiplier { get; set; }
 
-        [Parameter("Max layers per cycle", Group = "Lots & compounding", DefaultValue = 8, MinValue = 1, MaxValue = 50)]
+        [Parameter("Max layers per cycle", Group = "Lots & compounding", DefaultValue = 20, MinValue = 1, MaxValue = 100)]
         public int MaxLayers { get; set; }
 
         [Parameter("Max gross lots (x base lot)", Group = "Lots & compounding", DefaultValue = 30, MinValue = 1)]
@@ -82,7 +82,7 @@ namespace cAlgo.Robots
         public bool DrawLevels { get; set; }
 
         // ------------------------------------------------------------------ Exits
-        [Parameter("Profit target ($ net)", Group = "Exits", DefaultValue = 10.0, MinValue = 0.1)]
+        [Parameter("Profit target (net, 0 = close as soon as the total is green)", Group = "Exits", DefaultValue = 0.0, MinValue = 0)]
         public double TargetProfit { get; set; }
 
         [Parameter("Scale target with lot growth", Group = "Exits", DefaultValue = true)]
@@ -299,7 +299,7 @@ namespace cAlgo.Robots
             // --- basket exits
             if (positions.Length > 0)
             {
-                if (openNet >= _cycleTarget)
+                if (_cycleTarget <= 0 ? openNet > 0 : openNet >= _cycleTarget)
                 {
                     CloseAll(string.Format("TARGET +{0:F2} with {1} layers", openNet, positions.Length));
                     return;

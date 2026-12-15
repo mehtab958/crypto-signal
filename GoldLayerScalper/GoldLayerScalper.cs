@@ -114,7 +114,7 @@ namespace cAlgo.Robots
         public int FridayCutoffUtc { get; set; }
 
         // ------------------------------------------------------------------ Account protection
-        [Parameter("Daily loss limit (% , 0 = off)", Group = "Account protection", DefaultValue = 6.0, MinValue = 0)]
+        [Parameter("Daily loss limit (% , 0 = off)", Group = "Account protection", DefaultValue = 0.0, MinValue = 0)]
         public double DailyLossPercent { get; set; }
 
         [Parameter("Daily profit target (% , 0 = off)", Group = "Account protection", DefaultValue = 0.0, MinValue = 0)]

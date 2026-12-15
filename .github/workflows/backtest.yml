@@ -1,4 +1,4 @@
-name: One trade every hour on gold (trend, last candle, coin flips)
+name: Trend pyramid on gold (add on pullbacks) vs coin flips
 
 on:
   push:
@@ -18,4 +18,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47331639327
       - name: Backtest
-        run: cd backtest && ls -la gold180.json.gz && python3 bt39.py
+        run: cd backtest && ls -la gold180.json.gz && python3 bt40.py

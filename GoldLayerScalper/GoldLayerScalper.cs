@@ -133,6 +133,17 @@ namespace cAlgo.Robots
 
         private DateTime _cycleStart, _closeRequested, _lastDraw, _today;
         private string _status = "Starting";
+        private string _lastError = "none";
+        private string _loggedStatus = "";
+        private bool _netting;
+
+        // print the status to the log when it changes (the log is visible on cTrader mobile / cloud)
+        private void LogStatus()
+        {
+            if (_status == _loggedStatus) return;
+            _loggedStatus = _status;
+            Print("Status: {0} | spread {1:0.00} (max {2:0.00})", _status, Symbol.Spread, MaxSpread);
+        }
 
         private const string BuyLine = "gls_buy";
         private const string SellLine = "gls_sell";
@@ -143,8 +154,10 @@ namespace cAlgo.Robots
         {
             if (Account.AccountType != AccountType.Hedged)
             {
-                Print("This cBot needs a HEDGING account (buys and sells open at the same time). Stopping.");
-                Stop();
+                _netting = true;
+                _status = "NOT TRADING: this account is " + Account.AccountType + ". This bot needs a HEDGING account.";
+                Print(_status);
+                Chart.DrawStaticText(Panel, "Gold Layer Scalper\n" + _status, VerticalAlignment.Top, HorizontalAlignment.Left, Color.OrangeRed);
                 return;
             }
 
@@ -178,6 +191,7 @@ namespace cAlgo.Robots
         // New 1-minute candle: if flat, (re)arm a fresh cycle at this candle's open
         private void OnM1BarOpened(BarOpenedEventArgs args)
         {
+            if (_netting) { Print(_status); return; }
             CheckNewDay();
             RefreshClosedToday();
 
@@ -191,10 +205,12 @@ namespace cAlgo.Robots
                 _cycleActive = false;
                 RemoveLevelLines();
             }
+            LogStatus();
         }
 
         protected override void OnTick()
         {
+            if (_netting) return;
             CheckNewDay();
             var positions = MyPositions();
             double equity = Account.Equity;
@@ -312,7 +328,7 @@ namespace cAlgo.Robots
             _nextSell = Symbol.Bid - _gap;
             _capWarned = false;
             _cycleActive = true;
-            _status = "Armed - waiting for a layer to trigger";
+            _status = string.Format("Armed - waiting for price to move {0:0.00} to {1:0.00} (buy) or {2:0.00} (sell)", _gap, _nextBuy, _nextSell);
         }
 
         // Returns true when the layer level should move on (opened, or blocked by a cap).
@@ -321,7 +337,7 @@ namespace cAlgo.Robots
         {
             if (Symbol.Spread > MaxSpread)
             {
-                _status = "Spread too wide - layer waiting";
+                _status = string.Format("Spread {0:0.00} above max {1:0.00} - layer waiting", Symbol.Spread, MaxSpread);
                 return false;
             }
             if (positions.Length >= MaxLayers)
@@ -360,12 +376,14 @@ namespace cAlgo.Robots
                                             "L" + (positions.Length + 1));
             if (result.IsSuccessful)
             {
+                _lastError = "none";
                 _status = string.Format("In cycle - {0} layer(s)", positions.Length + 1);
                 Print("Layer {0}: {1} {2} lots @ {3}", positions.Length + 1, side, newLots, result.Position.EntryPrice);
             }
             else
             {
-                Print("Layer {0} {1} lots failed: {2}", side, newLots, result.Error);
+                _lastError = string.Format("{0:HH:mm} {1} {2} lots REFUSED: {3}", Server.Time, side, newLots, result.Error);
+                Print(_lastError);
             }
             return true;
         }
@@ -439,12 +457,13 @@ namespace cAlgo.Robots
             }
             if (!InSession())
             {
-                reason = "Outside session";
+                reason = string.Format("NOT TRADING: outside the session ({0:00}:00-{1:00}:00 UTC = {2:00}:00-{3:00}:00 Pakistan, weekdays)",
+                    SessionStartUtc, SessionEndUtc, (SessionStartUtc + 5) % 24, (SessionEndUtc + 5) % 24);
                 return false;
             }
             if (Symbol.Spread > MaxSpread)
             {
-                reason = "Spread too wide";
+                reason = string.Format("NOT TRADING: spread {0:0.00} is above Max spread {1:0.00} (raise 'Max spread' in the settings)", Symbol.Spread, MaxSpread);
                 return false;
             }
             double atr = _atr.Result.Last(1);
@@ -508,8 +527,9 @@ namespace cAlgo.Robots
                 string.Format("Gap: {0:0.00}   Next BUY {1}   Next SELL {2}\n",
                               _gap, _cycleActive ? _nextBuy.ToString("0.00") : "-",
                               _cycleActive ? _nextSell.ToString("0.00") : "-") +
-                string.Format("Base lot: {0:0.00}   Closed today: {1:+0.00;-0.00;0.00}   Equity: {2:0.00}   DD: {3:0.0}%",
-                              _cycleBase > 0 ? _cycleBase : CurrentBaseLot(), _closedToday, Account.Equity, ddPct);
+                string.Format("Base lot: {0:0.00}   Closed today: {1:+0.00;-0.00;0.00}   Equity: {2:0.00}   DD: {3:0.0}%\n",
+                              _cycleBase > 0 ? _cycleBase : CurrentBaseLot(), _closedToday, Account.Equity, ddPct) +
+                string.Format("Spread now: {0:0.00} (max {1:0.00})   Last order error: {2}", Symbol.Spread, MaxSpread, _lastError);
 
             Chart.DrawStaticText(Panel, text, VerticalAlignment.Top, HorizontalAlignment.Left, Color.DarkGray);
         }

@@ -606,12 +606,16 @@
   [
    1797331467,
    12.37
+  ],
+  [
+   1797396749,
+   12.37
   ]
  ],
  "cooldown": {},
- "runs": 76,
+ "runs": 77,
  "summary": {
-  "updated": 1797331467,
+  "updated": 1797396749,
   "chain": "solana",
   "start_cash": 200.0,
   "equity": 12.37,
@@ -619,28 +623,32 @@
   "trades": 23,
   "wins": 4,
   "win_rate": 17.4,
-  "scanned": 32,
-  "passed": 2,
+  "scanned": 46,
+  "passed": 0,
   "api_ok": true,
   "rejected": [
    [
     "liquidity too low",
-    23
+    35
    ],
    [
     "too old",
-    4
+    5
+   ],
+   [
+    "1h move out of range",
+    2
+   ],
+   [
+    "volume looks fake for this liquidity",
+    1
    ],
    [
     "no price",
     1
    ],
    [
-    "volume too low",
-    1
-   ],
-   [
-    "falling right now",
+    "not enough buying",
     1
    ]
   ]

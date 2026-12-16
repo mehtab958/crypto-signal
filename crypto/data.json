@@ -1,43 +1,56 @@
 {
  "spot": {
-  "cash": 425.07174212005555,
-  "positions": [
-   {
-    "symbol": "PNUTUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 0.0106053,
-    "last": 0.0106,
-    "peak": 0.0106053,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797406831,
-    "checked": 1797406200000,
-    "misses": 0
-   }
-  ]
+  "cash": 476.0202464056486,
+  "positions": []
  },
  "fut": {
-  "cash": 444.93560663366225,
+  "cash": 447.3068673476449,
   "positions": [
    {
-    "symbol": "PNUTUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 0.0106053,
-    "last": 0.0106,
-    "peak": 0.0106053,
+    "symbol": "BCHUSDT",
+    "dir": -1,
+    "strategy": "breakdown",
+    "entry": 174.5127,
+    "last": 174.6,
+    "peak": 174.5127,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797406831,
-    "checked": 1797406200000,
+    "time": 1797445467,
+    "checked": 1797444900000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "PNUTUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1797406831,
+   "exit_time": 1797445467,
+   "entry": 0.0106053,
+   "exit": 0.01081708875,
+   "stake": 25.0,
+   "pnl": 2.37,
+   "pnl_pct": 9.5,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "PNUTUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1797406831,
+   "exit_time": 1797445467,
+   "entry": 0.0106053,
+   "exit": 0.01081708875,
+   "stake": 50.0,
+   "pnl": 0.9,
+   "pnl_pct": 1.8,
+   "why": "trailing stop"
+  },
   {
    "account": "spot",
    "symbol": "WLDUSDT",
@@ -1901,53 +1914,67 @@
   [
    1797406831,
    944.92
+  ],
+  [
+   1797445467,
+   948.26
   ]
  ],
- "cooldown": {},
- "runs": 77,
+ "cooldown": {
+  "spot:PNUTUSDT": 1797445467,
+  "fut:PNUTUSDT": 1797445467
+ },
+ "runs": 78,
  "summary": {
-  "updated": 1797406831,
+  "updated": 1797445467,
   "api_ok": true,
-  "coins": 122,
+  "coins": 119,
   "studied": 60,
   "signals": [
    [
-    "PNUTUSDT",
+    "EDENUSDT",
     1,
     "oversold bounce"
    ],
    [
-    "HYPEUSDT",
+    "PROMUSDT",
     1,
     "pullback"
    ],
    [
-    "SCRUSDT",
-    1,
-    "breakout"
+    "BCHUSDT",
+    -1,
+    "breakdown"
    ],
    [
-    "OPGUSDT",
+    "SENTUSDT",
     1,
     "pullback"
+   ],
+   [
+    "TIAUSDT",
+    1,
+    "oversold bounce"
    ]
   ],
   "mood": -1,
-  "paused": [],
+  "paused": [
+   "oversold bounce"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 475.05,
-   "cash": 425.07,
-   "trades": 45,
-   "win_rate": 35.6
+   "equity": 476.02,
+   "cash": 476.02,
+   "trades": 46,
+   "win_rate": 37.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 469.87,
-   "cash": 444.94,
-   "trades": 66,
-   "win_rate": 43.9
+   "equity": 472.24,
+   "cash": 447.31,
+   "trades": 67,
+   "win_rate": 44.8
   },
   "strategies": [
    [
@@ -1964,9 +1991,9 @@
    ],
    [
     "oversold bounce",
-    22,
-    9,
-    -50.97
+    24,
+    17,
+    -47.7
    ],
    [
     "breakdown",

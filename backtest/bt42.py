@@ -6,7 +6,7 @@ On 5m or 15m closes:
          SL = that candle's low - 0.2 ATR, TP = VAH + value-area width. Mirror below VAL -> SELL.
   REJ  : high > VAH and close back below VAH before acceptance (failed auction) -> SELL, SL = high + 0.2 ATR, TP = POC.
          Mirror below VAL -> BUY. (Skipped if the entry is already past the POC.)
-One signal of each kind per day. Entry at the next 1m open, max hold 12 h.
+Stops at least 0.5 ATR away. One signal of each kind per day. Entry at the next 1m open, max hold 12 h.
 Costs: gold $0.30 per oz, BTC 0.04% of price. Results in R (1R = the stop) and $ per 0.01 lot (gold 1 oz, BTC 0.01 BTC).
 Luck check: same entries, same stop/target distances, coin-flip direction."""
 import json, gzip, random, sys, os
@@ -97,7 +97,8 @@ def test(sym):
                 for kind, s, sl, tp in cand:
                     if (kind, s) in done: continue
                     sd = (e - sl) * s; td = (tp - e) * s
-                    if sd <= 0 or td <= 0: continue
+                    if td <= 0: continue
+                    sd = max(sd, 0.5 * a)          # stop at least 0.5 ATR away (no tiny stops)
                     done.add((kind, s)); sigs.append((ct[i], kind, s, k, sd, td))
             rng = random.Random(9)
             for kind in ("ACC", "REJ", "both"):

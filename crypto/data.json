@@ -11,13 +11,13 @@
     "dir": -1,
     "strategy": "breakdown",
     "entry": 174.5127,
-    "last": 174.6,
-    "peak": 174.5127,
+    "last": 176.5,
+    "peak": 173.0,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797445467,
-    "checked": 1797444900000,
+    "checked": 1797467400000,
     "misses": 0
    }
   ]
@@ -1918,43 +1918,29 @@
   [
    1797445467,
    948.26
+  ],
+  [
+   1797467480,
+   946.9
   ]
  ],
- "cooldown": {
-  "spot:PNUTUSDT": 1797445467,
-  "fut:PNUTUSDT": 1797445467
- },
- "runs": 78,
+ "cooldown": {},
+ "runs": 79,
  "summary": {
-  "updated": 1797445467,
+  "updated": 1797467480,
   "api_ok": true,
-  "coins": 119,
+  "coins": 116,
   "studied": 60,
   "signals": [
    [
-    "EDENUSDT",
-    1,
-    "oversold bounce"
-   ],
-   [
-    "PROMUSDT",
+    "BARDUSDT",
     1,
     "pullback"
    ],
    [
-    "BCHUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "SENTUSDT",
+    "HYPEUSDT",
     1,
-    "pullback"
-   ],
-   [
-    "TIAUSDT",
-    1,
-    "oversold bounce"
+    "breakout"
    ]
   ],
   "mood": -1,
@@ -1971,7 +1957,7 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 472.24,
+   "equity": 470.88,
    "cash": 447.31,
    "trades": 67,
    "win_rate": 44.8

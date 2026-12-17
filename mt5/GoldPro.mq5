@@ -9,7 +9,7 @@
 //|   trails 1.5 x ATR behind the best price, every tick. Far target |
 //|   6R. Optional $3-5 profit benchmark (tested worse: off).        |
 //| MULTIPLE ENTRIES: one more trade at +1R and at +2R (confirmed).   |
-//| LOTS: 0.01, +0.01 for every $1,000 of balance (standard account). |
+//| LOTS: 0.07 per trade (fixed; can grow with balance in settings).  |
 //| SELF-RECOVERY: picks up its trades after a restart (state saved), |
 //|   defensive mode (back to 0.01) after a 20% drawdown.             |
 //| SELF-LEARNING (optional): pauses a setup that keeps losing.       |
@@ -21,7 +21,7 @@
 //|   profit; with averaging it blew every small account (off).       |
 //+------------------------------------------------------------------+
 #property copyright "GoldPro"
-#property version   "1.40"
+#property version   "1.50"
 #property description "Gold: 5 tested setups, break-even + trailing stop on every tick, confirmed extra entries, adaptive $3-5 profit benchmark."
 #property description "Lots 0.01 + 0.01 per $1,000. Restart-safe. Optional self-learning and only-close-in-profit."
 
@@ -70,8 +70,8 @@ input int    InpAdds       = 2;       // Extra trades: one at +1R, one at +2R (0
 
 input group "Lots (standard account)"
 input ENUM_GP_LOTS InpLotMode = GP_LOT_STEP; // Lot size
-input double InpBaseLot    = 0.01;    // Starting lot
-input double InpStepMoney  = 1000;    // +0.01 lot for every this much balance
+input double InpBaseLot    = 0.07;    // Lot per trade
+input double InpStepMoney  = 0;       // Grow the lot for every this much balance (0 = always the lot above)
 input double InpRiskPct    = 2.0;     // Risk % per trade (when lot size = risk %)
 input double InpMaxLot     = 1.0;     // Never more than this per trade
 

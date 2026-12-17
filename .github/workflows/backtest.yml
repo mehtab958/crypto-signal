@@ -1,4 +1,4 @@
-name: Deriv Boom 1000 / Crash 1000 - drift, spikes, classic setups, spike layers
+name: 28 MetaQuotes candle-pattern EAs on real gold
 
 on:
   push:
@@ -11,13 +11,12 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: pip install numpy websocket-client
-      - name: Backtest
-        run: cd backtest && python3 bt50.py
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
-          name: deriv-120
-          path: |
-            backtest/boom1000.json.gz
-            backtest/crash1000.json.gz
+          name: gold-180
+          path: backtest
+          github-token: ${{ github.token }}
+          run-id: 47331639327
+      - run: pip install numpy
+      - name: Backtest
+        run: cd backtest && python3 bt51.py

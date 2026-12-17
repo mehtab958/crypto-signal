@@ -1961,15 +1961,19 @@
   [
    1797532806,
    959.88
+  ],
+  [
+   1797546664,
+   959.88
   ]
  ],
  "cooldown": {
   "spot:NBISBUSDT": 1797532806,
   "fut:NBISBUSDT": 1797532806
  },
- "runs": 82,
+ "runs": 83,
  "summary": {
-  "updated": 1797532806,
+  "updated": 1797546664,
   "api_ok": true,
   "coins": 97,
   "studied": 60,

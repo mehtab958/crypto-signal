@@ -21,7 +21,7 @@
 //|   profit; with averaging it blew every small account (off).       |
 //+------------------------------------------------------------------+
 #property copyright "GoldPro"
-#property version   "1.20"
+#property version   "1.30"
 #property description "Gold: 5 tested setups, break-even + trailing stop on every tick, confirmed extra entries, adaptive $3-5 profit benchmark."
 #property description "Lots 0.01 + 0.01 per $1,000. Restart-safe. Optional self-learning and only-close-in-profit."
 
@@ -89,7 +89,8 @@ input double InpDailyLossPct = 0.0;   // No new trades today after losing this %
 input group "Basket mode (tested: blew a $500 account; demo first)"
 input bool   InpBasketMode  = false;  // ON = trade the basket INSTEAD of the tested setups
 input ENUM_TIMEFRAMES InpBasketTf = PERIOD_M5; // Basket candle (a new basket can start on each one)
-input double InpBasketTp    = 1.0;    // Close ALL at this total profit ($ per 0.01 lot)
+input double InpBasketTp    = 1.0;    // Close ALL at this total profit ($)
+input bool   InpScaleTp     = false;  // Grow the target with the lot size (off = always the amount above)
 input double InpAdvAtr      = 1.0;    // Price goes AGAINST the last trade by this x ATR: add a trade (averaging)
 input double InpFavAtr      = 0.5;    // Price goes WITH the last trade by this x ATR: add a trade (trend following)
 input int    InpMaxTrades   = 10;     // Max trades in the basket
@@ -481,6 +482,7 @@ double AtrTf(ENUM_TIMEFRAMES tf)
   }
 
 double BasketLot() { return LotSize(10); }
+double BasketTarget() { return InpBasketTp * (InpScaleTp ? BasketLot() / 0.01 : 1.0); }
 
 void BasketCandle()
   {
@@ -518,7 +520,7 @@ void BasketTick()
      }
    double lots;
    double prof = OpenProfit(lots);
-   double target = InpBasketTp * (BasketLot() / 0.01);
+   double target = BasketTarget();
    if(prof >= target) { CloseAll(StringFormat("basket target +%.2f reached with %d trades", prof, n)); b_dir = 0; return; }
    double lim = AccountInfoDouble(ACCOUNT_BALANCE) * InpBasketStopPct / 100.0;
    if(InpBasketStopPct > 0 && prof <= -lim) { CloseAll(StringFormat("basket EMERGENCY STOP %.2f", prof)); b_dir = 0; return; }
@@ -554,7 +556,7 @@ void OnTimer()
       Comment("GoldPro  ", _Symbol, "   BASKET MODE (", EnumToString(InpBasketTf), ")   balance ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "\n",
               Count() == 0 ? "No basket open, next one on the next candle" :
               StringFormat("%s basket: %d/%d trades, %.2f lots, P/L %.2f, target +%.2f, emergency -%.2f", b_dir > 0 ? "BUY" : "SELL", Count(), InpMaxTrades, bl, bp,
-                           InpBasketTp * (BasketLot() / 0.01), InpBasketStopPct > 0 ? AccountInfoDouble(ACCOUNT_BALANCE) * InpBasketStopPct / 100.0 : 0.0), "\n",
+                           BasketTarget(), InpBasketStopPct > 0 ? AccountInfoDouble(ACCOUNT_BALANCE) * InpBasketStopPct / 100.0 : 0.0), "\n",
               "Last: ", g_last);
       return;
      }

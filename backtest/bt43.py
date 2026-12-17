@@ -108,6 +108,15 @@ def grow(seq, risk):
         bal *= max(0.0, 1 + risk * r); pk = max(pk, bal); dd = max(dd, (pk - bal) / pk)
     return bal, dd
 
+def stepup(seq, start, per_bal):
+    """standard account, user's rule: 0.01 lot, +0.01 for every per_bal of balance."""
+    bal = start; pk = start; dd = 0.0; ddusd = 0.0; maxoz = 1
+    for t, r, sd in seq:
+        oz = max(1, int(bal // per_bal)); maxoz = max(maxoz, oz)
+        bal += oz * r * sd; pk = max(pk, bal); dd = max(dd, (pk - bal) / pk); ddusd = max(ddusd, pk - bal)
+        if bal <= 0: return 0.0, 1.0, ddusd, maxoz
+    return bal, dd, ddusd, maxoz
+
 def standard(seq, start, risk, maxrisk):
     """standard account: 0.01 lot = 1 oz, lots in 0.01 steps; skip a trade if even 0.01 lot risks more than maxrisk."""
     bal = start; pk = start; dd = 0.0; skipped = 0
@@ -138,5 +147,11 @@ for label, mode, tk in MODES:
             for st in (200, 500, 1000):
                 b, d, sk = standard(seq, st, 0.02, 0.05)
                 line += "  $%d -> $%.0f (dip %d%%, %d skipped)" % (st, b, round(100 * d), sk)
+            print(line)
+            line = "      STANDARD, 0.01 lot and +0.01 per $ of balance:"
+            for st in (100, 200, 500):
+                for per in (500, 1000):
+                    b, d, du, mo = stepup(seq, st, per)
+                    line += "  $%d (+0.01/$%d) -> %s (worst dip $%.0f = %d%%, max lot %.2f)" % (st, per, "BLOWN" if b <= 0 else "$%.0f" % b, du, round(100 * d), mo / 100)
             print(line)
         sys.stdout.flush()

@@ -1,4 +1,4 @@
-name: 3-minute gold basket with averaging, TP $1-2
+name: 5-minute gold basket, $1 target
 
 on:
   push:
@@ -24,4 +24,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47437251399
       - name: Backtest
-        run: cd backtest && python3 bt46.py
+        run: cd backtest && python3 bt47.py

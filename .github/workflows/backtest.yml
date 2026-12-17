@@ -1,4 +1,4 @@
-name: Auction acceptance on gold and Bitcoin
+name: GoldPro parts on gold (trailing, adds, self-learning, standard account growth)
 
 on:
   push:
@@ -24,4 +24,4 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 47437251399
       - name: Backtest
-        run: cd backtest && python3 bt42.py
+        run: cd backtest && python3 bt43.py

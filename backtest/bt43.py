@@ -143,7 +143,7 @@ for label, mode, tk in MODES:
             label, "on" if learn else "off", n, round(100 * w / max(1, n)), R, per[0], per[1], per[2], b1, 100 * d1, b2, 100 * d2, sum(r for _, r, _ in cseq)))
         if label in ("fixed", "trail 1.5", "trail+adds"):
             sds = sorted(x[2] for x in seq)
-            line = "      STANDARD account (0.01 lot = 1 oz), 2% risk, skip if 0.01 lot risks > 5%%: stop per oz median $%.1f |" % sds[len(sds) // 2]
+            line = "      STANDARD account (0.01 lot = 1 oz), 2%% risk, skip if 0.01 lot risks > 5%%: stop per oz median $%.1f |" % sds[len(sds) // 2]
             for st in (200, 500, 1000):
                 b, d, sk = standard(seq, st, 0.02, 0.05)
                 line += "  $%d -> $%.0f (dip %d%%, %d skipped)" % (st, b, round(100 * d), sk)

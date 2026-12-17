@@ -8,30 +8,30 @@
 //|  7 structure: higher highs+lows (buy) / lower highs+lows (sell)  |
 //|  Trade when one side scores >= 5 of 7 and the other <= 2, and    |
 //|  price is not right under 1m resistance / above 1m support.      |
-//| Each trade closes at +$0.70 (6 x 0.70 = $4.20).                   |
-//| All open trades close together at +$4.20 total or -$8 total.      |
-//| No daily limits: trades continuously.                             |
-//| Not tested in this exact form; close to designs that lost in the  |
-//| tests (small target vs. bigger stop). Demo first.                 |
+//| NONSTOP: a new trade every 10 seconds (setting) in the direction  |
+//| of the latest analysis (higher score; tie: trend, then candle).   |
+//| No limit on open trades. ALL close at +$2 total (or -$8 total).   |
+//| Not tested; close to designs that lost in the tests. Demo first.  |
 //+------------------------------------------------------------------+
 #property copyright "GoldSniper"
-#property version   "2.10"
-#property description "Gold: analysis every 1-minute candle; when trend, momentum, RSI and S/R agree, 6 trades each closing at +$0.70."
-#property description "All close at +$4.20 total or -$8 total. Continuous, no daily limits. Demo first."
+#property version   "3.00"
+#property description "Gold: 1-minute analysis, a trade every few seconds nonstop in its direction, all close at +$2 total."
+#property description "Total stop -$8 (0 = off). No limit on trades. Demo first."
 
 #include <Trade\Trade.mqh>
 
 input group "Trades"
-input int    InpPerMinute   = 6;      // Trades per 1-minute candle (when the analysis agrees)
+input int    InpEverySec    = 10;     // Open a new trade every this many seconds, nonstop (10 = 6 per minute, 1 = as fast as possible)
 input double InpLots        = 0.01;   // Lots per trade
-input double InpProfitEach  = 0.70;   // Each trade closes at this profit ($)
-input double InpTotalTp     = 4.20;   // Close ALL when the open trades together make this ($)
-input double InpTotalSl     = 8.00;   // Close ALL when the open trades together lose this ($)
-input int    InpMaxOpen     = 30;     // Max open trades
+input double InpProfitEach  = 0.0;    // Each trade also closes by itself at this profit ($, 0 = off)
+input double InpTotalTp     = 2.00;   // Close ALL when the open trades together make this ($)
+input double InpTotalSl     = 8.00;   // Close ALL when the open trades together lose this ($, 0 = off)
+input int    InpMaxOpen     = 0;      // Max open trades (0 = unlimited)
 
 input group "Analysis"
-input int    InpMinScore    = 5;      // Trade when one side scores at least this (of 7)
-input int    InpMaxOther    = 2;      // ... and the other side scores at most this
+input bool   InpAlwaysTrade = true;   // Always trade: follow the higher score (tie: the trend, then the last candle)
+input int    InpMinScore    = 5;      // (only when "Always trade" is off) trade when one side scores at least this
+input int    InpMaxOther    = 2;      // (only when "Always trade" is off) ... and the other side at most this
 input int    InpSrBars      = 30;     // Support / resistance: high / low of the last N 1-minute candles
 input double InpSrGuardAtr  = 0.5;    // No buy within this x ATR(1m) under resistance (sell: above support)
 input double InpMaxSpread   = 0.60;   // Skip a minute if the spread is wider than this (price)
@@ -59,9 +59,9 @@ int OnInit()
      { Print("GoldSniper: indicators could not be created"); return INIT_FAILED; }
    if((ENUM_ACCOUNT_MARGIN_MODE)AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
       Alert("GoldSniper: not a HEDGING account; each trade cannot have its own +$0.70 target here.");
-   lastM1 = iTime(_Symbol, PERIOD_M1, 0);
+   lastM1 = 0;
    EventSetTimer(1);
-   Print("GoldSniper v2 started on ", _Symbol, ": ", InpPerMinute, " trades per minute, +", InpProfitEach, " each, all close at +", InpTotalTp, " / -", InpTotalSl);
+   Print("GoldSniper v3 started on ", _Symbol, ": a trade every ", InpEverySec, " s, all close at +", InpTotalTp, " / -", InpTotalSl);
    return INIT_SUCCEEDED;
   }
 
@@ -105,9 +105,15 @@ int Analyse()
    if(r[z].high > r[z - 1].high && r[z - 1].high > r[z - 2].high && r[z].low > r[z - 1].low && r[z - 1].low > r[z - 2].low) { b++; why += ", higher highs"; }
    else if(r[z].high < r[z - 1].high && r[z - 1].high < r[z - 2].high && r[z].low < r[z - 1].low && r[z - 1].low < r[z - 2].low) { sl++; why += ", lower lows"; }
    int d = 0;
+   analysis = StringFormat("BUY %d/7  SELL %d/7  (%s)", b, sl, why);
+   if(InpAlwaysTrade)
+     {
+      d = b > sl ? 1 : (sl > b ? -1 : (e21 > e50 ? 1 : (e21 < e50 ? -1 : (c >= o ? 1 : -1))));
+      analysis += d > 0 ? " -> BUY" : " -> SELL";
+      return d;
+     }
    if(b >= InpMinScore && sl <= InpMaxOther) d = 1;
    else if(sl >= InpMinScore && b <= InpMaxOther) d = -1;
-   analysis = StringFormat("BUY %d/7  SELL %d/7  (%s)", b, sl, why);
    if(d == 0) { analysis += " -> not clear, no trade"; return 0; }
    // support / resistance veto (1-minute swing high / low)
    double hi = -DBL_MAX, lo = DBL_MAX;
@@ -161,37 +167,31 @@ double MoneyToPrice(double money)
    return MathMax(d, minD);
   }
 
-void NewMinute()
+datetime lastOpen = 0;
+int      g_dir = 0;
+
+void OpenOne()
   {
    if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED)) { g_status = "NOT TRADING: Algo Trading is off"; return; }
    double p;
    int n = Count(p);
-   int k = MathMin(InpPerMinute, InpMaxOpen - n);
-   int dir = Analyse();
-   if(dir == 0) { g_status = "no trade this minute (analysis disagrees)"; return; }
-   if(k <= 0) { g_status = StringFormat("%d trades open (max %d)", n, InpMaxOpen); return; }
+   if(InpMaxOpen > 0 && n >= InpMaxOpen) { g_status = StringFormat("%d trades open (max %d)", n, InpMaxOpen); return; }
+   if(g_dir == 0) { g_status = "no direction from the analysis this minute"; return; }
    double spread = SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID);
-   if(spread > InpMaxSpread) { g_status = StringFormat("skipped: spread %.2f above %.2f", spread, InpMaxSpread); return; }
-   double d = MoneyToPrice(InpProfitEach);
-   if(d <= 0) { g_status = "cannot read the tick value"; return; }
+   if(spread > InpMaxSpread) { g_status = StringFormat("waiting: spread %.2f above %.2f", spread, InpMaxSpread); return; }
    int digits = (int)SymbolInfoInteger(_Symbol, SYMBOL_DIGITS);
-   int ok = 0;
-   for(int i = 0; i < k; i++)
+   double e = g_dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   double tp = 0;
+   if(InpProfitEach > 0) { double d = MoneyToPrice(InpProfitEach); if(d > 0) tp = NormalizeDouble(e + g_dir * d, digits); }
+   bool r = g_dir > 0 ? trade.Buy(InpLots, _Symbol, 0, 0, tp, "GoldSniper") : trade.Sell(InpLots, _Symbol, 0, 0, tp, "GoldSniper");
+   uint rc = trade.ResultRetcode();
+   lastOpen = TimeCurrent();
+   if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_PLACED || rc == TRADE_RETCODE_DONE_PARTIAL))
      {
-      if(i > 0) Sleep(150);
-      double e = dir > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
-      double tp = NormalizeDouble(e + dir * d, digits);
-      bool r = dir > 0 ? trade.Buy(InpLots, _Symbol, 0, 0, tp, "GoldSniper") : trade.Sell(InpLots, _Symbol, 0, 0, tp, "GoldSniper");
-      uint rc = trade.ResultRetcode();
-      if(r && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_PLACED || rc == TRADE_RETCODE_DONE_PARTIAL)) ok++;
-      else { lastAct = StringFormat("order REFUSED: %s (%d)", trade.ResultRetcodeDescription(), rc); Print("GoldSniper: ", lastAct); break; }
+      lastAct = StringFormat("%s %s %.2f lots (trade %d open)", TimeToString(TimeCurrent(), TIME_SECONDS), g_dir > 0 ? "BUY" : "SELL", InpLots, n + 1);
+      g_status = "trading nonstop";
      }
-   if(ok > 0)
-     {
-      lastAct = StringFormat("%s %d x %s %.2f lots, each closes at +%.2f", TimeToString(TimeCurrent(), TIME_MINUTES), ok, dir > 0 ? "BUY" : "SELL", InpLots, InpProfitEach);
-      Print("GoldSniper: ", lastAct);
-      g_status = "trading";
-     }
+   else { lastAct = StringFormat("order REFUSED: %s (%d)", trade.ResultRetcodeDescription(), rc); Print("GoldSniper: ", lastAct); }
   }
 
 void OnTick() { Check(); }
@@ -200,7 +200,8 @@ void OnTimer()
   {
    Check();
    datetime t1 = iTime(_Symbol, PERIOD_M1, 0);
-   if(t1 != 0 && t1 != lastM1) { lastM1 = t1; NewMinute(); }
+   if(t1 != 0 && t1 != lastM1) { lastM1 = t1; g_dir = Analyse(); }        // quick analysis on every new 1-minute candle
+   if(TimeCurrent() - lastOpen >= InpEverySec) OpenOne();
    static datetime lastStats = 0;
    if(TimeCurrent() - lastStats >= 10)
      {
@@ -216,9 +217,10 @@ void OnTimer()
      }
    double p;
    int n = Count(p);
-   Comment("GoldSniper v2  ", _Symbol, "   ", InpPerMinute, " trades per minute when the analysis agrees, +", DoubleToString(InpProfitEach, 2), " each\n",
+   Comment("GoldSniper v3  ", _Symbol, "   a trade every ", InpEverySec, " s nonstop, all close at +", DoubleToString(InpTotalTp, 2),
+           InpTotalSl > 0 ? " / -" + DoubleToString(InpTotalSl, 2) : " (no total stop)", InpMaxOpen > 0 ? StringFormat(", max %d open", InpMaxOpen) : ", no limit on trades", "\n",
            "Analysis: ", analysis, "\n",
-           "Open: ", n, " trades, P/L ", DoubleToString(p, 2), "   (all close at +", DoubleToString(InpTotalTp, 2), " / -", DoubleToString(InpTotalSl, 2), ")\n",
+           "Open: ", n, " trades, P/L ", DoubleToString(p, 2), "\n",
            "Status: ", g_status, "   spread ", DoubleToString(SymbolInfoDouble(_Symbol, SYMBOL_ASK) - SymbolInfoDouble(_Symbol, SYMBOL_BID), 2), "\n",
            "Last: ", lastAct, "\n",
            "Last 24 h: ", wins, " trades won, ", losses, " lost, net ", DoubleToString(net, 2));

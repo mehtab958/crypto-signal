@@ -7,13 +7,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 95.98796999999999,
-    "last": 95.94,
-    "peak": 95.98796999999999,
+    "last": 97.18,
+    "peak": 98.57,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797488969,
-    "checked": 1797488100000,
+    "checked": 1797514200000,
     "misses": 0
    }
   ]
@@ -26,13 +26,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 95.98796999999999,
-    "last": 95.94,
-    "peak": 95.98796999999999,
+    "last": 97.18,
+    "peak": 98.57,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797488969,
-    "checked": 1797488100000,
+    "checked": 1797514200000,
     "misses": 0
    }
   ]
@@ -1955,29 +1955,20 @@
   [
    1797488969,
    944.25
+  ],
+  [
+   1797514838,
+   946.51
   ]
  ],
- "cooldown": {
-  "fut:BCHUSDT": 1797488969
- },
- "runs": 80,
+ "cooldown": {},
+ "runs": 81,
  "summary": {
-  "updated": 1797488969,
+  "updated": 1797514838,
   "api_ok": true,
-  "coins": 109,
+  "coins": 103,
   "studied": 60,
-  "signals": [
-   [
-    "VTHOUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "NBISBUSDT",
-    1,
-    "breakout"
-   ]
-  ],
+  "signals": [],
   "mood": 1,
   "paused": [
    "oversold bounce",
@@ -1986,14 +1977,14 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 475.95,
+   "equity": 476.59,
    "cash": 425.97,
    "trades": 46,
    "win_rate": 37.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 468.31,
+   "equity": 469.92,
    "cash": 443.37,
    "trades": 68,
    "win_rate": 44.1

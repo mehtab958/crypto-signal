@@ -1,4 +1,4 @@
-name: Trend pyramid + FVG + VSA on gold
+name: Auction acceptance on gold and Bitcoin
 
 on:
   push:
@@ -17,5 +17,11 @@ jobs:
           path: backtest
           github-token: ${{ github.token }}
           run-id: 47331639327
+      - uses: actions/download-artifact@v4
+        with:
+          name: btc-186
+          path: backtest
+          github-token: ${{ github.token }}
+          run-id: 47437251399
       - name: Backtest
-        run: cd backtest && ls -la gold180.json.gz && python3 bt41.py
+        run: cd backtest && python3 bt42.py

@@ -1,0 +1,183 @@
+//@version=6
+// =====================================================================================
+//  Auction Acceptance - TradingView indicator (Auction Market Theory)
+// -------------------------------------------------------------------------------------
+//  VALUE:      the previous session's volume profile -> POC (busiest price, orange),
+//              value area high / low (70% of the volume, blue band).
+//  AUCTION:    price leaves value = a buying auction (above VAH) or a selling auction
+//              (below VAL). Big-volume candles get bubbles (green = buyers, red = sellers).
+//  ACCEPTANCE: price closes outside value N times in a row (default 3) = the market ACCEPTS
+//              the new prices. Then, on the first pullback that holds the edge of value:
+//                 BUY  "ACC"  (accepted above VAH, retest holds)  TP = one value-area width higher
+//                 SELL "ACC"  (accepted below VAL, retest holds)  TP = one value-area width lower
+//  REJECTION:  price pokes outside value but closes back inside before it is accepted
+//              = a FAILED auction -> trade back to value:
+//                 SELL "REJ"  (failed above VAH)  TP = POC
+//                 BUY  "REJ"  (failed below VAL)  TP = POC
+//  Each signal shows its TP and SL. Alerts are available for every signal.
+//  Untested idea: try it on a demo / in Bar Replay before trading it.
+// =====================================================================================
+indicator("Auction Acceptance", shorttitle = "Auction Acceptance", overlay = true, max_labels_count = 500, max_bars_back = 5000)
+
+// ------------------------------------------------------------------ inputs
+sessTF      = input.timeframe("D", "Session for the value area (D = day, W = week, 240 = 4 hours)", group = "Value area")
+rows        = input.int(40, "Profile rows", minval = 10, maxval = 200, group = "Value area")
+vaPct       = input.float(70, "Value area %", minval = 50, maxval = 95, group = "Value area")
+accBars     = input.int(3, "Acceptance = closes outside value in a row", minval = 1, maxval = 20, group = "Auction")
+retestTol   = input.float(0.15, "Retest tolerance (x ATR)", minval = 0, step = 0.05, group = "Auction")
+showAcc     = input.bool(true, "Signals after acceptance (trend)", group = "Signals")
+showRej     = input.bool(true, "Signals on failed auctions (back to value)", group = "Signals")
+onePerSess  = input.bool(true, "One signal of each kind per session", group = "Signals")
+slBuffer    = input.float(0.2, "Stop beyond the candle (x ATR)", minval = 0, step = 0.05, group = "Signals")
+showBubbles = input.bool(true, "Big-volume bubbles", group = "Volume")
+bubbleMult  = input.float(2.5, "Bubble = volume above this x average", minval = 1, step = 0.1, group = "Volume")
+showTable   = input.bool(true, "Auction status box", group = "Display")
+
+// ------------------------------------------------------------------ previous session's volume profile
+atr     = ta.atr(14)
+newSess = timeframe.change(sessTF)
+vol     = nz(volume) > 0 ? volume : 1.0
+
+var array<float> aH = array.new_float()
+var array<float> aL = array.new_float()
+var array<float> aV = array.new_float()
+var float vah = na
+var float val = na
+var float poc = na
+
+if newSess and array.size(aH) > 0
+    float hi = array.max(aH)
+    float lo = array.min(aL)
+    if hi > lo
+        float stepSize = (hi - lo) / rows
+        prof = array.new_float(rows, 0.0)
+        for i = 0 to array.size(aH) - 1
+            float h = array.get(aH, i)
+            float l = array.get(aL, i)
+            float v = array.get(aV, i)
+            int r0 = math.max(0, math.min(rows - 1, math.floor((l - lo) / stepSize)))
+            int r1 = math.max(0, math.min(rows - 1, math.floor((h - lo) / stepSize)))
+            float share = v / (r1 - r0 + 1)
+            for r = r0 to r1
+                array.set(prof, r, array.get(prof, r) + share)
+        float total = array.sum(prof)
+        int pocRow = array.indexof(prof, array.max(prof))
+        int up = pocRow
+        int dn = pocRow
+        float acc = array.get(prof, pocRow)
+        while acc < total * vaPct / 100.0 and (up < rows - 1 or dn > 0)
+            float vUp = up < rows - 1 ? array.get(prof, up + 1) : -1.0
+            float vDn = dn > 0 ? array.get(prof, dn - 1) : -1.0
+            if vUp >= vDn
+                up += 1
+                acc += vUp
+            else
+                dn -= 1
+                acc += vDn
+        vah := lo + (up + 1) * stepSize
+        val := lo + dn * stepSize
+        poc := lo + (pocRow + 0.5) * stepSize
+    array.clear(aH)
+    array.clear(aL)
+    array.clear(aV)
+array.push(aH, high)
+array.push(aL, low)
+array.push(aV, vol)
+
+// ------------------------------------------------------------------ auction state
+var int   above    = 0
+var int   below    = 0
+var bool  accUp    = false
+var bool  accDn    = false
+var int   accUpBar = 0
+var int   accDnBar = 0
+var bool  doneBuyAcc  = false
+var bool  doneSellAcc = false
+var bool  doneBuyRej  = false
+var bool  doneSellRej = false
+
+if newSess
+    above := 0
+    below := 0
+    accUp := false
+    accDn := false
+    doneBuyAcc  := false
+    doneSellAcc := false
+    doneBuyRej  := false
+    doneSellRej := false
+
+bool ready = not na(vah) and not na(val) and not na(poc)
+int prevAbove = above
+int prevBelow = below
+above := ready and close > vah ? above + 1 : 0
+below := ready and close < val ? below + 1 : 0
+
+bool acceptedUpNow = ready and not accUp and above >= accBars
+bool acceptedDnNow = ready and not accDn and below >= accBars
+if acceptedUpNow
+    accUp := true
+    accDn := false
+    accUpBar := bar_index
+if acceptedDnNow
+    accDn := true
+    accUp := false
+    accDnBar := bar_index
+
+// trend signals: first pullback to the edge of value that holds, after acceptance
+bool buyAcc  = showAcc and ready and accUp and bar_index > accUpBar and low <= vah + retestTol * atr and close > vah and not (onePerSess and doneBuyAcc)
+bool sellAcc = showAcc and ready and accDn and bar_index > accDnBar and high >= val - retestTol * atr and close < val and not (onePerSess and doneSellAcc)
+// failed auctions: poke outside value, back inside before acceptance
+bool sellRej = showRej and ready and not accUp and high > vah and close < vah and prevAbove < accBars and not (onePerSess and doneSellRej)
+bool buyRej  = showRej and ready and not accDn and low < val and close > val and prevBelow < accBars and not (onePerSess and doneBuyRej)
+
+if buyAcc
+    doneBuyAcc := true
+if sellAcc
+    doneSellAcc := true
+if sellRej
+    doneSellRej := true
+if buyRej
+    doneBuyRej := true
+
+float width = vah - val
+if buyAcc
+    label.new(bar_index, low, "BUY  accepted above VAH\nTP " + str.tostring(vah + width, format.mintick) + "\nSL " + str.tostring(low - slBuffer * atr, format.mintick), style = label.style_label_up, color = color.new(color.green, 0), textcolor = color.white, size = size.small)
+if sellAcc
+    label.new(bar_index, high, "SELL  accepted below VAL\nTP " + str.tostring(val - width, format.mintick) + "\nSL " + str.tostring(high + slBuffer * atr, format.mintick), style = label.style_label_down, color = color.new(color.red, 0), textcolor = color.white, size = size.small)
+if sellRej
+    label.new(bar_index, high, "SELL  failed auction above VAH\nTP " + str.tostring(poc, format.mintick) + " (POC)\nSL " + str.tostring(high + slBuffer * atr, format.mintick), style = label.style_label_down, color = color.new(color.purple, 0), textcolor = color.white, size = size.small)
+if buyRej
+    label.new(bar_index, low, "BUY  failed auction below VAL\nTP " + str.tostring(poc, format.mintick) + " (POC)\nSL " + str.tostring(low - slBuffer * atr, format.mintick), style = label.style_label_up, color = color.new(color.teal, 0), textcolor = color.white, size = size.small)
+if acceptedUpNow
+    label.new(bar_index, high, "accepted above value", style = label.style_label_down, color = color.new(color.green, 75), textcolor = color.green, size = size.tiny)
+if acceptedDnNow
+    label.new(bar_index, low, "accepted below value", style = label.style_label_up, color = color.new(color.red, 75), textcolor = color.red, size = size.tiny)
+
+// ------------------------------------------------------------------ drawing
+pVah = plot(newSess ? na : vah, "Value area high", color = color.new(color.aqua, 0), linewidth = 2, style = plot.style_linebr)
+pVal = plot(newSess ? na : val, "Value area low", color = color.new(color.aqua, 0), linewidth = 2, style = plot.style_linebr)
+plot(newSess ? na : poc, "POC", color = color.new(color.orange, 0), linewidth = 2, style = plot.style_linebr)
+fill(pVah, pVal, color = color.new(color.aqua, 88), title = "Value area")
+
+float avgVol = ta.sma(vol, 20)
+bool bigVol  = showBubbles and avgVol > 0 and vol > bubbleMult * avgVol
+bool hugeVol = showBubbles and avgVol > 0 and vol > 2 * bubbleMult * avgVol
+plotshape(bigVol and not hugeVol and close >= open, "Big buy volume", shape.circle, location.belowbar, color.new(color.green, 30), size = size.small)
+plotshape(bigVol and not hugeVol and close < open, "Big sell volume", shape.circle, location.abovebar, color.new(color.red, 30), size = size.small)
+plotshape(hugeVol and close >= open, "Huge buy volume", shape.circle, location.belowbar, color.new(color.green, 20), size = size.normal)
+plotshape(hugeVol and close < open, "Huge sell volume", shape.circle, location.abovebar, color.new(color.red, 20), size = size.normal)
+
+// status box
+var table box = table.new(position.top_right, 1, 2, bgcolor = color.new(color.black, 20), border_width = 1)
+if showTable and barstate.islast
+    string state = not ready ? "waiting for a full session" : accUp ? "ACCEPTED above value: buy pullbacks to VAH" : accDn ? "ACCEPTED below value: sell pullbacks to VAL" : close > vah ? "Buying auction above VAH (" + str.tostring(above) + "/" + str.tostring(accBars) + " closes)" : close < val ? "Selling auction below VAL (" + str.tostring(below) + "/" + str.tostring(accBars) + " closes)" : "Inside value (balance): watch for a breakout or a failed auction"
+    table.cell(box, 0, 0, "Auction Acceptance", text_color = color.white, text_size = size.small)
+    table.cell(box, 0, 1, state, text_color = accUp ? color.lime : accDn ? color.red : color.white, text_size = size.small)
+
+// ------------------------------------------------------------------ alerts
+alertcondition(buyAcc, "BUY after acceptance", "Auction Acceptance: BUY, accepted above value area high, retest held")
+alertcondition(sellAcc, "SELL after acceptance", "Auction Acceptance: SELL, accepted below value area low, retest held")
+alertcondition(sellRej, "SELL failed auction", "Auction Acceptance: SELL, failed auction above VAH, target POC")
+alertcondition(buyRej, "BUY failed auction", "Auction Acceptance: BUY, failed auction below VAL, target POC")
+alertcondition(acceptedUpNow, "Accepted above value", "Auction Acceptance: price accepted above the value area")
+alertcondition(acceptedDnNow, "Accepted below value", "Auction Acceptance: price accepted below the value area")

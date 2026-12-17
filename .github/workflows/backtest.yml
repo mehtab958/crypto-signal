@@ -1,4 +1,4 @@
-name: 5-minute gold basket, $1 target
+name: Gold sniper - 1-minute pin-point entries, one per 5-minute candle, 1:2
 
 on:
   push:
@@ -23,5 +23,6 @@ jobs:
           path: backtest
           github-token: ${{ github.token }}
           run-id: 47437251399
+      - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt47.py
+        run: cd backtest && python3 bt48.py

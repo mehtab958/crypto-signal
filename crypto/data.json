@@ -1,28 +1,57 @@
 {
  "spot": {
-  "cash": 476.0202464056486,
-  "positions": []
- },
- "fut": {
-  "cash": 447.3068673476449,
+  "cash": 425.9702464056486,
   "positions": [
    {
-    "symbol": "BCHUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 174.5127,
-    "last": 176.5,
-    "peak": 173.0,
+    "symbol": "NBISBUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 95.98796999999999,
+    "last": 95.94,
+    "peak": 95.98796999999999,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1797488969,
+    "checked": 1797488100000,
+    "misses": 0
+   }
+  ]
+ },
+ "fut": {
+  "cash": 443.36749234764494,
+  "positions": [
+   {
+    "symbol": "NBISBUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 95.98796999999999,
+    "last": 95.94,
+    "peak": 95.98796999999999,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797445467,
-    "checked": 1797467400000,
+    "time": 1797488969,
+    "checked": 1797488100000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "BCHUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1797445467,
+   "exit_time": 1797488969,
+   "entry": 174.5127,
+   "exit": 179.8379550405,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "PNUTUSDT",
@@ -1922,45 +1951,52 @@
   [
    1797467480,
    946.9
+  ],
+  [
+   1797488969,
+   944.25
   ]
  ],
- "cooldown": {},
- "runs": 79,
+ "cooldown": {
+  "fut:BCHUSDT": 1797488969
+ },
+ "runs": 80,
  "summary": {
-  "updated": 1797467480,
+  "updated": 1797488969,
   "api_ok": true,
-  "coins": 116,
+  "coins": 109,
   "studied": 60,
   "signals": [
    [
-    "BARDUSDT",
-    1,
-    "pullback"
+    "VTHOUSDT",
+    -1,
+    "breakdown"
    ],
    [
-    "HYPEUSDT",
+    "NBISBUSDT",
     1,
     "breakout"
    ]
   ],
-  "mood": -1,
+  "mood": 1,
   "paused": [
-   "oversold bounce"
+   "oversold bounce",
+   "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 476.02,
-   "cash": 476.02,
+   "equity": 475.95,
+   "cash": 425.97,
    "trades": 46,
    "win_rate": 37.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 470.88,
-   "cash": 447.31,
-   "trades": 67,
-   "win_rate": 44.8
+   "equity": 468.31,
+   "cash": 443.37,
+   "trades": 68,
+   "win_rate": 44.1
   },
   "strategies": [
    [
@@ -1983,9 +2019,9 @@
    ],
    [
     "breakdown",
-    12,
-    50,
-    -4.01
+    13,
+    46,
+    -7.95
    ],
    [
     "overbought fade",

@@ -1,4 +1,4 @@
-name: Claude gold portfolio - GoldPro + hourly trend + news
+name: Deriv Boom 1000 / Crash 1000 - drift, spikes, classic setups, spike layers
 
 on:
   push:
@@ -11,18 +11,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: gold-180
-          path: backtest
-          github-token: ${{ github.token }}
-          run-id: 47331639327
-      - uses: actions/download-artifact@v4
-        with:
-          name: btc-186
-          path: backtest
-          github-token: ${{ github.token }}
-          run-id: 47437251399
-      - run: pip install numpy
+      - run: pip install numpy websocket-client
       - name: Backtest
-        run: cd backtest && python3 bt49.py
+        run: cd backtest && python3 bt50.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deriv-120
+          path: |
+            backtest/boom1000.json.gz
+            backtest/crash1000.json.gz

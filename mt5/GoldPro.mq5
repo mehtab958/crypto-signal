@@ -13,12 +13,15 @@
 //| SELF-RECOVERY: picks up its trades after a restart (state saved), |
 //|   defensive mode (back to 0.01) after a 20% drawdown.             |
 //| SELF-LEARNING (optional): pauses a setup that keeps losing.       |
+//| 3-MINUTE BASKET MODE (optional, off): a trade every 3m candle,    |
+//|   add on moves against / with, close all at +$1-2. Tested: blew   |
+//|   a $500 account within days. Demo first.                         |
 //| ONLY CLOSE IN PROFIT (optional): hold a losing trade until the    |
 //|   total is in profit, with an emergency stop. Tested: smaller     |
 //|   profit; with averaging it blew every small account (off).       |
 //+------------------------------------------------------------------+
 #property copyright "GoldPro"
-#property version   "1.00"
+#property version   "1.10"
 #property description "Gold: 5 tested setups, break-even + trailing stop on every tick, confirmed extra entries, adaptive $3-5 profit benchmark."
 #property description "Lots 0.01 + 0.01 per $1,000. Restart-safe. Optional self-learning and only-close-in-profit."
 
@@ -83,9 +86,22 @@ input int    InpPauseHours = 48;      // Pause length
 input double InpDefensiveDd = 20.0;   // Drawdown % from the top that switches to the smallest lot (0 = off)
 input double InpDailyLossPct = 0.0;   // No new trades today after losing this % (0 = off)
 
+input group "3-minute basket mode (tested: blew a $500 account in days; demo first)"
+input bool   InpBasketMode  = false;  // ON = trade the 3-minute basket INSTEAD of the tested setups
+input double InpBasketTp    = 2.0;    // Close ALL at this total profit ($ per 0.01 lot)
+input double InpAdvAtr      = 1.0;    // Price goes AGAINST the last trade by this x ATR(3m): add a trade (averaging)
+input double InpFavAtr      = 0.5;    // Price goes WITH the last trade by this x ATR(3m): add a trade (trend following)
+input int    InpMaxTrades   = 10;     // Max trades in the basket
+input double InpBasketStopPct = 15.0; // Emergency: close ALL when the basket loses this % of balance (0 = off)
+
 input group "Execution"
 input double InpMaxSpread  = 0.80;    // Skip a signal if the spread is wider than this (price)
 input long   InpMagic      = 808080;  // Magic number
+
+// ---- 3-minute basket state
+int      b_dir = 0;
+double   b_last = 0, b_atr = 0;
+datetime b_last3 = 0;
 
 // ---- setups
 string S_NAME[5]  = {"pullback", "engulf", "fvg", "cross", "smc_choch"};
@@ -172,7 +188,8 @@ int OnInit()
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(30);
    LoadState();
-   if(Count() > 0 && g_dir != 0) { g_last = "picked up the open trades from before the restart"; Print("GoldPro: ", g_last); }
+   if(InpBasketMode) { g_dir = 0; SaveState(); }
+   else if(Count() > 0 && g_dir != 0) { g_last = "picked up the open trades from before the restart"; Print("GoldPro: ", g_last); }
    else if(Count() > 0) AdoptUnknown();
    else if(g_dir != 0) { g_dir = 0; SaveState(); }
    g_peak = AccountInfoDouble(ACCOUNT_EQUITY);
@@ -415,7 +432,7 @@ void Manage()
    SaveState();
   }
 
-void OnTick() { Manage(); }
+void OnTick() { if(InpBasketMode) BasketTick(); else Manage(); }
 
 void TryEntries(int tfMin)
   {
@@ -452,12 +469,94 @@ void TryEntries(int tfMin)
      }
   }
 
+double AtrTf(ENUM_TIMEFRAMES tf)
+  {
+   MqlRates r[];
+   int n = CopyRates(_Symbol, tf, 1, 15, r);
+   if(n < 15) return 0;
+   double sum = 0;
+   for(int x = 1; x < n; x++) sum += MathMax(r[x].high - r[x].low, MathMax(MathAbs(r[x].high - r[x - 1].close), MathAbs(r[x].low - r[x - 1].close)));
+   return sum / (n - 1);
+  }
+
+double BasketLot() { return LotSize(10); }
+
+void BasketCandle()
+  {
+   if(Count() > 0) return;
+   int dir = Trend(_Symbol, TimeCurrent());
+   if(dir == 0) dir = Side(_Symbol, PERIOD_M15, 15, TimeCurrent());
+   if(dir == 0) { g_last = "3m basket: no trend, waiting for the next candle"; return; }
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   if(ask - bid > InpMaxSpread) { g_last = StringFormat("3m basket: spread %.2f too wide", ask - bid); return; }
+   b_atr = AtrTf(PERIOD_M3);
+   if(b_atr <= 0) return;
+   if(Send(dir, BasketLot(), 0, 0, "GoldPro basket 1"))
+     {
+      b_dir = dir; b_last = dir > 0 ? ask : bid;
+      g_last = StringFormat("3m basket: first %s %.2f lots", dir > 0 ? "BUY" : "SELL", BasketLot());
+      Print("GoldPro: ", g_last);
+     }
+  }
+
+void BasketTick()
+  {
+   int n = Count();
+   if(n == 0) { b_dir = 0; return; }
+   if(b_dir == 0)                                   // after a restart: rebuild from the open trades
+     {
+      datetime newest = 0;
+      for(int i = PositionsTotal() - 1; i >= 0; i--)
+        {
+         ulong t = PositionGetTicket(i);
+         if(t == 0 || PositionGetInteger(POSITION_MAGIC) != InpMagic || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
+         b_dir = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? 1 : -1;
+         if((datetime)PositionGetInteger(POSITION_TIME) >= newest) { newest = (datetime)PositionGetInteger(POSITION_TIME); b_last = PositionGetDouble(POSITION_PRICE_OPEN); }
+        }
+      b_atr = AtrTf(PERIOD_M3);
+     }
+   double lots;
+   double prof = OpenProfit(lots);
+   double target = InpBasketTp * (BasketLot() / 0.01);
+   if(prof >= target) { CloseAll(StringFormat("3m basket target +%.2f reached with %d trades", prof, n)); b_dir = 0; return; }
+   double lim = AccountInfoDouble(ACCOUNT_BALANCE) * InpBasketStopPct / 100.0;
+   if(InpBasketStopPct > 0 && prof <= -lim) { CloseAll(StringFormat("3m basket EMERGENCY STOP %.2f", prof)); b_dir = 0; return; }
+   if(n >= InpMaxTrades || b_atr <= 0) return;
+   double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID), ask = SymbolInfoDouble(_Symbol, SYMBOL_ASK);
+   if(ask - bid > InpMaxSpread) return;
+   double px = b_dir > 0 ? ask : bid;
+   bool against = (b_last - px) * b_dir >= InpAdvAtr * b_atr;
+   bool with    = (px - b_last) * b_dir >= InpFavAtr * b_atr;
+   if(against || with)
+     {
+      if(Send(b_dir, BasketLot(), 0, 0, StringFormat("GoldPro basket %d", n + 1)))
+        {
+         b_last = px;
+         g_last = StringFormat("3m basket: added trade %d (%s)", n + 1, against ? "price went against: averaging" : "trend following");
+         Print("GoldPro: ", g_last);
+        }
+     }
+  }
+
 void OnTimer()
   {
    int d = (int)(TimeGMT() / 86400);
    if(d != g_day) { g_day = d; g_dayStart = AccountInfoDouble(ACCOUNT_BALANCE); }
    double eq = AccountInfoDouble(ACCOUNT_EQUITY);
    if(eq > g_peak) g_peak = eq;
+   if(InpBasketMode)
+     {
+      BasketTick();
+      datetime t3 = iTime(_Symbol, PERIOD_M3, 0);
+      if(t3 != 0 && t3 != b_last3) { b_last3 = t3; BasketCandle(); }
+      double bl; double bp = OpenProfit(bl);
+      Comment("GoldPro  ", _Symbol, "   3-MINUTE BASKET MODE   balance ", DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2), "\n",
+              Count() == 0 ? "No basket open, next one on the next 3-minute candle" :
+              StringFormat("%s basket: %d/%d trades, %.2f lots, P/L %.2f, target +%.2f, emergency -%.2f", b_dir > 0 ? "BUY" : "SELL", Count(), InpMaxTrades, bl, bp,
+                           InpBasketTp * (BasketLot() / 0.01), InpBasketStopPct > 0 ? AccountInfoDouble(ACCOUNT_BALANCE) * InpBasketStopPct / 100.0 : 0.0), "\n",
+              "Last: ", g_last);
+      return;
+     }
    Manage();
    datetime t5 = iTime(_Symbol, PERIOD_M5, 0), t15 = iTime(_Symbol, PERIOD_M15, 0);
    if(t15 != 0 && t15 != g_last15) { g_last15 = t15; TryEntries(15); }

@@ -11,7 +11,18 @@ import numpy as np
 
 def fetch(symbol, days=120):
     import websocket
-    ws = websocket.create_connection("wss://ws.derivws.com/websockets/v3?app_id=1089", timeout=30)
+    ws = None
+    for host in ("ws.derivws.com", "ws.binaryws.com", "green.derivws.com", "blue.derivws.com", "red.derivws.com"):
+        for app in ("1089", "16929"):
+            for origin in (None, "https://app.deriv.com"):
+                try:
+                    ws = websocket.create_connection("wss://%s/websockets/v3?app_id=%s&l=EN" % (host, app), timeout=30, origin=origin)
+                    print("connected to", host, "app", app, "origin", origin); break
+                except Exception as ex:
+                    print("could not connect to", host, app, origin, str(ex)[:80])
+            if ws: break
+        if ws: break
+    if ws is None: return []
     out = {}; end = "latest"; target = int(time.time()) - days * 86400
     while True:
         ws.send(json.dumps({"ticks_history": symbol, "style": "candles", "granularity": 60, "count": 5000, "end": end, "start": 1, "adjust_start_time": 1}))

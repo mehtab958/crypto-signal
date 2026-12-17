@@ -1,13 +1,13 @@
 //+------------------------------------------------------------------+
 //| GoldSniper v2.0  -  MT5 Expert Advisor for gold (XAUUSD)         |
 //| Every 1-minute candle: ANALYSIS first, then 6 trades if it agrees |
-//| Analysis (all must agree, otherwise no trade that minute):        |
-//|  1. 15-minute trend: close vs EMA 50 (and 1-hour, if switched on) |
-//|  2. 1-minute momentum: close on the same side of the 1m EMA 21    |
-//|  3. last 1-minute candle closed in that direction                 |
-//|  4. RSI(14, 1m) not stretched (buys below 70, sells above 30)     |
-//|  5. not buying right under a 15m swing high / selling right above |
-//|     a 15m swing low (support / resistance guard)                  |
+//| Analysis on the 1-MINUTE chart: 7 checks scored for buy and sell |
+//|  1 trend: EMA 21 vs EMA 50      2 momentum: close vs EMA 9       |
+//|  3 strong candle (body >= 50%)  4 MACD histogram growing that way|
+//|  5 RSI 50-70 (buy) / 30-50 (sell)  6 volume above its average    |
+//|  7 structure: higher highs+lows (buy) / lower highs+lows (sell)  |
+//|  Trade when one side scores >= 5 of 7 and the other <= 2, and    |
+//|  price is not right under 1m resistance / above 1m support.      |
 //| Each trade closes at +$0.70 (6 x 0.70 = $4.20).                   |
 //| All open trades close together at +$4.20 total or -$8 total.      |
 //| No daily limits: trades continuously.                             |
@@ -15,7 +15,7 @@
 //| tests (small target vs. bigger stop). Demo first.                 |
 //+------------------------------------------------------------------+
 #property copyright "GoldSniper"
-#property version   "2.00"
+#property version   "2.10"
 #property description "Gold: analysis every 1-minute candle; when trend, momentum, RSI and S/R agree, 6 trades each closing at +$0.70."
 #property description "All close at +$4.20 total or -$8 total. Continuous, no daily limits. Demo first."
 
@@ -30,13 +30,15 @@ input double InpTotalSl     = 8.00;   // Close ALL when the open trades together
 input int    InpMaxOpen     = 30;     // Max open trades
 
 input group "Analysis"
-input bool   InpNeedH1      = false;  // Also require the 1-hour trend (fewer, stronger trades)
-input double InpSrGuardAtr  = 0.3;    // No buy within this x ATR(15m) under a 15m swing high (sell: above a low)
+input int    InpMinScore    = 5;      // Trade when one side scores at least this (of 7)
+input int    InpMaxOther    = 2;      // ... and the other side scores at most this
+input int    InpSrBars      = 30;     // Support / resistance: high / low of the last N 1-minute candles
+input double InpSrGuardAtr  = 0.5;    // No buy within this x ATR(1m) under resistance (sell: above support)
 input double InpMaxSpread   = 0.60;   // Skip a minute if the spread is wider than this (price)
 input long   InpMagic       = 929292; // Magic number
 
 CTrade   trade;
-int      hE15, hE60, hE21, hRsi, hAtr15;
+int      hE9, hE21, hE50, hMacd, hRsi, hAtr;
 datetime lastM1 = 0;
 string   g_status = "starting", lastAct = "-", analysis = "-";
 int      wins = 0, losses = 0;
@@ -47,12 +49,13 @@ int OnInit()
    trade.SetExpertMagicNumber(InpMagic);
    trade.SetTypeFillingBySymbol(_Symbol);
    trade.SetDeviationInPoints(30);
-   hE15 = iMA(_Symbol, PERIOD_M15, 50, 0, MODE_EMA, PRICE_CLOSE);
-   hE60 = iMA(_Symbol, PERIOD_H1, 50, 0, MODE_EMA, PRICE_CLOSE);
-   hE21 = iMA(_Symbol, PERIOD_M1, 21, 0, MODE_EMA, PRICE_CLOSE);
-   hRsi = iRSI(_Symbol, PERIOD_M1, 14, PRICE_CLOSE);
-   hAtr15 = iATR(_Symbol, PERIOD_M15, 14);
-   if(hE15 == INVALID_HANDLE || hE60 == INVALID_HANDLE || hE21 == INVALID_HANDLE || hRsi == INVALID_HANDLE || hAtr15 == INVALID_HANDLE)
+   hE9   = iMA(_Symbol, PERIOD_M1, 9, 0, MODE_EMA, PRICE_CLOSE);
+   hE21  = iMA(_Symbol, PERIOD_M1, 21, 0, MODE_EMA, PRICE_CLOSE);
+   hE50  = iMA(_Symbol, PERIOD_M1, 50, 0, MODE_EMA, PRICE_CLOSE);
+   hMacd = iMACD(_Symbol, PERIOD_M1, 12, 26, 9, PRICE_CLOSE);
+   hRsi  = iRSI(_Symbol, PERIOD_M1, 14, PRICE_CLOSE);
+   hAtr  = iATR(_Symbol, PERIOD_M1, 14);
+   if(hE9 == INVALID_HANDLE || hE21 == INVALID_HANDLE || hE50 == INVALID_HANDLE || hMacd == INVALID_HANDLE || hRsi == INVALID_HANDLE || hAtr == INVALID_HANDLE)
      { Print("GoldSniper: indicators could not be created"); return INIT_FAILED; }
    if((ENUM_ACCOUNT_MARGIN_MODE)AccountInfoInteger(ACCOUNT_MARGIN_MODE) != ACCOUNT_MARGIN_MODE_RETAIL_HEDGING)
       Alert("GoldSniper: not a HEDGING account; each trade cannot have its own +$0.70 target here.");
@@ -66,36 +69,52 @@ void OnDeinit(const int reason) { EventKillTimer(); Comment(""); }
 
 double Buf(int h, int shift) { double v[1]; return CopyBuffer(h, 0, shift, 1, v) == 1 ? v[0] : EMPTY_VALUE; }
 
-// returns +1 buy, -1 sell, 0 no trade; fills `analysis` with the reasons
+double Buf2(int h, int buffer, int shift) { double v[1]; return CopyBuffer(h, buffer, shift, 1, v) == 1 ? v[0] : EMPTY_VALUE; }
+
+// 1-minute analysis: returns +1 buy, -1 sell, 0 no trade; fills `analysis` with the score and reasons
 int Analyse()
   {
-   double c15 = iClose(_Symbol, PERIOD_M15, 1), e15 = Buf(hE15, 1);
-   double c60 = iClose(_Symbol, PERIOD_H1, 1),  e60 = Buf(hE60, 1);
-   double o1 = iOpen(_Symbol, PERIOD_M1, 1), c1 = iClose(_Symbol, PERIOD_M1, 1), e21 = Buf(hE21, 1), rsi = Buf(hRsi, 1);
-   double atr15 = Buf(hAtr15, 1);
-   if(e15 == EMPTY_VALUE || e60 == EMPTY_VALUE || e21 == EMPTY_VALUE || rsi == EMPTY_VALUE || atr15 == EMPTY_VALUE || c15 <= 0)
+   double e9 = Buf(hE9, 1), e21 = Buf(hE21, 1), e50 = Buf(hE50, 1), rsi = Buf(hRsi, 1), atr = Buf(hAtr, 1);
+   double m1 = Buf2(hMacd, 0, 1), s1 = Buf2(hMacd, 1, 1), m2 = Buf2(hMacd, 0, 2), s2 = Buf2(hMacd, 1, 2);
+   if(e9 == EMPTY_VALUE || e21 == EMPTY_VALUE || e50 == EMPTY_VALUE || rsi == EMPTY_VALUE || atr == EMPTY_VALUE || m1 == EMPTY_VALUE || m2 == EMPTY_VALUE)
      { analysis = "indicators loading"; return 0; }
-   int t15 = c15 > e15 ? 1 : (c15 < e15 ? -1 : 0);
-   int t60 = c60 > e60 ? 1 : (c60 < e60 ? -1 : 0);
-   int mom = c1 > e21 ? 1 : (c1 < e21 ? -1 : 0);
-   int cand = c1 > o1 ? 1 : (c1 < o1 ? -1 : 0);
-   analysis = StringFormat("15m %s | 1h %s | 1m vs EMA21 %s | candle %s | RSI %.0f", t15 > 0 ? "UP" : t15 < 0 ? "DOWN" : "flat", t60 > 0 ? "UP" : t60 < 0 ? "DOWN" : "flat",
-                           mom > 0 ? "above" : mom < 0 ? "below" : "on", cand > 0 ? "green" : cand < 0 ? "red" : "doji", rsi);
-   int d = t15;
-   if(d == 0) return 0;
-   if(InpNeedH1 && t60 != d) { analysis += " -> 1h disagrees"; return 0; }
-   if(mom != d) { analysis += " -> 1m momentum disagrees"; return 0; }
-   if(cand != d) { analysis += " -> last candle disagrees"; return 0; }
-   if(d > 0 && rsi >= 70) { analysis += " -> RSI too high to buy"; return 0; }
-   if(d < 0 && rsi <= 30) { analysis += " -> RSI too low to sell"; return 0; }
-   double hi[], lo[];
-   if(CopyHigh(_Symbol, PERIOD_M15, 1, 20, hi) == 20 && CopyLow(_Symbol, PERIOD_M15, 1, 20, lo) == 20)
-     {
-      double swingHi = hi[ArrayMaximum(hi)], swingLo = lo[ArrayMinimum(lo)];
-      double px = d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
-      if(d > 0 && swingHi > px && swingHi - px < InpSrGuardAtr * atr15) { analysis += StringFormat(" -> too close under resistance %.2f", swingHi); return 0; }
-      if(d < 0 && swingLo < px && px - swingLo < InpSrGuardAtr * atr15) { analysis += StringFormat(" -> too close above support %.2f", swingLo); return 0; }
-     }
+   MqlRates r[];
+   int got = CopyRates(_Symbol, PERIOD_M1, 1, MathMax(InpSrBars, 21) + 1, r);   // oldest first, last = just closed
+   if(got < 22) { analysis = "history loading"; return 0; }
+   int z = got - 1;
+   double o = r[z].open, h = r[z].high, l = r[z].low, c = r[z].close, rg = h - l;
+   double avgV = 0; for(int k = z - 20; k < z; k++) avgV += (double)r[k].tick_volume; avgV /= 20;
+   double hist1 = m1 - s1, hist2 = m2 - s2;
+   int b = 0, sl = 0;
+   string why = "";
+   // 1 trend
+   if(e21 > e50) { b++; why += "trend UP"; } else if(e21 < e50) { sl++; why += "trend DOWN"; } else why += "trend flat";
+   // 2 momentum
+   if(c > e9) { b++; why += ", above EMA9"; } else if(c < e9) { sl++; why += ", below EMA9"; }
+   // 3 strong candle
+   if(rg > 0 && MathAbs(c - o) >= 0.5 * rg) { if(c > o) { b++; why += ", strong green"; } else { sl++; why += ", strong red"; } } else why += ", weak candle";
+   // 4 MACD histogram growing
+   if(hist1 > 0 && hist1 > hist2) { b++; why += ", MACD up"; } else if(hist1 < 0 && hist1 < hist2) { sl++; why += ", MACD down"; }
+   // 5 RSI zone
+   if(rsi >= 50 && rsi < 70) { b++; } else if(rsi <= 50 && rsi > 30) { sl++; }
+   why += StringFormat(", RSI %.0f", rsi);
+   // 6 volume
+   bool vol = (double)r[z].tick_volume > avgV;
+   if(vol) { if(c > o) b++; else if(c < o) sl++; why += ", volume high"; } else why += ", volume low";
+   // 7 structure (last 3 candles)
+   if(r[z].high > r[z - 1].high && r[z - 1].high > r[z - 2].high && r[z].low > r[z - 1].low && r[z - 1].low > r[z - 2].low) { b++; why += ", higher highs"; }
+   else if(r[z].high < r[z - 1].high && r[z - 1].high < r[z - 2].high && r[z].low < r[z - 1].low && r[z - 1].low < r[z - 2].low) { sl++; why += ", lower lows"; }
+   int d = 0;
+   if(b >= InpMinScore && sl <= InpMaxOther) d = 1;
+   else if(sl >= InpMinScore && b <= InpMaxOther) d = -1;
+   analysis = StringFormat("BUY %d/7  SELL %d/7  (%s)", b, sl, why);
+   if(d == 0) { analysis += " -> not clear, no trade"; return 0; }
+   // support / resistance veto (1-minute swing high / low)
+   double hi = -DBL_MAX, lo = DBL_MAX;
+   for(int k = MathMax(0, z - InpSrBars); k < z; k++) { hi = MathMax(hi, r[k].high); lo = MathMin(lo, r[k].low); }
+   double px = d > 0 ? SymbolInfoDouble(_Symbol, SYMBOL_ASK) : SymbolInfoDouble(_Symbol, SYMBOL_BID);
+   if(d > 0 && hi > px && hi - px < InpSrGuardAtr * atr) { analysis += StringFormat(" -> BUY blocked: resistance %.2f just above", hi); return 0; }
+   if(d < 0 && lo < px && px - lo < InpSrGuardAtr * atr) { analysis += StringFormat(" -> SELL blocked: support %.2f just below", lo); return 0; }
    analysis += d > 0 ? " -> BUY" : " -> SELL";
    return d;
   }

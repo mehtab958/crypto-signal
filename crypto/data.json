@@ -1,19 +1,19 @@
 {
  "spot": {
-  "cash": 278.56874640564854,
+  "cash": 375.4202464056485,
   "positions": [
    {
     "symbol": "LINKUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 7.6088025,
-    "last": 7.62,
-    "peak": 7.628,
+    "last": 7.536,
+    "peak": 7.643,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797578100000,
+    "checked": 1797601500000,
     "misses": 0
    },
    {
@@ -21,107 +21,106 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.57258615,
-    "last": 0.5663,
+    "last": 0.5592,
     "peak": 0.57258615,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797578100000,
-    "misses": 0
-   },
-   {
-    "symbol": "TIAUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.2495247,
-    "last": 0.2482,
-    "peak": 0.2506,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797558135,
-    "checked": 1797578100000,
-    "misses": 0
-   },
-   {
-    "symbol": "RENDERUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 1.0575284999999999,
-    "last": 1.043,
-    "peak": 1.058,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797558135,
-    "checked": 1797578100000,
+    "checked": 1797601500000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 375.301242347645,
-  "positions": [
-   {
-    "symbol": "LINKUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 7.6088025,
-    "last": 7.62,
-    "peak": 7.628,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797558135,
-    "checked": 1797578100000,
-    "misses": 0
-   },
-   {
-    "symbol": "SUIUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.57258615,
-    "last": 0.5663,
-    "peak": 0.57258615,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797558135,
-    "checked": 1797578100000,
-    "misses": 0
-   },
-   {
-    "symbol": "TIAUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.2495247,
-    "last": 0.2482,
-    "peak": 0.2506,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797558135,
-    "checked": 1797578100000,
-    "misses": 0
-   },
-   {
-    "symbol": "RENDERUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 1.0575284999999999,
-    "last": 1.043,
-    "peak": 1.058,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797558135,
-    "checked": 1797578100000,
-    "misses": 0
-   }
-  ]
+  "cash": 463.18872680828173,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "RENDERUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797602390,
+   "entry": 1.0575284999999999,
+   "exit": 1.0252897436775,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "TIAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797602390,
+   "entry": 0.2495247,
+   "exit": 0.24191793952049997,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "SUIUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797602390,
+   "entry": 0.57258615,
+   "exit": 0.5589204000000001,
+   "stake": 25.0,
+   "pnl": -3.11,
+   "pnl_pct": -12.4,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "LINKUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797602390,
+   "entry": 7.6088025,
+   "exit": 7.532232,
+   "stake": 25.0,
+   "pnl": -1.38,
+   "pnl_pct": -5.5,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "RENDERUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797602390,
+   "entry": 1.0575284999999999,
+   "exit": 1.0252897436775,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "TIAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797602390,
+   "entry": 0.2495247,
+   "exit": 0.24191793952049997,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "PEPEUSDT",
@@ -2115,31 +2114,29 @@
   [
    1797578162,
    948.87
+  ],
+  [
+   1797602390,
+   936.96
   ]
  ],
  "cooldown": {
-  "spot:PEPEUSDT": 1797578162,
-  "fut:PEPEUSDT": 1797578162
+  "spot:TIAUSDT": 1797602390,
+  "spot:RENDERUSDT": 1797602390,
+  "fut:LINKUSDT": 1797602390,
+  "fut:SUIUSDT": 1797602390,
+  "fut:TIAUSDT": 1797602390,
+  "fut:RENDERUSDT": 1797602390
  },
- "runs": 85,
+ "runs": 86,
  "summary": {
-  "updated": 1797578162,
+  "updated": 1797602390,
   "api_ok": true,
-  "coins": 92,
+  "coins": 93,
   "studied": 60,
   "signals": [
    [
-    "EGLDUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "MOVRUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "STXUSDT",
+    "EDENUSDT",
     1,
     "breakout"
    ],
@@ -2149,32 +2146,29 @@
     "pullback"
    ],
    [
-    "TIAUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "SPCXBUSDT",
+    "GOOGLBUSDT",
     1,
     "pullback"
    ]
   ],
   "mood": -1,
-  "paused": [],
+  "paused": [
+   "pullback"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 477.14,
-   "cash": 278.57,
-   "trades": 48,
-   "win_rate": 37.5
+   "equity": 473.77,
+   "cash": 375.42,
+   "trades": 50,
+   "win_rate": 36.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 471.73,
-   "cash": 375.3,
-   "trades": 70,
-   "win_rate": 44.3
+   "equity": 463.19,
+   "cash": 463.19,
+   "trades": 74,
+   "win_rate": 41.9
   },
   "strategies": [
    [
@@ -2185,9 +2179,9 @@
    ],
    [
     "pullback",
-    44,
-    39,
-    -23.28
+    50,
+    34,
+    -38.89
    ],
    [
     "oversold bounce",

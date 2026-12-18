@@ -1,4 +1,4 @@
-name: one trade at a time, +$10 / -$10, 0.03 lot on gold
+name: 3 gold trades every minute, +$0.30 / -$0.70 each
 
 on:
   push:
@@ -19,4 +19,4 @@ jobs:
           run-id: 47331639327
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt52.py
+        run: cd backtest && python3 bt53.py

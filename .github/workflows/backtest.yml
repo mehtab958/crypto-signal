@@ -1,4 +1,4 @@
-name: 28 MetaQuotes candle-pattern EAs on real gold
+name: one trade at a time, +$10 / -$10, 0.03 lot on gold
 
 on:
   push:
@@ -19,4 +19,4 @@ jobs:
           run-id: 47331639327
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt51.py
+        run: cd backtest && python3 bt52.py

@@ -1,19 +1,19 @@
 {
  "spot": {
-  "cash": 230.14299640564855,
+  "cash": 278.56874640564854,
   "positions": [
    {
     "symbol": "LINKUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 7.6088025,
-    "last": 7.605,
-    "peak": 7.6088025,
+    "last": 7.62,
+    "peak": 7.628,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    },
    {
@@ -21,27 +21,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.57258615,
-    "last": 0.5723,
+    "last": 0.5663,
     "peak": 0.57258615,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797557400000,
-    "misses": 0
-   },
-   {
-    "symbol": "PEPEUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 3.851925e-06,
-    "last": 3.85e-06,
-    "peak": 3.851925e-06,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    },
    {
@@ -49,13 +35,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.2495247,
-    "last": 0.2494,
-    "peak": 0.2495247,
+    "last": 0.2482,
+    "peak": 0.2506,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    },
    {
@@ -63,32 +49,32 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 1.0575284999999999,
-    "last": 1.057,
-    "peak": 1.0575284999999999,
+    "last": 1.043,
+    "peak": 1.058,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 354.17436734764493,
+  "cash": 375.301242347645,
   "positions": [
    {
     "symbol": "LINKUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 7.6088025,
-    "last": 7.605,
-    "peak": 7.6088025,
+    "last": 7.62,
+    "peak": 7.628,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    },
    {
@@ -96,27 +82,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.57258615,
-    "last": 0.5723,
+    "last": 0.5663,
     "peak": 0.57258615,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797558135,
-    "checked": 1797557400000,
-    "misses": 0
-   },
-   {
-    "symbol": "PEPEUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 3.851925e-06,
-    "last": 3.85e-06,
-    "peak": 3.851925e-06,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    },
    {
@@ -124,13 +96,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.2495247,
-    "last": 0.2494,
-    "peak": 0.2495247,
+    "last": 0.2482,
+    "peak": 0.2506,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    },
    {
@@ -138,18 +110,46 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 1.0575284999999999,
-    "last": 1.057,
-    "peak": 1.0575284999999999,
+    "last": 1.043,
+    "peak": 1.058,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797558135,
-    "checked": 1797557400000,
+    "checked": 1797578100000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "PEPEUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797578162,
+   "entry": 3.851925e-06,
+   "exit": 3.7344990663750007e-06,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "PEPEUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797578162,
+   "entry": 3.851925e-06,
+   "exit": 3.7344990663750007e-06,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "NBISBUSDT",
@@ -2111,28 +2111,40 @@
   [
    1797558135,
    958.88
+  ],
+  [
+   1797578162,
+   948.87
   ]
  ],
- "cooldown": {},
- "runs": 84,
+ "cooldown": {
+  "spot:PEPEUSDT": 1797578162,
+  "fut:PEPEUSDT": 1797578162
+ },
+ "runs": 85,
  "summary": {
-  "updated": 1797558135,
+  "updated": 1797578162,
   "api_ok": true,
-  "coins": 96,
+  "coins": 92,
   "studied": 60,
   "signals": [
    [
-    "LINKUSDT",
+    "EGLDUSDT",
     1,
     "pullback"
    ],
    [
-    "SUIUSDT",
+    "MOVRUSDT",
     1,
     "pullback"
    ],
    [
-    "PEPEUSDT",
+    "STXUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "TQQQBUSDT",
     1,
     "pullback"
    ],
@@ -2142,29 +2154,27 @@
     "pullback"
    ],
    [
-    "RENDERUSDT",
+    "SPCXBUSDT",
     1,
     "pullback"
    ]
   ],
-  "mood": 1,
-  "paused": [
-   "breakdown"
-  ],
+  "mood": -1,
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 480.02,
-   "cash": 230.14,
-   "trades": 47,
-   "win_rate": 38.3
+   "equity": 477.14,
+   "cash": 278.57,
+   "trades": 48,
+   "win_rate": 37.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 478.86,
-   "cash": 354.17,
-   "trades": 69,
-   "win_rate": 44.9
+   "equity": 471.73,
+   "cash": 375.3,
+   "trades": 70,
+   "win_rate": 44.3
   },
   "strategies": [
    [
@@ -2175,9 +2185,9 @@
    ],
    [
     "pullback",
-    42,
-    40,
-    -17.72
+    44,
+    39,
+    -23.28
    ],
    [
     "oversold bounce",

@@ -7,13 +7,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 7.6088025,
-    "last": 7.811,
-    "peak": 7.874,
+    "last": 8.0,
+    "peak": 8.035,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
@@ -21,13 +21,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.57258615,
-    "last": 0.5908,
-    "peak": 0.5961,
+    "last": 0.6044,
+    "peak": 0.6068,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797558135,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
@@ -35,13 +35,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.19739864999999998,
-    "last": 0.1971,
-    "peak": 0.2002,
+    "last": 0.1998,
+    "peak": 0.2024,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797619480,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
@@ -49,13 +49,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.23251619999999998,
-    "last": 0.2336,
-    "peak": 0.2383,
+    "last": 0.2393,
+    "peak": 0.2406,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797619480,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
@@ -63,32 +63,32 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.7833915,
-    "last": 0.783,
-    "peak": 0.7833915,
+    "last": 0.794,
+    "peak": 0.795,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797632897,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 337.87622680828173,
+  "cash": 329.99747680828176,
   "positions": [
    {
     "symbol": "STXUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.19739864999999998,
-    "last": 0.1971,
-    "peak": 0.2002,
+    "last": 0.1998,
+    "peak": 0.2024,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797619480,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
@@ -96,13 +96,13 @@
     "dir": -1,
     "strategy": "overbought fade",
     "entry": 0.0009685155,
-    "last": 0.000888,
-    "peak": 0.000888,
+    "last": 0.000898,
+    "peak": 0.000885,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797619480,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
@@ -110,46 +110,74 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.23251619999999998,
-    "last": 0.2336,
-    "peak": 0.2383,
+    "last": 0.2393,
+    "peak": 0.2406,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797619480,
-    "checked": 1797632100000,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
-    "symbol": "VIRTUALUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.3064467,
-    "last": 0.3066,
-    "peak": 0.3064467,
+    "symbol": "BTCUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 46758.24743999999,
+    "last": 46734.88,
+    "peak": 46758.24743999999,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797632897,
-    "checked": 1797632100000,
+    "time": 1797643950,
+    "checked": 1797643800000,
     "misses": 0
    },
    {
-    "symbol": "ENAUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.11814090000000001,
-    "last": 0.1182,
-    "peak": 0.11814090000000001,
+    "symbol": "NEARUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 2.407203,
+    "last": 2.406,
+    "peak": 2.407203,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797632897,
-    "checked": 1797632100000,
+    "time": 1797643950,
+    "checked": 1797643800000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ENAUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1797632897,
+   "exit_time": 1797643950,
+   "entry": 0.11814090000000001,
+   "exit": 0.12174596956349999,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "VIRTUALUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1797632897,
+   "exit_time": 1797643950,
+   "entry": 0.3064467,
+   "exit": 0.3157979210505,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "RENDERUSDT",
@@ -2239,35 +2267,62 @@
   [
    1797632897,
    951.86
+  ],
+  [
+   1797643950,
+   952.5
   ]
  ],
- "cooldown": {},
- "runs": 88,
+ "cooldown": {
+  "fut:VIRTUALUSDT": 1797643950,
+  "fut:ENAUSDT": 1797643950
+ },
+ "runs": 89,
  "summary": {
-  "updated": 1797632897,
+  "updated": 1797643950,
   "api_ok": true,
-  "coins": 92,
+  "coins": 89,
   "studied": 60,
   "signals": [
    [
-    "VIRTUALUSDT",
-    -1,
-    "overbought fade"
+    "BTCUSDT",
+    1,
+    "breakout"
    ],
    [
-    "LINKUSDT",
+    "LISTAUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "NEARUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "CRCLBUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "ALLOUSDT",
     1,
     "pullback"
+   ],
+   [
+    "BNBUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "XRPUSDT",
+    1,
+    "breakout"
    ],
    [
     "ALGOUSDT",
     1,
     "pullback"
-   ],
-   [
-    "ENAUSDT",
-    -1,
-    "overbought fade"
    ],
    [
     "TRUMPUSDT",
@@ -2282,17 +2337,17 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 478.32,
+   "equity": 483.36,
    "cash": 225.27,
    "trades": 50,
    "win_rate": 36.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 473.54,
-   "cash": 337.88,
-   "trades": 74,
-   "win_rate": 41.9
+   "equity": 469.14,
+   "cash": 330.0,
+   "trades": 76,
+   "win_rate": 40.8
   },
   "strategies": [
    [
@@ -2321,9 +2376,9 @@
    ],
    [
     "overbought fade",
-    5,
-    60,
-    4.95
+    7,
+    43,
+    -2.93
    ]
   ]
  },

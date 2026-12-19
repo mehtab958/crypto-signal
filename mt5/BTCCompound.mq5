@@ -6,7 +6,7 @@
 //|  grow with the balance.                                          |
 //+------------------------------------------------------------------+
 #property copyright "BTCCompound"
-#property version   "1.00"
+#property version   "1.01"
 #property description "Basket of BTC trades: closes all at +$2 or -$10 together, then starts again. Unlimited, continuous."
 #property description "Compounding: lot and targets grow as the balance grows (and shrink when it falls)."
 #include <Trade\Trade.mqh>
@@ -22,7 +22,7 @@ enum ENUM_BC_DIR
   };
 
 input group "=== Basket ==="
-input double InpLot        = 0.01;      // Lot per trade (at the starting balance)
+input double InpLot        = 0.06;      // Lot per trade (at the starting balance)
 input int    InpMaxTrades  = 3;         // Trades per basket
 input int    InpAddSeconds = 60;        // Add the next trade every ... seconds
 input double InpBasketTP   = 2.0;       // Close all at this total profit ($, at the starting balance)
@@ -217,7 +217,7 @@ void Panel(bool force)
          today += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_SWAP) + HistoryDealGetDouble(dl, DEAL_COMMISSION);
         }
    string dirs[6] = {"15m+1h trend", "1h trend", "last 1m candle", "buy only", "sell only", "alternate"};
-   string s = StringFormat("BTCCompound v1.00 | %s | lot %.2f x up to %d (1 per %ds) | close all at +%.2f / -%.2f | side: %s\n",
+   string s = StringFormat("BTCCompound v1.01 | %s | lot %.2f x up to %d (1 per %ds) | close all at +%.2f / -%.2f | side: %s\n",
                            _Symbol, LotNow(), InpMaxTrades, InpAddSeconds, InpBasketTP * Scale(), InpBasketSL * Scale(), dirs[(int)InpDir]);
    s += StringFormat("Compounding: %s | start balance %.2f -> now %.2f (x%.2f)\n", InpCompound ? "ON" : "OFF", gB0, AccountInfoDouble(ACCOUNT_BALANCE), Mult());
    s += "Status: " + gWhy + "\n";

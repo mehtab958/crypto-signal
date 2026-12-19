@@ -7,13 +7,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.19739864999999998,
-    "last": 0.1979,
+    "last": 0.1975,
     "peak": 0.2024,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797619480,
-    "checked": 1797662700000,
+    "checked": 1797685200000,
     "misses": 0
    },
    {
@@ -21,13 +21,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.7833915,
-    "last": 0.788,
+    "last": 0.795,
     "peak": 0.806,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797632897,
-    "checked": 1797662700000,
+    "checked": 1797685200000,
     "misses": 0
    },
    {
@@ -35,13 +35,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.050014995,
-    "last": 0.04999,
-    "peak": 0.050014995,
+    "last": 0.05001,
+    "peak": 0.05062,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797663243,
-    "checked": 1797662700000,
+    "checked": 1797685200000,
     "misses": 0
    }
   ]
@@ -54,13 +54,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 46758.24743999999,
-    "last": 47057.68,
-    "peak": 47279.22,
+    "last": 47218.93,
+    "peak": 47478.0,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797643950,
-    "checked": 1797662700000,
+    "checked": 1797685200000,
     "misses": 0
    },
    {
@@ -68,13 +68,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 2.407203,
-    "last": 2.43,
+    "last": 2.409,
     "peak": 2.464,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797643950,
-    "checked": 1797662700000,
+    "checked": 1797685200000,
     "misses": 0
    },
    {
@@ -82,13 +82,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.050014995,
-    "last": 0.04999,
-    "peak": 0.050014995,
+    "last": 0.05001,
+    "peak": 0.05062,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797663243,
-    "checked": 1797662700000,
+    "checked": 1797685200000,
     "misses": 0
    }
   ]
@@ -2303,29 +2303,39 @@
   [
    1797663243,
    961.63
+  ],
+  [
+   1797685291,
+   961.39
   ]
  ],
- "cooldown": {
-  "fut:VIRTUALUSDT": 1797643950,
-  "fut:ENAUSDT": 1797643950,
-  "spot:LINKUSDT": 1797663243,
-  "spot:SUIUSDT": 1797663243,
-  "spot:WLDUSDT": 1797663243,
-  "fut:STXUSDT": 1797663243,
-  "fut:ONEUSDT": 1797663243,
-  "fut:WLDUSDT": 1797663243
- },
- "runs": 90,
+ "cooldown": {},
+ "runs": 91,
  "summary": {
-  "updated": 1797663243,
+  "updated": 1797685291,
   "api_ok": true,
-  "coins": 91,
+  "coins": 89,
   "studied": 60,
   "signals": [
    [
-    "DOGEUSDT",
+    "PEPEUSDT",
     1,
-    "breakout"
+    "pullback"
+   ],
+   [
+    "UNIUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "LINKUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "TQQQBUSDT",
+    1,
+    "pullback"
    ]
   ],
   "mood": 1,
@@ -2335,14 +2345,14 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 485.66,
+   "equity": 486.03,
    "cash": 335.27,
    "trades": 53,
    "win_rate": 39.6
   },
   "fut": {
    "start": 500.0,
-   "equity": 475.97,
+   "equity": 475.36,
    "cash": 399.05,
    "trades": 79,
    "win_rate": 43.0

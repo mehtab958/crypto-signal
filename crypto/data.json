@@ -1,61 +1,19 @@
 {
  "spot": {
-  "cash": 225.2702464056485,
+  "cash": 335.2681303182883,
   "positions": [
-   {
-    "symbol": "LINKUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 7.6088025,
-    "last": 8.0,
-    "peak": 8.035,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797558135,
-    "checked": 1797643800000,
-    "misses": 0
-   },
-   {
-    "symbol": "SUIUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.57258615,
-    "last": 0.6044,
-    "peak": 0.6068,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797558135,
-    "checked": 1797643800000,
-    "misses": 0
-   },
    {
     "symbol": "STXUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.19739864999999998,
-    "last": 0.1998,
+    "last": 0.1979,
     "peak": 0.2024,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797619480,
-    "checked": 1797643800000,
-    "misses": 0
-   },
-   {
-    "symbol": "WLDUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.23251619999999998,
-    "last": 0.2393,
-    "peak": 0.2406,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797619480,
-    "checked": 1797643800000,
+    "checked": 1797662700000,
     "misses": 0
    },
    {
@@ -63,74 +21,46 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.7833915,
-    "last": 0.794,
-    "peak": 0.795,
+    "last": 0.788,
+    "peak": 0.806,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797632897,
-    "checked": 1797643800000,
+    "checked": 1797662700000,
+    "misses": 0
+   },
+   {
+    "symbol": "DOGEUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.050014995,
+    "last": 0.04999,
+    "peak": 0.050014995,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1797663243,
+    "checked": 1797662700000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 329.99747680828176,
+  "cash": 399.04890053254877,
   "positions": [
-   {
-    "symbol": "STXUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.19739864999999998,
-    "last": 0.1998,
-    "peak": 0.2024,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797619480,
-    "checked": 1797643800000,
-    "misses": 0
-   },
-   {
-    "symbol": "ONEUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.0009685155,
-    "last": 0.000898,
-    "peak": 0.000885,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797619480,
-    "checked": 1797643800000,
-    "misses": 0
-   },
-   {
-    "symbol": "WLDUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.23251619999999998,
-    "last": 0.2393,
-    "peak": 0.2406,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797619480,
-    "checked": 1797643800000,
-    "misses": 0
-   },
    {
     "symbol": "BTCUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 46758.24743999999,
-    "last": 46734.88,
-    "peak": 46758.24743999999,
+    "last": 47057.68,
+    "peak": 47279.22,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797643950,
-    "checked": 1797643800000,
+    "checked": 1797662700000,
     "misses": 0
    },
    {
@@ -138,18 +68,116 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 2.407203,
-    "last": 2.406,
-    "peak": 2.407203,
+    "last": 2.43,
+    "peak": 2.464,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797643950,
-    "checked": 1797643800000,
+    "checked": 1797662700000,
+    "misses": 0
+   },
+   {
+    "symbol": "DOGEUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.050014995,
+    "last": 0.04999,
+    "peak": 0.050014995,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1797663243,
+    "checked": 1797662700000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "WLDUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797619480,
+   "exit_time": 1797663243,
+   "entry": 0.23251619999999998,
+   "exit": 0.253315936671,
+   "stake": 25.0,
+   "pnl": 11.06,
+   "pnl_pct": 44.2,
+   "why": "take profit"
+  },
+  {
+   "account": "fut",
+   "symbol": "ONEUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1797619480,
+   "exit_time": 1797663243,
+   "entry": 0.0009685155,
+   "exit": 0.0009075785624999998,
+   "stake": 25.0,
+   "pnl": 7.74,
+   "pnl_pct": 31.0,
+   "why": "trailing stop"
+  },
+  {
+   "account": "fut",
+   "symbol": "STXUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797619480,
+   "exit_time": 1797663243,
+   "entry": 0.19739864999999998,
+   "exit": 0.19780105,
+   "stake": 25.0,
+   "pnl": 0.13,
+   "pnl_pct": 0.5,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "WLDUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797619480,
+   "exit_time": 1797663243,
+   "entry": 0.23251619999999998,
+   "exit": 0.253315936671,
+   "stake": 50.0,
+   "pnl": 4.37,
+   "pnl_pct": 8.7,
+   "why": "take profit"
+  },
+  {
+   "account": "spot",
+   "symbol": "SUIUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797663243,
+   "entry": 0.57258615,
+   "exit": 0.61179395,
+   "stake": 50.0,
+   "pnl": 3.32,
+   "pnl_pct": 6.6,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "LINKUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797558135,
+   "exit_time": 1797663243,
+   "entry": 7.6088025,
+   "exit": 7.959018500000001,
+   "stake": 50.0,
+   "pnl": 2.2,
+   "pnl_pct": 4.4,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "ENAUSDT",
@@ -2271,61 +2299,31 @@
   [
    1797643950,
    952.5
+  ],
+  [
+   1797663243,
+   961.63
   ]
  ],
  "cooldown": {
   "fut:VIRTUALUSDT": 1797643950,
-  "fut:ENAUSDT": 1797643950
+  "fut:ENAUSDT": 1797643950,
+  "spot:LINKUSDT": 1797663243,
+  "spot:SUIUSDT": 1797663243,
+  "spot:WLDUSDT": 1797663243,
+  "fut:STXUSDT": 1797663243,
+  "fut:ONEUSDT": 1797663243,
+  "fut:WLDUSDT": 1797663243
  },
- "runs": 89,
+ "runs": 90,
  "summary": {
-  "updated": 1797643950,
+  "updated": 1797663243,
   "api_ok": true,
-  "coins": 89,
+  "coins": 91,
   "studied": 60,
   "signals": [
    [
-    "BTCUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "LISTAUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "NEARUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "CRCLBUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ALLOUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "BNBUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "XRPUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ALGOUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "TRUMPUSDT",
+    "DOGEUSDT",
     1,
     "breakout"
    ]
@@ -2337,30 +2335,30 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 483.36,
-   "cash": 225.27,
-   "trades": 50,
-   "win_rate": 36.0
+   "equity": 485.66,
+   "cash": 335.27,
+   "trades": 53,
+   "win_rate": 39.6
   },
   "fut": {
    "start": 500.0,
-   "equity": 469.14,
-   "cash": 330.0,
-   "trades": 76,
-   "win_rate": 40.8
+   "equity": 475.97,
+   "cash": 399.05,
+   "trades": 79,
+   "win_rate": 43.0
   },
   "strategies": [
    [
     "breakout",
-    32,
-    59,
-    28.29
+    35,
+    63,
+    43.85
    ],
    [
     "pullback",
-    50,
-    34,
-    -38.89
+    52,
+    37,
+    -33.37
    ],
    [
     "oversold bounce",
@@ -2376,9 +2374,9 @@
    ],
    [
     "overbought fade",
-    7,
-    43,
-    -2.93
+    8,
+    50,
+    4.81
    ]
   ]
  },

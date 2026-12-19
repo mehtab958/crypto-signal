@@ -1,4 +1,4 @@
-name: 13 crypto strategies 1:3 on real BTC
+name: BTC basket +$2 / -$10 compounding
 
 on:
   push:
@@ -19,4 +19,4 @@ jobs:
           run-id: 47437251399
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt54.py
+        run: cd backtest && python3 bt55.py

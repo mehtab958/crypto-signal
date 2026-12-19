@@ -1,33 +1,19 @@
 {
  "spot": {
-  "cash": 386.10487650424244,
+  "cash": 435.3669701381407,
   "positions": [
-   {
-    "symbol": "TRUMPUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.7833915,
-    "last": 0.774,
-    "peak": 0.806,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797632897,
-    "checked": 1797711300000,
-    "misses": 0
-   },
    {
     "symbol": "DOGEUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.050014995,
-    "last": 0.04967,
+    "last": 0.05012,
     "peak": 0.05062,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797663243,
-    "checked": 1797711300000,
+    "checked": 1797722100000,
     "misses": 0
    }
   ]
@@ -37,6 +23,20 @@
   "positions": []
  },
  "closed": [
+  {
+   "account": "spot",
+   "symbol": "TRUMPUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797632897,
+   "exit_time": 1797722525,
+   "entry": 0.7833915,
+   "exit": 0.7726135000000001,
+   "stake": 50.0,
+   "pnl": -0.79,
+   "pnl_pct": -1.6,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "DOGEUSDT",
@@ -2314,19 +2314,24 @@
   [
    1797712131,
    954.02
+  ],
+  [
+   1797722525,
+   954.33
   ]
  ],
  "cooldown": {
   "fut:BTCUSDT": 1797701549,
   "fut:NEARUSDT": 1797701549,
   "spot:STXUSDT": 1797712131,
-  "fut:DOGEUSDT": 1797712131
+  "fut:DOGEUSDT": 1797712131,
+  "spot:TRUMPUSDT": 1797722525
  },
- "runs": 93,
+ "runs": 94,
  "summary": {
-  "updated": 1797712131,
+  "updated": 1797722525,
   "api_ok": true,
-  "coins": 82,
+  "coins": 78,
   "studied": 60,
   "signals": [],
   "mood": 1,
@@ -2336,10 +2341,10 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 485.16,
-   "cash": 386.1,
-   "trades": 54,
-   "win_rate": 40.7
+   "equity": 485.47,
+   "cash": 435.37,
+   "trades": 55,
+   "win_rate": 40.0
   },
   "fut": {
    "start": 500.0,
@@ -2351,9 +2356,9 @@
   "strategies": [
    [
     "breakout",
-    39,
-    59,
-    39.26
+    40,
+    58,
+    38.47
    ],
    [
     "pullback",

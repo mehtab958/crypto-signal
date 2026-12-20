@@ -4,39 +4,39 @@
   "positions": []
  },
  "fut": {
-  "cash": 417.6243368852405,
+  "cash": 447.84674961426794,
   "positions": [
-   {
-    "symbol": "ONDOUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 0.2116941,
-    "last": 0.2118,
-    "peak": 0.2116941,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797777458,
-    "checked": 1797777000000,
-    "misses": 0
-   },
    {
     "symbol": "NVDABUSDT",
     "dir": -1,
     "strategy": "breakdown",
     "entry": 138.99047000000002,
-    "last": 139.06,
-    "peak": 138.99047000000002,
+    "last": 139.86,
+    "peak": 138.55,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797777458,
-    "checked": 1797777000000,
+    "checked": 1797792300000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ONDOUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1797777458,
+   "exit_time": 1797792771,
+   "entry": 0.2116941,
+   "exit": 0.20274382124999996,
+   "stake": 25.0,
+   "pnl": 5.16,
+   "pnl_pct": 20.6,
+   "why": "trailing stop"
+  },
   {
    "account": "fut",
    "symbol": "FRAXUSDT",
@@ -2414,40 +2414,36 @@
   [
    1797777458,
    952.22
+  ],
+  [
+   1797792771,
+   956.79
   ]
  ],
  "cooldown": {
   "spot:ALLOUSDT": 1797777458,
   "spot:FRAXUSDT": 1797777458,
   "fut:ALLOUSDT": 1797777458,
-  "fut:FRAXUSDT": 1797777458
+  "fut:FRAXUSDT": 1797777458,
+  "fut:ONDOUSDT": 1797792771
  },
- "runs": 97,
+ "runs": 98,
  "summary": {
-  "updated": 1797777458,
+  "updated": 1797792771,
   "api_ok": true,
-  "coins": 73,
+  "coins": 74,
   "studied": 60,
   "signals": [
    [
-    "BARDUSDT",
+    "LINKUSDT",
     1,
     "pullback"
-   ],
-   [
-    "ONDOUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "NVDABUSDT",
-    -1,
-    "breakdown"
    ]
   ],
-  "mood": -1,
+  "mood": 1,
   "paused": [
-   "pullback"
+   "pullback",
+   "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
@@ -2459,10 +2455,10 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 467.5,
-   "cash": 417.62,
-   "trades": 84,
-   "win_rate": 41.7
+   "equity": 472.06,
+   "cash": 447.85,
+   "trades": 85,
+   "win_rate": 42.4
   },
   "strategies": [
    [
@@ -2485,9 +2481,9 @@
    ],
    [
     "breakdown",
-    13,
-    46,
-    -7.95
+    14,
+    50,
+    -2.79
    ],
    [
     "overbought fade",

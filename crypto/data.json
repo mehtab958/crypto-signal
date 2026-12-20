@@ -1,28 +1,85 @@
 {
  "spot": {
-  "cash": 435.3669701381407,
+  "cash": 385.1669951256469,
   "positions": [
    {
-    "symbol": "DOGEUSDT",
+    "symbol": "ALLOUSDT",
     "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.050014995,
-    "last": 0.04966,
-    "peak": 0.05062,
+    "strategy": "pullback",
+    "entry": 0.17888939999999998,
+    "last": 0.1788,
+    "peak": 0.17888939999999998,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1797663243,
-    "checked": 1797732000000,
+    "time": 1797754520,
+    "checked": 1797754500000,
+    "misses": 0
+   },
+   {
+    "symbol": "FRAXUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.29264624999999994,
+    "last": 0.2925,
+    "peak": 0.29264624999999994,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1797754520,
+    "checked": 1797754500000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 468.86016528605677,
-  "positions": []
+  "cash": 418.73516528605677,
+  "positions": [
+   {
+    "symbol": "ALLOUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.17888939999999998,
+    "last": 0.1788,
+    "peak": 0.17888939999999998,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1797754520,
+    "checked": 1797754500000,
+    "misses": 0
+   },
+   {
+    "symbol": "FRAXUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.29264624999999994,
+    "last": 0.2925,
+    "peak": 0.29264624999999994,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1797754520,
+    "checked": 1797754500000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
+  {
+   "account": "spot",
+   "symbol": "DOGEUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797663243,
+   "exit_time": 1797754520,
+   "entry": 0.050014995,
+   "exit": 0.049965005,
+   "stake": 50.0,
+   "pnl": -0.15,
+   "pnl_pct": -0.3,
+   "why": "time limit"
+  },
   {
    "account": "spot",
    "symbol": "TRUMPUSDT",
@@ -2322,56 +2379,56 @@
   [
    1797732798,
    953.87
+  ],
+  [
+   1797754520,
+   953.73
   ]
  ],
  "cooldown": {
-  "spot:STXUSDT": 1797712131,
-  "fut:DOGEUSDT": 1797712131,
-  "spot:TRUMPUSDT": 1797722525
+  "spot:DOGEUSDT": 1797754520
  },
- "runs": 95,
+ "runs": 96,
  "summary": {
-  "updated": 1797732798,
+  "updated": 1797754520,
   "api_ok": true,
-  "coins": 73,
+  "coins": 72,
   "studied": 60,
   "signals": [
    [
-    "CRCLBUSDT",
+    "ALLOUSDT",
     1,
     "pullback"
    ],
    [
-    "TRXUSDT",
+    "FRAXUSDT",
     1,
     "pullback"
    ]
   ],
   "mood": 1,
-  "paused": [
-   "pullback"
-  ],
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 485.01,
-   "cash": 435.37,
-   "trades": 55,
-   "win_rate": 40.0
+   "equity": 485.12,
+   "cash": 385.17,
+   "trades": 56,
+   "win_rate": 39.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 468.86,
-   "cash": 468.86,
+   "equity": 468.61,
+   "cash": 418.74,
    "trades": 82,
    "win_rate": 41.5
   },
   "strategies": [
    [
     "breakout",
-    40,
-    58,
-    38.47
+    41,
+    56,
+    38.32
    ],
    [
     "pullback",

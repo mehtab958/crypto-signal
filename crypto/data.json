@@ -1,71 +1,98 @@
 {
  "spot": {
-  "cash": 385.1669951256469,
-  "positions": [
-   {
-    "symbol": "ALLOUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.17888939999999998,
-    "last": 0.1788,
-    "peak": 0.17888939999999998,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797754520,
-    "checked": 1797754500000,
-    "misses": 0
-   },
-   {
-    "symbol": "FRAXUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.29264624999999994,
-    "last": 0.2925,
-    "peak": 0.29264624999999994,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797754520,
-    "checked": 1797754500000,
-    "misses": 0
-   }
-  ]
+  "cash": 484.72266376532036,
+  "positions": []
  },
  "fut": {
-  "cash": 418.73516528605677,
+  "cash": 417.6243368852405,
   "positions": [
    {
-    "symbol": "ALLOUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.17888939999999998,
-    "last": 0.1788,
-    "peak": 0.17888939999999998,
+    "symbol": "ONDOUSDT",
+    "dir": -1,
+    "strategy": "breakdown",
+    "entry": 0.2116941,
+    "last": 0.2118,
+    "peak": 0.2116941,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797754520,
-    "checked": 1797754500000,
+    "time": 1797777458,
+    "checked": 1797777000000,
     "misses": 0
    },
    {
-    "symbol": "FRAXUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.29264624999999994,
-    "last": 0.2925,
-    "peak": 0.29264624999999994,
+    "symbol": "NVDABUSDT",
+    "dir": -1,
+    "strategy": "breakdown",
+    "entry": 138.99047000000002,
+    "last": 139.06,
+    "peak": 138.99047000000002,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1797754520,
-    "checked": 1797754500000,
+    "time": 1797777458,
+    "checked": 1797777000000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "FRAXUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797754520,
+   "exit_time": 1797777458,
+   "entry": 0.29264624999999994,
+   "exit": 0.28372492906874996,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "ALLOUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797754520,
+   "exit_time": 1797777458,
+   "entry": 0.17888939999999998,
+   "exit": 0.18311089875000003,
+   "stake": 25.0,
+   "pnl": 2.82,
+   "pnl_pct": 11.3,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "FRAXUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797754520,
+   "exit_time": 1797777458,
+   "entry": 0.29264624999999994,
+   "exit": 0.28372492906874996,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ALLOUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797754520,
+   "exit_time": 1797777458,
+   "entry": 0.17888939999999998,
+   "exit": 0.18311089875000003,
+   "stake": 50.0,
+   "pnl": 1.08,
+   "pnl_pct": 2.2,
+   "why": "trailing stop"
+  },
   {
    "account": "spot",
    "symbol": "DOGEUSDT",
@@ -2383,45 +2410,59 @@
   [
    1797754520,
    953.73
+  ],
+  [
+   1797777458,
+   952.22
   ]
  ],
  "cooldown": {
-  "spot:DOGEUSDT": 1797754520
+  "spot:ALLOUSDT": 1797777458,
+  "spot:FRAXUSDT": 1797777458,
+  "fut:ALLOUSDT": 1797777458,
+  "fut:FRAXUSDT": 1797777458
  },
- "runs": 96,
+ "runs": 97,
  "summary": {
-  "updated": 1797754520,
+  "updated": 1797777458,
   "api_ok": true,
-  "coins": 72,
+  "coins": 73,
   "studied": 60,
   "signals": [
    [
-    "ALLOUSDT",
+    "BARDUSDT",
     1,
     "pullback"
    ],
    [
-    "FRAXUSDT",
-    1,
-    "pullback"
+    "ONDOUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "NVDABUSDT",
+    -1,
+    "breakdown"
    ]
   ],
-  "mood": 1,
-  "paused": [],
+  "mood": -1,
+  "paused": [
+   "pullback"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 485.12,
-   "cash": 385.17,
-   "trades": 56,
-   "win_rate": 39.3
+   "equity": 484.72,
+   "cash": 484.72,
+   "trades": 58,
+   "win_rate": 39.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 468.61,
-   "cash": 418.74,
-   "trades": 82,
-   "win_rate": 41.5
+   "equity": 467.5,
+   "cash": 417.62,
+   "trades": 84,
+   "win_rate": 41.7
   },
   "strategies": [
    [
@@ -2432,9 +2473,9 @@
    ],
    [
     "pullback",
-    52,
-    37,
-    -33.37
+    56,
+    38,
+    -35.03
    ],
    [
     "oversold bounce",

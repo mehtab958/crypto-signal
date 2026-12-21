@@ -4,25 +4,24 @@
   "positions": []
  },
  "fut": {
-  "cash": 447.84674961426794,
-  "positions": [
-   {
-    "symbol": "NVDABUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 138.99047000000002,
-    "last": 139.5,
-    "peak": 138.55,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797777458,
-    "checked": 1797815700000,
-    "misses": 0
-   }
-  ]
+  "cash": 468.96987461426795,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "NVDABUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1797777458,
+   "exit_time": 1797837767,
+   "entry": 138.99047000000002,
+   "exit": 143.23176419205,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "ONDOUSDT",
@@ -2426,43 +2425,29 @@
   [
    1797815864,
    957.11
+  ],
+  [
+   1797837767,
+   953.69
   ]
  ],
- "cooldown": {},
- "runs": 100,
+ "cooldown": {
+  "fut:NVDABUSDT": 1797837767
+ },
+ "runs": 101,
  "summary": {
-  "updated": 1797815864,
+  "updated": 1797837767,
   "api_ok": true,
-  "coins": 78,
+  "coins": 82,
   "studied": 60,
   "signals": [
    [
-    "ONDOUSDT",
+    "EGLDUSDT",
     -1,
     "breakdown"
    ],
    [
-    "PUMPUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "NOTUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "CELOUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "TRXUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "MSTRBUSDT",
+    "PHAUSDT",
     -1,
     "breakdown"
    ]
@@ -2482,10 +2467,10 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 472.39,
-   "cash": 447.85,
-   "trades": 85,
-   "win_rate": 42.4
+   "equity": 468.97,
+   "cash": 468.97,
+   "trades": 86,
+   "win_rate": 41.9
   },
   "strategies": [
    [
@@ -2508,9 +2493,9 @@
    ],
    [
     "breakdown",
-    14,
-    50,
-    -2.79
+    15,
+    47,
+    -6.73
    ],
    [
     "overbought fade",

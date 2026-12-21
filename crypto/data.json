@@ -2429,32 +2429,22 @@
   [
    1797837767,
    953.69
+  ],
+  [
+   1797872741,
+   953.69
   ]
  ],
- "cooldown": {
-  "fut:NVDABUSDT": 1797837767
- },
- "runs": 101,
+ "cooldown": {},
+ "runs": 102,
  "summary": {
-  "updated": 1797837767,
+  "updated": 1797872741,
   "api_ok": true,
-  "coins": 82,
+  "coins": 89,
   "studied": 60,
-  "signals": [
-   [
-    "EGLDUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "PHAUSDT",
-    -1,
-    "breakdown"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
   "paused": [
-   "pullback",
    "breakdown"
   ],
   "source": "https://data-api.binance.vision",

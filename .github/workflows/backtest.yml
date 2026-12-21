@@ -1,4 +1,4 @@
-name: Gold $1 every 5 minutes
+name: Gold $1 every 5 minutes - whole 6 months, no bust
 
 on:
   push:
@@ -19,4 +19,4 @@ jobs:
           run-id: 47331639327
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt58.py
+        run: cd backtest && python3 bt58b.py

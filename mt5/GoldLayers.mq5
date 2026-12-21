@@ -9,8 +9,8 @@
 //|  Every new candle the unfilled orders are moved to the new price |
 //+------------------------------------------------------------------+
 #property copyright "GoldLayers"
-#property version   "1.00"
-#property description "Stop-order layers on both sides of gold, moved every candle, small take profits. Read the tick-by-tick test results you were given. Demo first."
+#property version   "1.01"
+#property description "Stop-order layers on both sides of gold, moved every candle, small take profits. Tick-by-tick tests on real gold ticks lost money in every setting - demo first, tiny lots."
 #include <Trade\Trade.mqh>
 
 input group "=== Layers ==="
@@ -25,12 +25,12 @@ input group "=== Exits ==="
 input double InpTP1           = 0.40;       // Take profit of layer 1 ($ move)
 input double InpTP2           = 0.50;       // Take profit of layer 2
 input double InpTP3           = 0.60;       // Take profit of layer 3 (more layers repeat 1-2-3)
-input double InpSL            = 0;          // Stop loss ($ move, 0 = none)
+input double InpSL            = 3.0;        // Stop loss ($ move, 0 = none). 0 = the "no stop" design wipes the account in a trend
 input group "=== Protection ==="
-input int    InpMaxOpen       = 30;         // No new orders while this many trades are open
-input double InpMaxFloatLoss  = 0;          // Close everything when open trades lose this much ($, 0 = off)
+input int    InpMaxOpen       = 12;         // No new orders while this many trades are open
+input double InpMaxFloatLoss  = 30;          // Close everything when open trades lose this much ($, 0 = off)
 input double InpBasketProfit  = 0;          // Close everything when all open trades together make this much ($, 0 = off)
-input double InpDayLossStop   = 0;          // Stop for the day after this loss ($, 0 = off)
+input double InpDayLossStop   = 30;          // Stop for the day after this loss ($, 0 = off)
 input int    InpMaxSpreadPts  = 0;          // Don't place layers when the spread is above (points, 0 = no limit)
 input bool   InpFridayClose   = true;       // Close everything on Friday at the hour below (server time)
 input int    InpFridayHour    = 20;         // Friday close hour (server time)

@@ -8,15 +8,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt60.py
+        run: cd backtest && python3 bt61.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gold-ticks-60
-          path: backtest/goldticks60.npz
+          name: gold-ticks-61
+          path: backtest/goldticks61.npz
           if-no-files-found: ignore

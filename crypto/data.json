@@ -11,13 +11,13 @@
     "dir": -1,
     "strategy": "breakdown",
     "entry": 138.99047000000002,
-    "last": 139.93,
+    "last": 139.5,
     "peak": 138.55,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797777458,
-    "checked": 1797804000000,
+    "checked": 1797815700000,
     "misses": 0
    }
   ]
@@ -2422,22 +2422,49 @@
   [
    1797804757,
    956.72
+  ],
+  [
+   1797815864,
+   957.11
   ]
  ],
- "cooldown": {
-  "fut:ONDOUSDT": 1797792771
- },
- "runs": 99,
+ "cooldown": {},
+ "runs": 100,
  "summary": {
-  "updated": 1797804757,
+  "updated": 1797815864,
   "api_ok": true,
-  "coins": 74,
+  "coins": 78,
   "studied": 60,
   "signals": [
    [
-    "HYPEUSDT",
-    1,
-    "pullback"
+    "ONDOUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "PUMPUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "NOTUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "CELOUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "TRXUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "MSTRBUSDT",
+    -1,
+    "breakdown"
    ]
   ],
   "mood": -1,
@@ -2455,7 +2482,7 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 472.0,
+   "equity": 472.39,
    "cash": 447.85,
    "trades": 85,
    "win_rate": 42.4

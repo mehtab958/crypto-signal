@@ -13,7 +13,7 @@
 #property copyright "Dollar5"
 #property version   "1.00"
 #property description "Tries to make $1 (your target) in every 5-minute window on gold. Take profit = what the window still needs."
-#property description "Tested on 6 months of real gold before release: read the test results you were given. Use a demo account first."
+#property description "Tested on 6 months of real gold (Jun-Dec 2026): it made the $1 in about 6 of 10 windows but lost about $60 a day at 0.01 lot. Demo first."
 #include <Trade\Trade.mqh>
 
 enum ENUM_D5_DIR
@@ -40,8 +40,8 @@ input int    InpMinSecLeft  = 20;         // No new trade with fewer seconds lef
 input bool   InpCloseAtEnd  = true;       // Close an open trade when its window ends
 input group "=== Trades ==="
 input double InpLot         = 0.01;       // Lot (0.01 gold = $1 per $1 move)
-input double InpStopMove    = 2.0;        // Stop: price move against the trade (gold $; at 0.01 lot = $ loss)
-input int    InpMaxTries    = 3;          // Trades per window (after a loss it tries again)
+input double InpStopMove    = 5.0;        // Stop: price move against the trade (gold $; at 0.01 lot = $ loss)
+input int    InpMaxTries    = 1;          // Trades per window (after a loss it tries again)
 input ENUM_D5_DIR InpDir    = D5_TREND15; // How to choose BUY or SELL
 input double InpCommission  = 0;          // Commission per 1.0 lot round trip (Raw/Zero accounts, e.g. 7), 0 = none
 input group "=== Mode ==="

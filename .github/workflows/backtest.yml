@@ -1,4 +1,4 @@
-name: Crypto futures 16 pairs, leverage 200-300% ROE targets, pair scanner
+name: Gold $1 every 5 minutes
 
 on:
   push:
@@ -8,15 +8,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gold-180
+          path: backtest
+          github-token: ${{ github.token }}
+          run-id: 47331639327
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt57.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: multi-57
-          path: backtest/multi57.json.gz
-          if-no-files-found: ignore
+        run: cd backtest && python3 bt58.py

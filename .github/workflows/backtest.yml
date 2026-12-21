@@ -1,4 +1,4 @@
-name: Gold recover-plus-double-profit lot rule
+name: Gold stop-order layers, tick by tick
 
 on:
   push:
@@ -8,15 +8,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: gold-180
-          path: backtest
-          github-token: ${{ github.token }}
-          run-id: 47331639327
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt59.py
+        run: cd backtest && python3 bt60.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gold-ticks-60
+          path: backtest/goldticks60.npz
+          if-no-files-found: ignore

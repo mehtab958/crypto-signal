@@ -2433,16 +2433,26 @@
   [
    1797872741,
    953.69
+  ],
+  [
+   1797896193,
+   953.69
   ]
  ],
  "cooldown": {},
- "runs": 102,
+ "runs": 103,
  "summary": {
-  "updated": 1797872741,
+  "updated": 1797896193,
   "api_ok": true,
-  "coins": 89,
+  "coins": 87,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "ONDOUSDT",
+    -1,
+    "breakdown"
+   ]
+  ],
   "mood": -1,
   "paused": [
    "breakdown"

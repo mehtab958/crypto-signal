@@ -1,43 +1,41 @@
 {
  "spot": {
-  "cash": 434.67266376532035,
-  "positions": [
-   {
-    "symbol": "SOXSBUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 35.467725,
-    "last": 37.88,
-    "peak": 37.98,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1797913100,
-    "checked": 1797939900000,
-    "misses": 0
-   }
-  ]
+  "cash": 489.09541376532036,
+  "positions": []
  },
  "fut": {
-  "cash": 443.90737461426795,
-  "positions": [
-   {
-    "symbol": "SOXSBUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 35.467725,
-    "last": 37.88,
-    "peak": 37.98,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797913100,
-    "checked": 1797939900000,
-    "misses": 0
-   }
-  ]
+  "cash": 480.026749614268,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "SOXSBUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797913100,
+   "exit_time": 1797966113,
+   "entry": 35.467725,
+   "exit": 38.64049033987501,
+   "stake": 25.0,
+   "pnl": 11.06,
+   "pnl_pct": 44.2,
+   "why": "take profit"
+  },
+  {
+   "account": "spot",
+   "symbol": "SOXSBUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1797913100,
+   "exit_time": 1797966113,
+   "entry": 35.467725,
+   "exit": 38.64049033987501,
+   "stake": 50.0,
+   "pnl": 4.37,
+   "pnl_pct": 8.7,
+   "why": "take profit"
+  },
   {
    "account": "fut",
    "symbol": "NVDABUSDT",
@@ -2475,39 +2473,52 @@
   [
    1797940727,
    965.48
+  ],
+  [
+   1797966113,
+   969.12
   ]
  ],
- "cooldown": {},
- "runs": 105,
+ "cooldown": {
+  "spot:SOXSBUSDT": 1797966113,
+  "fut:SOXSBUSDT": 1797966113
+ },
+ "runs": 106,
  "summary": {
-  "updated": 1797940727,
+  "updated": 1797966113,
   "api_ok": true,
-  "coins": 75,
+  "coins": 85,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "OPUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": -1,
   "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 488.07,
-   "cash": 434.67,
-   "trades": 58,
-   "win_rate": 39.7
+   "equity": 489.1,
+   "cash": 489.1,
+   "trades": 59,
+   "win_rate": 40.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 477.41,
-   "cash": 443.91,
-   "trades": 86,
-   "win_rate": 41.9
+   "equity": 480.03,
+   "cash": 480.03,
+   "trades": 87,
+   "win_rate": 42.5
   },
   "strategies": [
    [
     "breakout",
-    41,
-    56,
-    38.32
+    43,
+    58,
+    53.75
    ],
    [
     "pullback",

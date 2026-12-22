@@ -7,13 +7,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 35.467725,
-    "last": 35.45,
-    "peak": 35.467725,
+    "last": 37.88,
+    "peak": 37.98,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797913100,
-    "checked": 1797912900000,
+    "checked": 1797939900000,
     "misses": 0
    }
   ]
@@ -26,13 +26,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 35.467725,
-    "last": 35.45,
-    "peak": 35.467725,
+    "last": 37.88,
+    "peak": 37.98,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797913100,
-    "checked": 1797912900000,
+    "checked": 1797939900000,
     "misses": 0
    }
   ]
@@ -2471,52 +2471,33 @@
   [
    1797913100,
    953.49
+  ],
+  [
+   1797940727,
+   965.48
   ]
  ],
  "cooldown": {},
- "runs": 104,
+ "runs": 105,
  "summary": {
-  "updated": 1797913100,
+  "updated": 1797940727,
   "api_ok": true,
-  "coins": 84,
+  "coins": 75,
   "studied": 60,
-  "signals": [
-   [
-    "SOXSBUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "FFUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "SNXXBUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "NVDABUSDT",
-    -1,
-    "breakdown"
-   ]
-  ],
-  "mood": 1,
-  "paused": [
-   "breakdown"
-  ],
+  "signals": [],
+  "mood": -1,
+  "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 484.65,
+   "equity": 488.07,
    "cash": 434.67,
    "trades": 58,
    "win_rate": 39.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 468.84,
+   "equity": 477.41,
    "cash": 443.91,
    "trades": 86,
    "win_rate": 41.9

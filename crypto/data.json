@@ -2477,26 +2477,24 @@
   [
    1797966113,
    969.12
+  ],
+  [
+   1797983202,
+   969.12
   ]
  ],
  "cooldown": {
   "spot:SOXSBUSDT": 1797966113,
   "fut:SOXSBUSDT": 1797966113
  },
- "runs": 106,
+ "runs": 107,
  "summary": {
-  "updated": 1797966113,
+  "updated": 1797983202,
   "api_ok": true,
-  "coins": 85,
+  "coins": 98,
   "studied": 60,
-  "signals": [
-   [
-    "OPUSDT",
-    1,
-    "pullback"
-   ]
-  ],
-  "mood": -1,
+  "signals": [],
+  "mood": 1,
   "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {

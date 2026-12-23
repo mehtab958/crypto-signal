@@ -225,7 +225,6 @@ void Panel(bool force)
          today += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_SWAP) + HistoryDealGetDouble(dl, DEAL_COMMISSION);
         }
    string dirs[6] = {"15m+1h trend", "1h trend", "last 1m candle", "buy only", "sell only", "alternate"};
-   string dirs[6] = {"15m+1h trend", "1h trend", "last 1m candle", "buy only", "sell only", "alternate"};
    string s = StringFormat("GoldStack v1.00 | %s | %d trades x %.2f lot = %.2f lots | close all at +$%.2f / -$%.2f of price | side: %s\n",
                            _Symbol, InpPositions, LotEach(), LotEach() * InpPositions, InpTPMove, InpSLMove, dirs[(int)InpDir]);
    s += StringFormat("Compounding: %s | start balance %.2f -> now %.2f (x%.2f)\n", InpCompound ? "ON" : "OFF", gB0, AccountInfoDouble(ACCOUNT_BALANCE), Mult());

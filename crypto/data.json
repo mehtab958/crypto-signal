@@ -1,11 +1,41 @@
 {
  "spot": {
-  "cash": 489.09541376532036,
-  "positions": []
+  "cash": 439.04541376532035,
+  "positions": [
+   {
+    "symbol": "ATOMUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.9604799999999999,
+    "last": 0.96,
+    "peak": 0.9604799999999999,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1797997257,
+    "checked": 1797996600000,
+    "misses": 0
+   }
+  ]
  },
  "fut": {
-  "cash": 480.026749614268,
-  "positions": []
+  "cash": 454.964249614268,
+  "positions": [
+   {
+    "symbol": "ATOMUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.9604799999999999,
+    "last": 0.96,
+    "peak": 0.9604799999999999,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1797997257,
+    "checked": 1797996600000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -2481,33 +2511,40 @@
   [
    1797983202,
    969.12
+  ],
+  [
+   1797997257,
+   968.92
   ]
  ],
- "cooldown": {
-  "spot:SOXSBUSDT": 1797966113,
-  "fut:SOXSBUSDT": 1797966113
- },
- "runs": 107,
+ "cooldown": {},
+ "runs": 108,
  "summary": {
-  "updated": 1797983202,
+  "updated": 1797997257,
   "api_ok": true,
-  "coins": 98,
+  "coins": 99,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "ATOMUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": 1,
   "paused": [],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 489.1,
-   "cash": 489.1,
+   "equity": 489.02,
+   "cash": 439.05,
    "trades": 59,
    "win_rate": 40.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 480.03,
-   "cash": 480.03,
+   "equity": 479.9,
+   "cash": 454.96,
    "trades": 87,
    "win_rate": 42.5
   },

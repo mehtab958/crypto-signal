@@ -19,4 +19,4 @@ jobs:
           run-id: 47331639327
       - run: pip install numpy
       - name: Backtest
-        run: cd backtest && python3 bt62.py
+        run: cd backtest && python3 bt64.py

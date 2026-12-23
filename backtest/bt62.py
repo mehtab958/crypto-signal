@@ -50,7 +50,7 @@ def run(d, tp, sl, risk, start=200.0, spread=0.25, maxlot=100.0, ratio=0.0):
 def show(lbl, r, start=200.0):
     bal, bust, w, l, mdd, pl = r; tot = w + l
     print("  %-44s %s | trades %5d  win %4.1f%% | worst drop %3.0f%% | biggest lot %.2f" % (lbl, ("BUST %s" % U(bust).strftime("%d %b")) if bust else "$%.0f -> $%.0f" % (start, bal), tot, 100.0 * w / max(1, tot), 100 * mdd, pl)); sys.stdout.flush()
-print("\n== C. 20 trades x 0.01 lot (0.20 total), close all at +$5 / -$20 (price move +0.25 / -0.75 after the $0.25 spread), start $1000, no compounding ==")
+print("\n== C. 20 trades x 0.01 lot (0.20 total), close all at +$5 / -$20 (net price move +0.25 / -1.00 after the $0.25 spread), start $1000, no compounding ==")
 def runfix(d, tp, sl, lot, start=1000.0, spread=0.25):
     bal = start; w = l = 0; i = 0; mdd = 0; pk = start; bust = None
     while i < n - 1:
@@ -68,5 +68,5 @@ def runfix(d, tp, sl, lot, start=1000.0, spread=0.25):
         if bal <= 0: bust = T[min(j, n - 1)]; break
         i = j
     return bal, bust, w, l, mdd, lot
-for nm in DIRS: show("%s, 0.20 lot, +$5 / -$20" % nm, runfix(DIRS[nm], 0.25, 0.75, 0.20), 1000.0)
-for nm in ("15m trend", "follow last 1m"): show("%s, 0.20 lot, +$10 / -$20" % nm, runfix(DIRS[nm], 0.50, 0.75, 0.20), 1000.0)
+for nm in DIRS: show("%s, 0.20 lot, +$5 / -$20" % nm, runfix(DIRS[nm], 0.25, 1.00, 0.20), 1000.0)
+for nm in ("15m trend", "follow last 1m"): show("%s, 0.20 lot, +$10 / -$20" % nm, runfix(DIRS[nm], 0.50, 1.00, 0.20), 1000.0)

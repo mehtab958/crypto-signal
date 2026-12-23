@@ -50,11 +50,23 @@ def run(d, tp, sl, risk, start=200.0, spread=0.25, maxlot=100.0, ratio=0.0):
 def show(lbl, r, start=200.0):
     bal, bust, w, l, mdd, pl = r; tot = w + l
     print("  %-44s %s | trades %5d  win %4.1f%% | worst drop %3.0f%% | biggest lot %.2f" % (lbl, ("BUST %s" % U(bust).strftime("%d %b")) if bust else "$%.0f -> $%.0f" % (start, bal), tot, 100.0 * w / max(1, tot), 100 * mdd, pl)); sys.stdout.flush()
-print("\n== A. Like the video: NO stop, lot = 1/1300 of balance (e.g. 7.7 lots on $10,000), take profit $1 / $2 / $3 ==")
-for nm in ("15m trend", "follow last 1m", "coin flip"):
-    for tp in (1.0, 2.0, 3.0): show("%s, TP $%.0f, no stop" % (nm, tp), run(DIRS[nm], tp, 0.0, 0.0, ratio=1 / 1300.0))
-print("\n== B. With a stop: risk % of balance on each stop, compounding ==")
-for nm in DIRS:
-    for tp, sl in ((1.0, 3.0), (2.0, 4.0), (3.0, 3.0), (1.0, 10.0)):
-        for rk in (0.02, 0.10):
-            show("%s TP%.0f SL%.0f risk %d%%" % (nm, tp, sl, rk * 100), run(DIRS[nm], tp, sl, rk))
+print("\n== C. 20 trades x 0.01 lot (0.20 total), close all at +$5 / -$20 (price move +0.25 / -0.75 after the $0.25 spread), start $1000, no compounding ==")
+def runfix(d, tp, sl, lot, start=1000.0, spread=0.25):
+    bal = start; w = l = 0; i = 0; mdd = 0; pk = start; bust = None
+    while i < n - 1:
+        s = d[i]; e = O[i + 1]; j = i + 1; res = None
+        while j < n and j - i < 3000:
+            path = (L[j], H[j]) if C[j] >= O[j] else (H[j], L[j])
+            for px in ((O[j],) if j == i + 1 else ()) + path + (C[j],):
+                mv = (px - e) * s - spread
+                if mv <= -sl: res = -sl; break
+                if mv >= tp: res = tp; break
+            if res is not None: break
+            j += 1
+        if res is None: res = (C[min(j, n - 1)] - e) * s - spread
+        bal += res * lot * 100.0; w += res > 0; l += res <= 0; pk = max(pk, bal); mdd = max(mdd, 1 - bal / pk)
+        if bal <= 0: bust = T[min(j, n - 1)]; break
+        i = j
+    return bal, bust, w, l, mdd, lot
+for nm in DIRS: show("%s, 0.20 lot, +$5 / -$20" % nm, runfix(DIRS[nm], 0.25, 0.75, 0.20), 1000.0)
+for nm in ("15m trend", "follow last 1m"): show("%s, 0.20 lot, +$10 / -$20" % nm, runfix(DIRS[nm], 0.50, 0.75, 0.20), 1000.0)

@@ -1,19 +1,19 @@
 {
  "spot": {
-  "cash": 287.2711637653203,
+  "cash": 237.22116376532028,
   "positions": [
    {
     "symbol": "ATOMUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.9604799999999999,
-    "last": 0.965,
+    "last": 0.955,
     "peak": 0.985,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797997257,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
     "misses": 0
    },
    {
@@ -21,13 +21,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 47223.610005,
-    "last": 47067.21,
+    "last": 47256.81,
     "peak": 47413.72,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798023469,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
     "misses": 0
    },
    {
@@ -35,13 +35,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 68.01399,
-    "last": 67.98,
-    "peak": 68.01399,
+    "last": 68.27,
+    "peak": 69.58,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798048092,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
     "misses": 0
    },
    {
@@ -49,32 +49,46 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 4.376187,
-    "last": 4.374,
-    "peak": 4.376187,
+    "last": 4.388,
+    "peak": 4.441,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798048092,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
+    "misses": 0
+   },
+   {
+    "symbol": "ETHUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 1533.296265,
+    "last": 1532.53,
+    "peak": 1533.296265,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798064269,
+    "checked": 1798064100000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 401.30407803339176,
+  "cash": 376.24157803339176,
   "positions": [
    {
     "symbol": "BTCUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 47223.610005,
-    "last": 47067.21,
+    "last": 47256.81,
     "peak": 47413.72,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798023469,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
     "misses": 0
    },
    {
@@ -82,13 +96,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 68.01399,
-    "last": 67.98,
-    "peak": 68.01399,
+    "last": 68.27,
+    "peak": 69.58,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798048092,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
     "misses": 0
    },
    {
@@ -96,13 +110,27 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 4.376187,
-    "last": 4.374,
-    "peak": 4.376187,
+    "last": 4.388,
+    "peak": 4.441,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798048092,
-    "checked": 1798047900000,
+    "checked": 1798064100000,
+    "misses": 0
+   },
+   {
+    "symbol": "ETHUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 1533.296265,
+    "last": 1532.53,
+    "peak": 1533.296265,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798064269,
+    "checked": 1798064100000,
     "misses": 0
    }
   ]
@@ -2635,6 +2663,10 @@
   [
    1798048092,
    963.06
+  ],
+  [
+   1798064269,
+   964.34
   ]
  ],
  "cooldown": {
@@ -2642,40 +2674,60 @@
   "fut:ATOMUSDT": 1798048092,
   "fut:MSTRBUSDT": 1798048092
  },
- "runs": 110,
+ "runs": 111,
  "summary": {
-  "updated": 1798048092,
+  "updated": 1798064269,
   "api_ok": true,
-  "coins": 92,
+  "coins": 88,
   "studied": 60,
   "signals": [
    [
-    "HYPEUSDT",
+    "BTCUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "SOLUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "ETHUSDT",
     1,
     "breakout"
    ],
    [
-    "XPLUSDT",
+    "LINKUSDT",
     1,
     "pullback"
    ],
    [
-    "UNIUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "RESOLVUSDT",
+    "RVNUSDT",
     1,
     "pullback"
    ],
    [
-    "KORUBUSDT",
+    "SUIUSDT",
     1,
     "pullback"
    ],
    [
-    "ASTERUSDT",
+    "DASHUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "FETUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "AEROUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "BCHUSDT",
     1,
     "pullback"
    ]
@@ -2687,15 +2739,15 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 487.29,
-   "cash": 287.27,
+   "equity": 487.27,
+   "cash": 237.22,
    "trades": 60,
    "win_rate": 40.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 475.77,
-   "cash": 401.3,
+   "equity": 477.07,
+   "cash": 376.24,
    "trades": 89,
    "win_rate": 42.7
   },

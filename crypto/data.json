@@ -1,19 +1,19 @@
 {
  "spot": {
-  "cash": 338.9454137653203,
+  "cash": 287.2711637653203,
   "positions": [
    {
     "symbol": "ATOMUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.9604799999999999,
-    "last": 0.959,
+    "last": 0.965,
     "peak": 0.985,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797997257,
-    "checked": 1798022700000,
+    "checked": 1798047900000,
     "misses": 0
    },
    {
@@ -21,79 +21,135 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 47223.610005,
-    "last": 47200.01,
-    "peak": 47223.610005,
+    "last": 47067.21,
+    "peak": 47413.72,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798023469,
-    "checked": 1798022700000,
+    "checked": 1798047900000,
     "misses": 0
    },
    {
-    "symbol": "MSTRBUSDT",
+    "symbol": "HYPEUSDT",
     "dir": 1,
-    "strategy": "pullback",
-    "entry": 62.091029999999996,
-    "last": 62.06,
-    "peak": 62.091029999999996,
+    "strategy": "breakout",
+    "entry": 68.01399,
+    "last": 67.98,
+    "peak": 68.01399,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1798023469,
-    "checked": 1798022700000,
+    "time": 1798048092,
+    "checked": 1798047900000,
+    "misses": 0
+   },
+   {
+    "symbol": "UNIUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 4.376187,
+    "last": 4.374,
+    "peak": 4.376187,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798048092,
+    "checked": 1798047900000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 404.839249614268,
+  "cash": 401.30407803339176,
   "positions": [
-   {
-    "symbol": "ATOMUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.9604799999999999,
-    "last": 0.959,
-    "peak": 0.985,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1797997257,
-    "checked": 1798022700000,
-    "misses": 0
-   },
    {
     "symbol": "BTCUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 47223.610005,
-    "last": 47200.01,
-    "peak": 47223.610005,
+    "last": 47067.21,
+    "peak": 47413.72,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798023469,
-    "checked": 1798022700000,
+    "checked": 1798047900000,
     "misses": 0
    },
    {
-    "symbol": "MSTRBUSDT",
+    "symbol": "HYPEUSDT",
     "dir": 1,
-    "strategy": "pullback",
-    "entry": 62.091029999999996,
-    "last": 62.06,
-    "peak": 62.091029999999996,
+    "strategy": "breakout",
+    "entry": 68.01399,
+    "last": 67.98,
+    "peak": 68.01399,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1798023469,
-    "checked": 1798022700000,
+    "time": 1798048092,
+    "checked": 1798047900000,
+    "misses": 0
+   },
+   {
+    "symbol": "UNIUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 4.376187,
+    "last": 4.374,
+    "peak": 4.376187,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798048092,
+    "checked": 1798047900000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "MSTRBUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798023469,
+   "exit_time": 1798048092,
+   "entry": 62.091029999999996,
+   "exit": 60.19818495045,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "ATOMUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1797997257,
+   "exit_time": 1798048092,
+   "entry": 0.9604799999999999,
+   "exit": 0.9645175,
+   "stake": 25.0,
+   "pnl": 0.4,
+   "pnl_pct": 1.6,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "MSTRBUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798023469,
+   "exit_time": 1798048092,
+   "entry": 62.091029999999996,
+   "exit": 60.19818495045,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "SOXSBUSDT",
@@ -2575,48 +2631,73 @@
   [
    1798023469,
    968.34
+  ],
+  [
+   1798048092,
+   963.06
   ]
  ],
- "cooldown": {},
- "runs": 109,
+ "cooldown": {
+  "spot:MSTRBUSDT": 1798048092,
+  "fut:ATOMUSDT": 1798048092,
+  "fut:MSTRBUSDT": 1798048092
+ },
+ "runs": 110,
  "summary": {
-  "updated": 1798023469,
+  "updated": 1798048092,
   "api_ok": true,
-  "coins": 98,
+  "coins": 92,
   "studied": 60,
   "signals": [
    [
-    "BTCUSDT",
+    "HYPEUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "XPLUSDT",
     1,
     "pullback"
    ],
    [
-    "MSTRBUSDT",
+    "UNIUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "RESOLVUSDT",
     1,
     "pullback"
    ],
    [
-    "ATOMUSDT",
+    "KORUBUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "ASTERUSDT",
     1,
     "pullback"
    ]
   ],
   "mood": 1,
-  "paused": [],
+  "paused": [
+   "pullback"
+  ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 488.82,
-   "cash": 338.95,
-   "trades": 59,
-   "win_rate": 40.7
+   "equity": 487.29,
+   "cash": 287.27,
+   "trades": 60,
+   "win_rate": 40.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 479.52,
-   "cash": 404.84,
-   "trades": 87,
-   "win_rate": 42.5
+   "equity": 475.77,
+   "cash": 401.3,
+   "trades": 89,
+   "win_rate": 42.7
   },
   "strategies": [
    [
@@ -2627,9 +2708,9 @@
    ],
    [
     "pullback",
-    56,
-    38,
-    -35.03
+    59,
+    37,
+    -40.19
    ],
    [
     "oversold bounce",

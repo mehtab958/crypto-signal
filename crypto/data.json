@@ -1,38 +1,94 @@
 {
  "spot": {
-  "cash": 439.04541376532035,
+  "cash": 338.9454137653203,
   "positions": [
    {
     "symbol": "ATOMUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.9604799999999999,
-    "last": 0.96,
-    "peak": 0.9604799999999999,
+    "last": 0.959,
+    "peak": 0.985,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1797997257,
-    "checked": 1797996600000,
+    "checked": 1798022700000,
+    "misses": 0
+   },
+   {
+    "symbol": "BTCUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 47223.610005,
+    "last": 47200.01,
+    "peak": 47223.610005,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798023469,
+    "checked": 1798022700000,
+    "misses": 0
+   },
+   {
+    "symbol": "MSTRBUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 62.091029999999996,
+    "last": 62.06,
+    "peak": 62.091029999999996,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798023469,
+    "checked": 1798022700000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 454.964249614268,
+  "cash": 404.839249614268,
   "positions": [
    {
     "symbol": "ATOMUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.9604799999999999,
-    "last": 0.96,
-    "peak": 0.9604799999999999,
+    "last": 0.959,
+    "peak": 0.985,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1797997257,
-    "checked": 1797996600000,
+    "checked": 1798022700000,
+    "misses": 0
+   },
+   {
+    "symbol": "BTCUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 47223.610005,
+    "last": 47200.01,
+    "peak": 47223.610005,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798023469,
+    "checked": 1798022700000,
+    "misses": 0
+   },
+   {
+    "symbol": "MSTRBUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 62.091029999999996,
+    "last": 62.06,
+    "peak": 62.091029999999996,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798023469,
+    "checked": 1798022700000,
     "misses": 0
    }
   ]
@@ -2515,16 +2571,30 @@
   [
    1797997257,
    968.92
+  ],
+  [
+   1798023469,
+   968.34
   ]
  ],
  "cooldown": {},
- "runs": 108,
+ "runs": 109,
  "summary": {
-  "updated": 1797997257,
+  "updated": 1798023469,
   "api_ok": true,
-  "coins": 99,
+  "coins": 98,
   "studied": 60,
   "signals": [
+   [
+    "BTCUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "MSTRBUSDT",
+    1,
+    "pullback"
+   ],
    [
     "ATOMUSDT",
     1,
@@ -2536,15 +2606,15 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 489.02,
-   "cash": 439.05,
+   "equity": 488.82,
+   "cash": 338.95,
    "trades": 59,
    "win_rate": 40.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 479.9,
-   "cash": 454.96,
+   "equity": 479.52,
+   "cash": 404.84,
    "trades": 87,
    "win_rate": 42.5
   },

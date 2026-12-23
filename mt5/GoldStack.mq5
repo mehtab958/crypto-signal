@@ -2,7 +2,7 @@
 //|  GoldStack.mq5 - stack of equal gold trades, closed together     |
 //+------------------------------------------------------------------+
 #property copyright "GoldStack"
-#property version   "1.00"
+#property version   "1.01"
 #property description "Gold: opens a stack of equal trades at once (like the TikTok video), closes ALL together at a small take profit or a stop, then repeats."
 #property description "Lot grows with the balance (compounding). Tested on 6 months of real gold: every setting lost - DEMO ONLY."
 #include <Trade\Trade.mqh>
@@ -18,11 +18,13 @@ enum ENUM_BC_DIR
   };
 
 input group "=== Stack ==="
-input int    InpPositions  = 5;         // Trades opened at once (equal lots, same direction)
-input double InpLotPer1000 = 0.50;      // TOTAL lots per $1,000 of balance (compounding). Min = positions x 0.01
+input int    InpPositions  = 20;        // Trades opened at once (equal lots, same direction)
+input double InpLotPer1000 = 0.20;      // TOTAL lots per $1,000 of balance (compounding). Min = positions x 0.01
 input double InpMaxLot     = 50.0;      // Never more than this many lots in total
-input double InpTPMove     = 1.0;       // Close all when gold moved this far in your favour ($ of price)
-input double InpSLMove     = 5.0;       // Close all when gold moved this far against you ($ of price, 0 = none: NOT advised)
+input double InpBasketTP   = 5.0;       // Close ALL when the whole stack is up this many $ (at 0.01 lot each; grows with the lot)
+input double InpBasketSL   = 20.0;      // Close ALL when the whole stack is down this many $ (0 = none)
+input double InpTPMove     = 0;         // (optional) instead of $: close at this price move in profit, 0 = use the $ above
+input double InpSLMove     = 0;         // (optional) instead of $: close at this price move against, 0 = use the $ above
 input ENUM_BC_DIR InpDir   = BC_TREND;  // How to choose BUY or SELL
 input int    InpEMA        = 50;        // EMA period for the trend modes
 input int    InpPauseSec   = 5;         // Wait this long after a stack closes
@@ -93,6 +95,9 @@ double LotEach()
    if(step > 0) lot = MathFloor(lot / step + 1e-9) * step;
    return(NormalizeDouble(MathMax(mn, MathMin(mx, lot)), 3));
   }
+double Scale() { return(LotEach() / 0.01); }       // $ targets are for 0.01 lot per trade; they follow the real lot
+double TPdollars(double tot, double pp) { return(InpTPMove > 0 ? InpTPMove * tot * pp : InpBasketTP * Scale()); }
+double SLdollars(double tot, double pp) { return(InpSLMove > 0 ? InpSLMove * tot * pp : InpBasketSL * Scale()); }
 double PerPrice() // $ per 1.00 of price per 1 lot
   {
    double tv = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_VALUE_LOSS), ts = SymbolInfoDouble(_Symbol, SYMBOL_TRADE_TICK_SIZE);
@@ -162,9 +167,11 @@ bool OpenStack(int dir)
    if(OrderCalcMargin(dir > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL, _Symbol, lot * k, price, margin) && margin > AccountInfoDouble(ACCOUNT_MARGIN_FREE) * 0.8)
      { gWhy = "not enough free margin for the stack"; return(false); }
    double stop = 0;
-   if(InpHardStop && InpSLMove > 0)
+   double pp0 = PerPrice(), sl0 = SLdollars(lot * k, pp0);
+   if(InpHardStop && sl0 > 0 && pp0 > 0)
      {
-      stop = NormalizeDouble(dir > 0 ? price - InpSLMove : price + InpSLMove, _Digits);
+      double mv = sl0 / (lot * k * pp0);
+      stop = NormalizeDouble(dir > 0 ? price - mv : price + mv, _Digits);
       if(stop <= 0) stop = 0;
      }
    int ok = 0;
@@ -190,11 +197,11 @@ void Work()
      { ulong t = PositionGetTicket(i); if(t > 0 && PositionGetString(POSITION_SYMBOL) == _Symbol && PositionGetInteger(POSITION_MAGIC) == InpMagic) tot += PositionGetDouble(POSITION_VOLUME); }
    if(n > 0 && pp > 0 && tot > 0)
      {
-      double tp = InpTPMove * tot * pp, sl = InpSLMove * tot * pp;
+      double tp = TPdollars(tot, pp), sl = SLdollars(tot, pp);
       if(pl >= tp)                 { CloseAll(StringFormat("profit %+.2f", pl)); gW++; gNet += pl; gDir = 0; gLastClose = TimeCurrent(); Panel(true); return; }
-      if(InpSLMove > 0 && pl <= -sl) { CloseAll(StringFormat("loss %+.2f", pl)); gL++; gNet += pl; gDir = 0; gLastClose = TimeCurrent(); Panel(true); return; }
+      if(sl > 0 && pl <= -sl) { CloseAll(StringFormat("loss %+.2f", pl)); gL++; gNet += pl; gDir = 0; gLastClose = TimeCurrent(); Panel(true); return; }
       gDir = dir;
-      gWhy = StringFormat("stack: %d trades, %.2f lots, %+.2f (closes at %+.2f or %+.2f)", n, tot, pl, tp, InpSLMove > 0 ? -sl : 0.0);
+      gWhy = StringFormat("stack: %d trades, %.2f lots, %+.2f (closes at %+.2f or %+.2f)", n, tot, pl, tp, sl > 0 ? -sl : 0.0);
      }
    if(!(TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) && MQLInfoInteger(MQL_TRADE_ALLOWED))) { gWhy = "Algo Trading is OFF - press the Algo Trading button"; Panel(false); return; }
    if(n > 0) { Panel(false); return; }
@@ -225,8 +232,8 @@ void Panel(bool force)
          today += HistoryDealGetDouble(dl, DEAL_PROFIT) + HistoryDealGetDouble(dl, DEAL_SWAP) + HistoryDealGetDouble(dl, DEAL_COMMISSION);
         }
    string dirs[6] = {"15m+1h trend", "1h trend", "last 1m candle", "buy only", "sell only", "alternate"};
-   string s = StringFormat("GoldStack v1.00 | %s | %d trades x %.2f lot = %.2f lots | close all at +$%.2f / -$%.2f of price | side: %s\n",
-                           _Symbol, InpPositions, LotEach(), LotEach() * InpPositions, InpTPMove, InpSLMove, dirs[(int)InpDir]);
+   string s = StringFormat("GoldStack v1.01 | %s | %d trades x %.2f lot = %.2f lots | close all at +$%.2f / -$%.2f | side: %s\n",
+                           _Symbol, InpPositions, LotEach(), LotEach() * InpPositions, InpBasketTP * Scale(), InpBasketSL * Scale(), dirs[(int)InpDir]);
    s += StringFormat("Compounding: %s | start balance %.2f -> now %.2f (x%.2f)\n", InpCompound ? "ON" : "OFF", gB0, AccountInfoDouble(ACCOUNT_BALANCE), Mult());
    s += "Status: " + gWhy + "\n";
    if(gErr != "") s += "Last error: " + gErr + "\n";

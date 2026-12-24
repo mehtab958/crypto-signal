@@ -1,47 +1,19 @@
 {
  "spot": {
-  "cash": 287.0691574767979,
+  "cash": 390.4230569018168,
   "positions": [
-   {
-    "symbol": "BTCUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 47223.610005,
-    "last": 48176.31,
-    "peak": 48282.4,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798023469,
-    "checked": 1798103700000,
-    "misses": 0
-   },
    {
     "symbol": "HYPEUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 68.01399,
     "last": 69.59,
-    "peak": 69.95,
+    "peak": 69.96,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798048092,
-    "checked": 1798103700000,
-    "misses": 0
-   },
-   {
-    "symbol": "UNIUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 4.376187,
-    "last": 4.515,
-    "peak": 4.557,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798048092,
-    "checked": 1798103700000,
+    "checked": 1798130700000,
     "misses": 0
    },
    {
@@ -49,37 +21,64 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 1533.296265,
-    "last": 1571.95,
-    "peak": 1574.44,
+    "last": 1582.27,
+    "peak": 1603.64,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798064269,
-    "checked": 1798103700000,
+    "checked": 1798130700000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 453.6633447891584,
-  "positions": [
-   {
-    "symbol": "ETHUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 1533.296265,
-    "last": 1571.95,
-    "peak": 1574.44,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798064269,
-    "checked": 1798103700000,
-    "misses": 0
-   }
-  ]
+  "cash": 482.52886909697213,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ETHUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798064269,
+   "exit_time": 1798130744,
+   "entry": 1533.296265,
+   "exit": 1581.478865,
+   "stake": 25.0,
+   "pnl": 3.8,
+   "pnl_pct": 15.2,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "UNIUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798048092,
+   "exit_time": 1798130744,
+   "entry": 4.376187,
+   "exit": 4.440853462500001,
+   "stake": 50.0,
+   "pnl": 0.64,
+   "pnl_pct": 1.3,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "BTCUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798023469,
+   "exit_time": 1798130744,
+   "entry": 47223.610005,
+   "exit": 49787.903595,
+   "stake": 50.0,
+   "pnl": 2.62,
+   "pnl_pct": 5.2,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "MEMEUSDT",
@@ -2689,21 +2688,40 @@
   [
    1798104529,
    973.9
+  ],
+  [
+   1798130744,
+   975.71
   ]
  ],
  "cooldown": {
-  "spot:ATOMUSDT": 1798104529,
-  "fut:HYPEUSDT": 1798104529,
-  "fut:UNIUSDT": 1798104529,
-  "fut:MEMEUSDT": 1798104529
+  "spot:BTCUSDT": 1798130744,
+  "spot:UNIUSDT": 1798130744,
+  "fut:ETHUSDT": 1798130744
  },
- "runs": 113,
+ "runs": 114,
  "summary": {
-  "updated": 1798104529,
+  "updated": 1798130744,
   "api_ok": true,
-  "coins": 77,
+  "coins": 91,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "HYPEUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "WLDUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "NOTUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": 1,
   "paused": [
    "pullback"
@@ -2711,30 +2729,30 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 492.08,
-   "cash": 287.07,
-   "trades": 61,
-   "win_rate": 39.3
+   "equity": 493.18,
+   "cash": 390.42,
+   "trades": 63,
+   "win_rate": 41.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 481.81,
-   "cash": 453.66,
-   "trades": 93,
-   "win_rate": 43.0
+   "equity": 482.53,
+   "cash": 482.53,
+   "trades": 94,
+   "win_rate": 43.6
   },
   "strategies": [
    [
     "breakout",
-    46,
-    59,
-    56.3
+    48,
+    60,
+    60.74
    ],
    [
     "pullback",
-    61,
-    36,
-    -40.7
+    62,
+    37,
+    -38.08
    ],
    [
     "oversold bounce",

@@ -1,43 +1,71 @@
 {
  "spot": {
-  "cash": 442.1393225956012,
+  "cash": 443.749627288791,
   "positions": [
    {
-    "symbol": "PROMUSDT",
+    "symbol": "ETHUSDT",
     "dir": 1,
     "strategy": "breakout",
-    "entry": 4.1130555,
-    "last": 4.256,
-    "peak": 4.27,
+    "entry": 1589.0841449999998,
+    "last": 1588.29,
+    "peak": 1589.0841449999998,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1798148303,
-    "checked": 1798163100000,
+    "time": 1798188494,
+    "checked": 1798188300000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 457.46636909697213,
+  "cash": 461.6171308299466,
   "positions": [
    {
-    "symbol": "PROMUSDT",
+    "symbol": "ETHUSDT",
     "dir": 1,
     "strategy": "breakout",
-    "entry": 4.1130555,
-    "last": 4.256,
-    "peak": 4.27,
+    "entry": 1589.0841449999998,
+    "last": 1588.29,
+    "peak": 1589.0841449999998,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1798148303,
-    "checked": 1798163100000,
+    "time": 1798188494,
+    "checked": 1798188300000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "PROMUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798148303,
+   "exit_time": 1798188494,
+   "entry": 4.1130555,
+   "exit": 4.2537470625000005,
+   "stake": 25.0,
+   "pnl": 4.15,
+   "pnl_pct": 16.6,
+   "why": "trailing stop"
+  },
+  {
+   "account": "spot",
+   "symbol": "PROMUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798148303,
+   "exit_time": 1798188494,
+   "entry": 4.1130555,
+   "exit": 4.2537470625000005,
+   "stake": 50.0,
+   "pnl": 1.61,
+   "pnl_pct": 3.2,
+   "why": "trailing stop"
+  },
   {
    "account": "spot",
    "symbol": "ETHUSDT",
@@ -2729,38 +2757,27 @@
   [
    1798163617,
    980.69
+  ],
+  [
+   1798188494,
+   980.28
   ]
  ],
  "cooldown": {
-  "spot:HYPEUSDT": 1798148303,
-  "spot:ETHUSDT": 1798148303
+  "spot:PROMUSDT": 1798188494,
+  "fut:PROMUSDT": 1798188494
  },
- "runs": 116,
+ "runs": 117,
  "summary": {
-  "updated": 1798163617,
+  "updated": 1798188494,
   "api_ok": true,
-  "coins": 92,
+  "coins": 91,
   "studied": 60,
   "signals": [
    [
-    "LISTAUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "PROMUSDT",
+    "ETHUSDT",
     1,
     "breakout"
-   ],
-   [
-    "ALLOUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "VIRTUALUSDT",
-    1,
-    "pullback"
    ]
   ],
   "mood": 1,
@@ -2770,24 +2787,24 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 493.88,
-   "cash": 442.14,
-   "trades": 65,
-   "win_rate": 43.1
+   "equity": 493.72,
+   "cash": 443.75,
+   "trades": 66,
+   "win_rate": 43.9
   },
   "fut": {
    "start": 500.0,
-   "equity": 486.81,
-   "cash": 457.47,
-   "trades": 94,
-   "win_rate": 43.6
+   "equity": 486.55,
+   "cash": 461.62,
+   "trades": 95,
+   "win_rate": 44.2
   },
   "strategies": [
    [
     "breakout",
-    50,
-    62,
-    62.41
+    52,
+    63,
+    68.17
    ],
    [
     "pullback",

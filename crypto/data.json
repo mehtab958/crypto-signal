@@ -1,19 +1,19 @@
 {
  "spot": {
-  "cash": 243.54962728879093,
+  "cash": 241.9253772887909,
   "positions": [
    {
     "symbol": "ETHUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 1589.0841449999998,
-    "last": 1592.55,
+    "last": 1560.94,
     "peak": 1625.73,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798188494,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
     "misses": 0
    },
    {
@@ -21,27 +21,13 @@
     "dir": 1,
     "strategy": "oversold bounce",
     "entry": 41.640809999999995,
-    "last": 42.37,
+    "last": 41.59,
     "peak": 42.48,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798234130,
-    "checked": 1798248600000,
-    "misses": 0
-   },
-   {
-    "symbol": "RAYUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 1.39559745,
-    "last": 1.3949,
-    "peak": 1.39559745,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
     "misses": 0
    },
    {
@@ -49,13 +35,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.08426211,
-    "last": 0.08422,
-    "peak": 0.08426211,
+    "last": 0.08288,
+    "peak": 0.08499,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
     "misses": 0
    },
    {
@@ -63,46 +49,46 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 2.2851419999999996,
-    "last": 2.284,
-    "peak": 2.2851419999999996,
+    "last": 2.229,
+    "peak": 2.288,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
+    "misses": 0
+   },
+   {
+    "symbol": "TOWNSUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.0006723359999999999,
+    "last": 0.000672,
+    "peak": 0.0006723359999999999,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798271196,
+    "checked": 1798271100000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 360.91277523751506,
+  "cash": 356.97715023751505,
   "positions": [
    {
     "symbol": "LTCUSDT",
     "dir": 1,
     "strategy": "oversold bounce",
     "entry": 41.640809999999995,
-    "last": 42.37,
+    "last": 41.59,
     "peak": 42.48,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798234130,
-    "checked": 1798248600000,
-    "misses": 0
-   },
-   {
-    "symbol": "RAYUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 1.39559745,
-    "last": 1.3949,
-    "peak": 1.39559745,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
     "misses": 0
    },
    {
@@ -110,13 +96,13 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.08426211,
-    "last": 0.08422,
-    "peak": 0.08426211,
+    "last": 0.08288,
+    "peak": 0.08499,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
     "misses": 0
    },
    {
@@ -124,13 +110,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 2.2851419999999996,
-    "last": 2.284,
-    "peak": 2.2851419999999996,
+    "last": 2.229,
+    "peak": 2.288,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
     "misses": 0
    },
    {
@@ -138,18 +124,60 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 468.53415,
-    "last": 468.3,
-    "peak": 468.53415,
+    "last": 464.1,
+    "peak": 468.6,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798248791,
-    "checked": 1798248600000,
+    "checked": 1798271100000,
+    "misses": 0
+   },
+   {
+    "symbol": "TOWNSUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.0006723359999999999,
+    "last": 0.000672,
+    "peak": 0.0006723359999999999,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798271196,
+    "checked": 1798271100000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "RAYUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798248791,
+   "exit_time": 1798271196,
+   "entry": 1.39559745,
+   "exit": 1.3530526617367498,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "RAYUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798248791,
+   "exit_time": 1798271196,
+   "entry": 1.39559745,
+   "exit": 1.3530526617367498,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "ETHUSDT",
@@ -2899,37 +2927,52 @@
   [
    1798248791,
    982.31
+  ],
+  [
+   1798271196,
+   964.36
   ]
  ],
  "cooldown": {
-  "fut:ETHUSDT": 1798234130
+  "spot:RAYUSDT": 1798271196,
+  "fut:RAYUSDT": 1798271196
  },
- "runs": 120,
+ "runs": 121,
  "summary": {
-  "updated": 1798248791,
+  "updated": 1798271196,
   "api_ok": true,
-  "coins": 63,
+  "coins": 67,
   "studied": 60,
   "signals": [
    [
-    "RAYUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "REDUSDT",
+    "TOWNSUSDT",
     1,
     "pullback"
    ],
    [
-    "NEARUSDT",
-    1,
-    "breakout"
+    "EDENUSDT",
+    -1,
+    "breakdown"
    ],
    [
-    "BNBUSDT",
-    1,
-    "pullback"
+    "DOTUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "FILUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "JTOUSDT",
+    -1,
+    "breakdown"
+   ],
+   [
+    "PUMPUSDT",
+    -1,
+    "breakdown"
    ]
   ],
   "mood": 1,
@@ -2937,24 +2980,24 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 494.46,
-   "cash": 243.55,
-   "trades": 66,
-   "win_rate": 43.9
+   "equity": 488.91,
+   "cash": 241.93,
+   "trades": 67,
+   "win_rate": 43.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 487.85,
-   "cash": 360.91,
-   "trades": 96,
-   "win_rate": 43.8
+   "equity": 475.46,
+   "cash": 356.98,
+   "trades": 97,
+   "win_rate": 43.3
   },
   "strategies": [
    [
     "breakout",
-    53,
-    62,
-    67.72
+    55,
+    60,
+    62.16
    ],
    [
     "pullback",

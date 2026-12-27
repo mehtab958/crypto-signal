@@ -1,43 +1,99 @@
 {
  "spot": {
-  "cash": 437.64222259618805,
+  "cash": 387.3778513331732,
   "positions": [
    {
-    "symbol": "HYPEUSDT",
+    "symbol": "ICPUSDT",
     "dir": 1,
-    "strategy": "breakout",
-    "entry": 69.844905,
-    "last": 69.31,
-    "peak": 70.47,
+    "strategy": "pullback",
+    "entry": 1.4397195,
+    "last": 1.439,
+    "peak": 1.4397195,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1798295305,
-    "checked": 1798360200000,
+    "time": 1798385775,
+    "checked": 1798385400000,
+    "misses": 0
+   },
+   {
+    "symbol": "ENAUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.12936465,
+    "last": 0.1293,
+    "peak": 0.12936465,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798385775,
+    "checked": 1798385400000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 440.9040008520659,
+  "cash": 415.9181356120046,
   "positions": [
    {
-    "symbol": "PEPEUSDT",
-    "dir": -1,
-    "strategy": "breakdown",
-    "entry": 3.828085e-06,
-    "last": 3.81e-06,
-    "peak": 3.72e-06,
+    "symbol": "ICPUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 1.4397195,
+    "last": 1.439,
+    "peak": 1.4397195,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1798324975,
-    "checked": 1798360200000,
+    "time": 1798385775,
+    "checked": 1798385400000,
+    "misses": 0
+   },
+   {
+    "symbol": "ENAUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.12936465,
+    "last": 0.1293,
+    "peak": 0.12936465,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798385775,
+    "checked": 1798385400000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "PEPEUSDT",
+   "dir": -1,
+   "strategy": "breakdown",
+   "entry_time": 1798324975,
+   "exit_time": 1798385775,
+   "entry": 3.828085e-06,
+   "exit": 3.82191e-06,
+   "stake": 25.0,
+   "pnl": 0.08,
+   "pnl_pct": 0.3,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "HYPEUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798295305,
+   "exit_time": 1798385775,
+   "entry": 69.844905,
+   "exit": 69.68514,
+   "stake": 50.0,
+   "pnl": -0.21,
+   "pnl_pct": -0.4,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "SAHARAUSDT",
@@ -3021,77 +3077,40 @@
   [
    1798360225,
    953.75
+  ],
+  [
+   1798385775,
+   953.12
   ]
  ],
  "cooldown": {
-  "spot:SAHARAUSDT": 1798360225,
-  "fut:HYPEUSDT": 1798360225,
-  "fut:SAHARAUSDT": 1798360225
+  "spot:HYPEUSDT": 1798385775,
+  "fut:PEPEUSDT": 1798385775
  },
- "runs": 126,
+ "runs": 127,
  "summary": {
-  "updated": 1798360225,
+  "updated": 1798385775,
   "api_ok": true,
-  "coins": 62,
-  "studied": 60,
+  "coins": 57,
+  "studied": 57,
   "signals": [
    [
-    "IDUSDT",
+    "PUMPUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "ICPUSDT",
     1,
     "pullback"
    ],
    [
-    "BTCUSDT",
+    "HBARUSDT",
     1,
     "breakout"
    ],
    [
-    "UNIUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "AAVEUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "BCHUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "INJUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "XLMUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "LINKUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "AVAXUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ADAUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "NEARUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "AIGENSYNUSDT",
+    "ENAUSDT",
     1,
     "pullback"
    ]
@@ -3099,30 +3118,30 @@
   "mood": 1,
   "paused": [
    "breakout",
-   "pullback",
-   "oversold bounce"
+   "oversold bounce",
+   "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 487.26,
-   "cash": 437.64,
-   "trades": 73,
-   "win_rate": 42.5
+   "equity": 487.33,
+   "cash": 387.38,
+   "trades": 74,
+   "win_rate": 41.9
   },
   "fut": {
    "start": 500.0,
-   "equity": 466.49,
-   "cash": 440.9,
-   "trades": 104,
-   "win_rate": 41.3
+   "equity": 465.79,
+   "cash": 415.92,
+   "trades": 105,
+   "win_rate": 41.9
   },
   "strategies": [
    [
     "breakout",
-    61,
-    54,
-    49.38
+    62,
+    53,
+    49.17
    ],
    [
     "pullback",
@@ -3138,9 +3157,9 @@
    ],
    [
     "breakdown",
-    15,
-    47,
-    -6.73
+    16,
+    50,
+    -6.65
    ],
    [
     "overbought fade",

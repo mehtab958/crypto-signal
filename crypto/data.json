@@ -1,38 +1,52 @@
 {
  "spot": {
-  "cash": 439.26647259618807,
+  "cash": 389.21647259618805,
   "positions": [
    {
     "symbol": "HYPEUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 69.844905,
-    "last": 69.2,
+    "last": 69.21,
     "peak": 70.47,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798295305,
-    "checked": 1798324200000,
+    "checked": 1798335900000,
+    "misses": 0
+   },
+   {
+    "symbol": "SAHARAUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.00434217,
+    "last": 0.00434,
+    "peak": 0.00434217,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798336596,
+    "checked": 1798335900000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 420.9214557516484,
+  "cash": 395.8589557516484,
   "positions": [
    {
     "symbol": "HYPEUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 69.844905,
-    "last": 69.2,
+    "last": 69.21,
     "peak": 70.47,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798295305,
-    "checked": 1798324200000,
+    "checked": 1798335900000,
     "misses": 0
    },
    {
@@ -41,12 +55,26 @@
     "strategy": "breakdown",
     "entry": 3.828085e-06,
     "last": 3.83e-06,
-    "peak": 3.828085e-06,
+    "peak": 3.82e-06,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798324975,
-    "checked": 1798324200000,
+    "checked": 1798335900000,
+    "misses": 0
+   },
+   {
+    "symbol": "SAHARAUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.00434217,
+    "last": 0.00434,
+    "peak": 0.00434217,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798336596,
+    "checked": 1798335900000,
     "misses": 0
    }
   ]
@@ -2985,30 +3013,34 @@
   [
    1798324975,
    958.51
+  ],
+  [
+   1798336596,
+   958.33
   ]
  ],
  "cooldown": {
   "spot:LTCUSDT": 1798324975
  },
- "runs": 124,
+ "runs": 125,
  "summary": {
-  "updated": 1798324975,
+  "updated": 1798336596,
   "api_ok": true,
-  "coins": 60,
-  "studied": 60,
+  "coins": 59,
+  "studied": 59,
   "signals": [
    [
-    "CHIPUSDT",
+    "SAHARAUSDT",
     1,
     "breakout"
    ],
    [
-    "PEPEUSDT",
-    -1,
-    "breakdown"
+    "BNBUSDT",
+    1,
+    "pullback"
    ]
   ],
-  "mood": -1,
+  "mood": 1,
   "paused": [
    "pullback",
    "oversold bounce"
@@ -3016,15 +3048,15 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 488.8,
-   "cash": 439.27,
+   "equity": 488.74,
+   "cash": 389.22,
    "trades": 72,
    "win_rate": 43.1
   },
   "fut": {
    "start": 500.0,
-   "equity": 469.7,
-   "cash": 420.92,
+   "equity": 469.6,
+   "cash": 395.86,
    "trades": 102,
    "win_rate": 42.2
   },

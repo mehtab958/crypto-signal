@@ -1,127 +1,155 @@
 {
  "spot": {
-  "cash": 287.2778513331732,
+  "cash": 382.5051013331732,
   "positions": [
-   {
-    "symbol": "ICPUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 1.4397195,
-    "last": 1.432,
-    "peak": 1.451,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798385775,
-    "checked": 1798401600000,
-    "misses": 0
-   },
-   {
-    "symbol": "ENAUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.12936465,
-    "last": 0.1312,
-    "peak": 0.1334,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798385775,
-    "checked": 1798401600000,
-    "misses": 0
-   },
    {
     "symbol": "CFGUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.06113055,
-    "last": 0.0611,
-    "peak": 0.06113055,
+    "last": 0.0612,
+    "peak": 0.0621,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798402027,
-    "checked": 1798401600000,
+    "checked": 1798415100000,
     "misses": 0
    },
    {
-    "symbol": "MIRAUSDT",
+    "symbol": "ALGOUSDT",
     "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.026253119999999998,
-    "last": 0.02624,
-    "peak": 0.026253119999999998,
+    "strategy": "oversold bounce",
+    "entry": 0.10265129999999999,
+    "last": 0.1026,
+    "peak": 0.10265129999999999,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1798402027,
-    "checked": 1798401600000,
+    "time": 1798415854,
+    "checked": 1798415100000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 365.7931356120046,
+  "cash": 404.11126061200457,
   "positions": [
-   {
-    "symbol": "ICPUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 1.4397195,
-    "last": 1.432,
-    "peak": 1.451,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798385775,
-    "checked": 1798401600000,
-    "misses": 0
-   },
-   {
-    "symbol": "ENAUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.12936465,
-    "last": 0.1312,
-    "peak": 0.1334,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798385775,
-    "checked": 1798401600000,
-    "misses": 0
-   },
    {
     "symbol": "CFGUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.06113055,
-    "last": 0.0611,
-    "peak": 0.06113055,
+    "last": 0.0612,
+    "peak": 0.0621,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798402027,
-    "checked": 1798401600000,
+    "checked": 1798415100000,
     "misses": 0
    },
    {
-    "symbol": "MIRAUSDT",
+    "symbol": "ALGOUSDT",
     "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.026253119999999998,
-    "last": 0.02624,
-    "peak": 0.026253119999999998,
+    "strategy": "oversold bounce",
+    "entry": 0.10265129999999999,
+    "last": 0.1026,
+    "peak": 0.10265129999999999,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1798402027,
-    "checked": 1798401600000,
+    "time": 1798415854,
+    "checked": 1798415100000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "MIRAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798402027,
+   "exit_time": 1798415854,
+   "entry": 0.026253119999999998,
+   "exit": 0.0254527936368,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "ENAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798385775,
+   "exit_time": 1798415854,
+   "entry": 0.12936465,
+   "exit": 0.12542096864475,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "ICPUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798385775,
+   "exit_time": 1798415854,
+   "entry": 1.4397195,
+   "exit": 1.3958296510425001,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "MIRAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798402027,
+   "exit_time": 1798415854,
+   "entry": 0.026253119999999998,
+   "exit": 0.0254527936368,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ENAUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798385775,
+   "exit_time": 1798415854,
+   "entry": 0.12936465,
+   "exit": 0.12542096864475,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ICPUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798385775,
+   "exit_time": 1798415854,
+   "entry": 1.4397195,
+   "exit": 1.3958296510425001,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "PEPEUSDT",
@@ -3141,50 +3169,53 @@
   [
    1798402027,
    954.44
+  ],
+  [
+   1798415854,
+   936.73
   ]
  ],
  "cooldown": {
-  "spot:HYPEUSDT": 1798385775,
-  "fut:PEPEUSDT": 1798385775
+  "spot:ICPUSDT": 1798415854,
+  "spot:ENAUSDT": 1798415854,
+  "spot:MIRAUSDT": 1798415854,
+  "fut:ICPUSDT": 1798415854,
+  "fut:ENAUSDT": 1798415854,
+  "fut:MIRAUSDT": 1798415854
  },
- "runs": 128,
+ "runs": 129,
  "summary": {
-  "updated": 1798402027,
+  "updated": 1798415854,
   "api_ok": true,
-  "coins": 55,
-  "studied": 55,
+  "coins": 64,
+  "studied": 60,
   "signals": [
    [
-    "CFGUSDT",
+    "ALGOUSDT",
     1,
-    "pullback"
-   ],
-   [
-    "MIRAUSDT",
-    1,
-    "pullback"
+    "oversold bounce"
    ]
   ],
-  "mood": 1,
+  "mood": -1,
   "paused": [
    "breakout",
-   "oversold bounce",
+   "pullback",
    "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 487.67,
-   "cash": 287.28,
-   "trades": 74,
-   "win_rate": 41.9
+   "equity": 482.54,
+   "cash": 382.51,
+   "trades": 77,
+   "win_rate": 40.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 466.77,
-   "cash": 365.79,
-   "trades": 105,
-   "win_rate": 41.9
+   "equity": 454.19,
+   "cash": 404.11,
+   "trades": 108,
+   "win_rate": 40.7
   },
   "strategies": [
    [
@@ -3195,9 +3226,9 @@
    ],
    [
     "pullback",
-    67,
-    36,
-    -47.64
+    73,
+    33,
+    -64.32
    ],
    [
     "oversold bounce",

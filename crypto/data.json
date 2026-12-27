@@ -1,19 +1,19 @@
 {
  "spot": {
-  "cash": 387.3778513331732,
+  "cash": 287.2778513331732,
   "positions": [
    {
     "symbol": "ICPUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 1.4397195,
-    "last": 1.439,
-    "peak": 1.4397195,
+    "last": 1.432,
+    "peak": 1.451,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798385775,
-    "checked": 1798385400000,
+    "checked": 1798401600000,
     "misses": 0
    },
    {
@@ -21,32 +21,60 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.12936465,
-    "last": 0.1293,
-    "peak": 0.12936465,
+    "last": 0.1312,
+    "peak": 0.1334,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798385775,
-    "checked": 1798385400000,
+    "checked": 1798401600000,
+    "misses": 0
+   },
+   {
+    "symbol": "CFGUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.06113055,
+    "last": 0.0611,
+    "peak": 0.06113055,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798402027,
+    "checked": 1798401600000,
+    "misses": 0
+   },
+   {
+    "symbol": "MIRAUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.026253119999999998,
+    "last": 0.02624,
+    "peak": 0.026253119999999998,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798402027,
+    "checked": 1798401600000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 415.9181356120046,
+  "cash": 365.7931356120046,
   "positions": [
    {
     "symbol": "ICPUSDT",
     "dir": 1,
     "strategy": "pullback",
     "entry": 1.4397195,
-    "last": 1.439,
-    "peak": 1.4397195,
+    "last": 1.432,
+    "peak": 1.451,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798385775,
-    "checked": 1798385400000,
+    "checked": 1798401600000,
     "misses": 0
    },
    {
@@ -54,13 +82,41 @@
     "dir": 1,
     "strategy": "pullback",
     "entry": 0.12936465,
-    "last": 0.1293,
-    "peak": 0.12936465,
+    "last": 0.1312,
+    "peak": 0.1334,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798385775,
-    "checked": 1798385400000,
+    "checked": 1798401600000,
+    "misses": 0
+   },
+   {
+    "symbol": "CFGUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.06113055,
+    "last": 0.0611,
+    "peak": 0.06113055,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798402027,
+    "checked": 1798401600000,
+    "misses": 0
+   },
+   {
+    "symbol": "MIRAUSDT",
+    "dir": 1,
+    "strategy": "pullback",
+    "entry": 0.026253119999999998,
+    "last": 0.02624,
+    "peak": 0.026253119999999998,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798402027,
+    "checked": 1798401600000,
     "misses": 0
    }
   ]
@@ -3081,36 +3137,30 @@
   [
    1798385775,
    953.12
+  ],
+  [
+   1798402027,
+   954.44
   ]
  ],
  "cooldown": {
   "spot:HYPEUSDT": 1798385775,
   "fut:PEPEUSDT": 1798385775
  },
- "runs": 127,
+ "runs": 128,
  "summary": {
-  "updated": 1798385775,
+  "updated": 1798402027,
   "api_ok": true,
-  "coins": 57,
-  "studied": 57,
+  "coins": 55,
+  "studied": 55,
   "signals": [
    [
-    "PUMPUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ICPUSDT",
+    "CFGUSDT",
     1,
     "pullback"
    ],
    [
-    "HBARUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ENAUSDT",
+    "MIRAUSDT",
     1,
     "pullback"
    ]
@@ -3124,15 +3174,15 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 487.33,
-   "cash": 387.38,
+   "equity": 487.67,
+   "cash": 287.28,
    "trades": 74,
    "win_rate": 41.9
   },
   "fut": {
    "start": 500.0,
-   "equity": 465.79,
-   "cash": 415.92,
+   "equity": 466.77,
+   "cash": 365.79,
    "trades": 105,
    "win_rate": 41.9
   },

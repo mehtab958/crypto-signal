@@ -1,85 +1,85 @@
 {
  "spot": {
-  "cash": 389.21647259618805,
+  "cash": 437.64222259618805,
   "positions": [
    {
     "symbol": "HYPEUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 69.844905,
-    "last": 69.21,
+    "last": 69.31,
     "peak": 70.47,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798295305,
-    "checked": 1798335900000,
-    "misses": 0
-   },
-   {
-    "symbol": "SAHARAUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.00434217,
-    "last": 0.00434,
-    "peak": 0.00434217,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798336596,
-    "checked": 1798335900000,
+    "checked": 1798360200000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 395.8589557516484,
+  "cash": 440.9040008520659,
   "positions": [
-   {
-    "symbol": "HYPEUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 69.844905,
-    "last": 69.21,
-    "peak": 70.47,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798295305,
-    "checked": 1798335900000,
-    "misses": 0
-   },
    {
     "symbol": "PEPEUSDT",
     "dir": -1,
     "strategy": "breakdown",
     "entry": 3.828085e-06,
-    "last": 3.83e-06,
-    "peak": 3.82e-06,
+    "last": 3.81e-06,
+    "peak": 3.72e-06,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798324975,
-    "checked": 1798335900000,
-    "misses": 0
-   },
-   {
-    "symbol": "SAHARAUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.00434217,
-    "last": 0.00434,
-    "peak": 0.00434217,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798336596,
-    "checked": 1798335900000,
+    "checked": 1798360200000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "SAHARAUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798336596,
+   "exit_time": 1798360225,
+   "entry": 0.00434217,
+   "exit": 0.00420979894755,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "fut",
+   "symbol": "HYPEUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798295305,
+   "exit_time": 1798360225,
+   "entry": 69.844905,
+   "exit": 69.275345,
+   "stake": 25.0,
+   "pnl": -1.14,
+   "pnl_pct": -4.6,
+   "why": "time limit"
+  },
+  {
+   "account": "spot",
+   "symbol": "SAHARAUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798336596,
+   "exit_time": 1798360225,
+   "entry": 0.00434217,
+   "exit": 0.00420979894755,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "spot",
    "symbol": "LTCUSDT",
@@ -3017,55 +3017,112 @@
   [
    1798336596,
    958.33
+  ],
+  [
+   1798360225,
+   953.75
   ]
  ],
  "cooldown": {
-  "spot:LTCUSDT": 1798324975
+  "spot:SAHARAUSDT": 1798360225,
+  "fut:HYPEUSDT": 1798360225,
+  "fut:SAHARAUSDT": 1798360225
  },
- "runs": 125,
+ "runs": 126,
  "summary": {
-  "updated": 1798336596,
+  "updated": 1798360225,
   "api_ok": true,
-  "coins": 59,
-  "studied": 59,
+  "coins": 62,
+  "studied": 60,
   "signals": [
    [
-    "SAHARAUSDT",
+    "IDUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "BTCUSDT",
     1,
     "breakout"
    ],
    [
-    "BNBUSDT",
+    "UNIUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "AAVEUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "BCHUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "INJUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "XLMUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "LINKUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "AVAXUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "ADAUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "NEARUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "AIGENSYNUSDT",
     1,
     "pullback"
    ]
   ],
   "mood": 1,
   "paused": [
+   "breakout",
    "pullback",
    "oversold bounce"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 488.74,
-   "cash": 389.22,
-   "trades": 72,
-   "win_rate": 43.1
+   "equity": 487.26,
+   "cash": 437.64,
+   "trades": 73,
+   "win_rate": 42.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 469.6,
-   "cash": 395.86,
-   "trades": 102,
-   "win_rate": 42.2
+   "equity": 466.49,
+   "cash": 440.9,
+   "trades": 104,
+   "win_rate": 41.3
   },
   "strategies": [
    [
     "breakout",
-    58,
-    57,
-    56.08
+    61,
+    54,
+    49.38
    ],
    [
     "pullback",

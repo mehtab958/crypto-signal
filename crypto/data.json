@@ -7,37 +7,51 @@
     "dir": 1,
     "strategy": "oversold bounce",
     "entry": 0.10265129999999999,
-    "last": 0.1041,
-    "peak": 0.1046,
+    "last": 0.1037,
+    "peak": 0.1065,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798415854,
-    "checked": 1798435800000,
+    "checked": 1798469100000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 425.23813561200456,
+  "cash": 426.327014539987,
   "positions": [
    {
-    "symbol": "ALGOUSDT",
-    "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 0.10265129999999999,
-    "last": 0.1041,
-    "peak": 0.1046,
+    "symbol": "MEMEUSDT",
+    "dir": -1,
+    "strategy": "overbought fade",
+    "entry": 0.0003848075,
+    "last": 0.000385,
+    "peak": 0.0003848075,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
-    "time": 1798415854,
-    "checked": 1798435800000,
+    "time": 1798469562,
+    "checked": 1798469100000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ALGOUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1798415854,
+   "exit_time": 1798469562,
+   "entry": 0.10265129999999999,
+   "exit": 0.10364815000000001,
+   "stake": 25.0,
+   "pnl": 1.09,
+   "pnl_pct": 4.4,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "CFGUSDT",
@@ -3177,66 +3191,54 @@
   [
    1798436371,
    933.64
+  ],
+  [
+   1798469562,
+   932.71
   ]
  ],
  "cooldown": {
-  "spot:ICPUSDT": 1798415854,
-  "spot:ENAUSDT": 1798415854,
-  "spot:MIRAUSDT": 1798415854,
-  "fut:ICPUSDT": 1798415854,
-  "fut:ENAUSDT": 1798415854,
-  "fut:MIRAUSDT": 1798415854,
-  "spot:CFGUSDT": 1798436371,
-  "fut:CFGUSDT": 1798436371
+  "fut:ALGOUSDT": 1798469562
  },
- "runs": 130,
+ "runs": 131,
  "summary": {
-  "updated": 1798436371,
+  "updated": 1798469562,
   "api_ok": true,
-  "coins": 67,
+  "coins": 83,
   "studied": 60,
   "signals": [
    [
-    "ATUSDT",
-    -1,
-    "breakdown"
-   ],
-   [
-    "SAHARAUSDT",
+    "INITUSDT",
     1,
     "pullback"
    ],
    [
-    "CRCLBUSDT",
+    "MEMEUSDT",
     -1,
-    "breakdown"
-   ],
-   [
-    "HYPEUSDT",
-    -1,
-    "breakdown"
+    "overbought fade"
    ]
   ],
   "mood": -1,
   "paused": [
    "breakout",
    "pullback",
+   "oversold bounce",
    "breakdown"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 481.64,
+   "equity": 481.44,
    "cash": 430.93,
    "trades": 78,
    "win_rate": 39.7
   },
   "fut": {
    "start": 500.0,
-   "equity": 452.0,
-   "cash": 425.24,
-   "trades": 109,
-   "win_rate": 40.4
+   "equity": 451.26,
+   "cash": 426.33,
+   "trades": 110,
+   "win_rate": 40.9
   },
   "strategies": [
    [
@@ -3253,9 +3255,9 @@
    ],
    [
     "oversold bounce",
+    27,
     26,
-    23,
-    -46.16
+    -45.07
    ],
    [
     "breakdown",

@@ -7,13 +7,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.12366179999999999,
-    "last": 0.1229,
+    "last": 0.1215,
     "peak": 0.1272,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798502861,
-    "checked": 1798527600000,
+    "checked": 1798559100000,
     "misses": 0
    },
    {
@@ -21,13 +21,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.09834915,
-    "last": 0.0992,
+    "last": 0.0962,
     "peak": 0.1012,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798502861,
-    "checked": 1798527600000,
+    "checked": 1798559100000,
     "misses": 0
    },
    {
@@ -35,79 +35,78 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 7.547771999999999,
-    "last": 7.661,
+    "last": 7.508,
     "peak": 7.766,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798502861,
-    "checked": 1798527600000,
+    "checked": 1798559100000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 347.200139539987,
-  "positions": [
-   {
-    "symbol": "ENAUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.12366179999999999,
-    "last": 0.1229,
-    "peak": 0.1272,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798502861,
-    "checked": 1798527600000,
-    "misses": 0
-   },
-   {
-    "symbol": "ARBUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 0.09834915,
-    "last": 0.0992,
-    "peak": 0.1012,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798502861,
-    "checked": 1798527600000,
-    "misses": 0
-   },
-   {
-    "symbol": "LINKUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 7.547771999999999,
-    "last": 7.661,
-    "peak": 7.766,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798502861,
-    "checked": 1798527600000,
-    "misses": 0
-   },
-   {
-    "symbol": "KMNOUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.02060969,
-    "last": 0.02062,
-    "peak": 0.02060969,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798528414,
-    "checked": 1798527600000,
-    "misses": 0
-   }
-  ]
+  "cash": 452.3831562533228,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "KMNOUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1798528414,
+   "exit_time": 1798559364,
+   "entry": 0.02060969,
+   "exit": 0.018764195308950002,
+   "stake": 25.0,
+   "pnl": 11.07,
+   "pnl_pct": 44.3,
+   "why": "take profit"
+  },
+  {
+   "account": "fut",
+   "symbol": "LINKUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798502861,
+   "exit_time": 1798559364,
+   "entry": 7.547771999999999,
+   "exit": 7.504246,
+   "stake": 25.0,
+   "pnl": -0.85,
+   "pnl_pct": -3.4,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "ARBUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798502861,
+   "exit_time": 1798559364,
+   "entry": 0.09834915,
+   "exit": 0.0961519,
+   "stake": 25.0,
+   "pnl": -2.92,
+   "pnl_pct": -11.7,
+   "why": "time limit"
+  },
+  {
+   "account": "fut",
+   "symbol": "ENAUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798502861,
+   "exit_time": 1798559364,
+   "entry": 0.12366179999999999,
+   "exit": 0.12143925,
+   "stake": 25.0,
+   "pnl": -2.37,
+   "pnl_pct": -9.5,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "MEMEUSDT",
@@ -3301,59 +3300,51 @@
   [
    1798528414,
    932.97
+  ],
+  [
+   1798559364,
+   932.93
   ]
  ],
  "cooldown": {
-  "fut:MEMEUSDT": 1798528414
+  "fut:ENAUSDT": 1798559364,
+  "fut:ARBUSDT": 1798559364,
+  "fut:LINKUSDT": 1798559364,
+  "fut:KMNOUSDT": 1798559364
  },
- "runs": 133,
+ "runs": 134,
  "summary": {
-  "updated": 1798528414,
+  "updated": 1798559364,
   "api_ok": true,
-  "coins": 86,
+  "coins": 84,
   "studied": 60,
-  "signals": [
-   [
-    "KMNOUSDT",
-    -1,
-    "overbought fade"
-   ],
-   [
-    "FRAXUSDT",
-    1,
-    "oversold bounce"
-   ],
-   [
-    "BANANAUSDT",
-    1,
-    "pullback"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
   "paused": [
+   "breakout",
    "oversold bounce"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 483.65,
+   "equity": 480.54,
    "cash": 332.77,
    "trades": 79,
    "win_rate": 40.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 449.32,
-   "cash": 347.2,
-   "trades": 111,
-   "win_rate": 40.5
+   "equity": 452.38,
+   "cash": 452.38,
+   "trades": 115,
+   "win_rate": 40.0
   },
   "strategies": [
    [
     "breakout",
-    62,
-    53,
-    49.17
+    65,
+    51,
+    43.03
    ],
    [
     "pullback",
@@ -3375,9 +3366,9 @@
    ],
    [
     "overbought fade",
-    9,
-    44,
-    0.87
+    10,
+    50,
+    11.94
    ]
   ]
  },

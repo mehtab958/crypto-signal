@@ -7,13 +7,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.12366179999999999,
-    "last": 0.1236,
-    "peak": 0.12366179999999999,
+    "last": 0.1229,
+    "peak": 0.1272,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798502861,
-    "checked": 1798502400000,
+    "checked": 1798527600000,
     "misses": 0
    },
    {
@@ -21,13 +21,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.09834915,
-    "last": 0.0983,
-    "peak": 0.09834915,
+    "last": 0.0992,
+    "peak": 0.1012,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798502861,
-    "checked": 1798502400000,
+    "checked": 1798527600000,
     "misses": 0
    },
    {
@@ -35,46 +35,32 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 7.547771999999999,
-    "last": 7.544,
-    "peak": 7.547771999999999,
+    "last": 7.661,
+    "peak": 7.766,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798502861,
-    "checked": 1798502400000,
+    "checked": 1798527600000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 351.139514539987,
+  "cash": 347.200139539987,
   "positions": [
-   {
-    "symbol": "MEMEUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.0003848075,
-    "last": 0.000373,
-    "peak": 0.000368,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798469562,
-    "checked": 1798502400000,
-    "misses": 0
-   },
    {
     "symbol": "ENAUSDT",
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.12366179999999999,
-    "last": 0.1236,
-    "peak": 0.12366179999999999,
+    "last": 0.1229,
+    "peak": 0.1272,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798502861,
-    "checked": 1798502400000,
+    "checked": 1798527600000,
     "misses": 0
    },
    {
@@ -82,13 +68,13 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 0.09834915,
-    "last": 0.0983,
-    "peak": 0.09834915,
+    "last": 0.0992,
+    "peak": 0.1012,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798502861,
-    "checked": 1798502400000,
+    "checked": 1798527600000,
     "misses": 0
    },
    {
@@ -96,18 +82,46 @@
     "dir": 1,
     "strategy": "breakout",
     "entry": 7.547771999999999,
-    "last": 7.544,
-    "peak": 7.547771999999999,
+    "last": 7.661,
+    "peak": 7.766,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798502861,
-    "checked": 1798502400000,
+    "checked": 1798527600000,
+    "misses": 0
+   },
+   {
+    "symbol": "KMNOUSDT",
+    "dir": -1,
+    "strategy": "overbought fade",
+    "entry": 0.02060969,
+    "last": 0.02062,
+    "peak": 0.02060969,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798528414,
+    "checked": 1798527600000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "MEMEUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1798469562,
+   "exit_time": 1798528414,
+   "entry": 0.0003848075,
+   "exit": 0.0003965499008625,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.8,
+   "why": "stop loss"
+  },
   {
    "account": "spot",
    "symbol": "ALGOUSDT",
@@ -3283,53 +3297,56 @@
   [
    1798502861,
    937.49
+  ],
+  [
+   1798528414,
+   932.97
   ]
  ],
  "cooldown": {
-  "spot:ALGOUSDT": 1798502861
+  "fut:MEMEUSDT": 1798528414
  },
- "runs": 132,
+ "runs": 133,
  "summary": {
-  "updated": 1798502861,
+  "updated": 1798528414,
   "api_ok": true,
-  "coins": 89,
+  "coins": 86,
   "studied": 60,
   "signals": [
    [
-    "ENAUSDT",
-    1,
-    "breakout"
+    "KMNOUSDT",
+    -1,
+    "overbought fade"
    ],
    [
-    "ARBUSDT",
+    "FRAXUSDT",
     1,
-    "breakout"
+    "oversold bounce"
    ],
    [
-    "LINKUSDT",
+    "BANANAUSDT",
     1,
-    "breakout"
+    "pullback"
    ]
   ],
-  "mood": 1,
+  "mood": -1,
   "paused": [
-   "pullback",
    "oversold bounce"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 482.7,
+   "equity": 483.65,
    "cash": 332.77,
    "trades": 79,
    "win_rate": 40.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 454.79,
-   "cash": 351.14,
-   "trades": 110,
-   "win_rate": 40.9
+   "equity": 449.32,
+   "cash": 347.2,
+   "trades": 111,
+   "win_rate": 40.5
   },
   "strategies": [
    [
@@ -3358,9 +3375,9 @@
    ],
    [
     "overbought fade",
-    8,
-    50,
-    4.81
+    9,
+    44,
+    0.87
    ]
   ]
  },

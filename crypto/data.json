@@ -1,43 +1,127 @@
 {
  "spot": {
-  "cash": 430.93085133317317,
+  "cash": 332.7742984205456,
   "positions": [
    {
-    "symbol": "ALGOUSDT",
+    "symbol": "ENAUSDT",
     "dir": 1,
-    "strategy": "oversold bounce",
-    "entry": 0.10265129999999999,
-    "last": 0.1037,
-    "peak": 0.1065,
+    "strategy": "breakout",
+    "entry": 0.12366179999999999,
+    "last": 0.1236,
+    "peak": 0.12366179999999999,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
-    "time": 1798415854,
-    "checked": 1798469100000,
+    "time": 1798502861,
+    "checked": 1798502400000,
+    "misses": 0
+   },
+   {
+    "symbol": "ARBUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.09834915,
+    "last": 0.0983,
+    "peak": 0.09834915,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798502861,
+    "checked": 1798502400000,
+    "misses": 0
+   },
+   {
+    "symbol": "LINKUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 7.547771999999999,
+    "last": 7.544,
+    "peak": 7.547771999999999,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798502861,
+    "checked": 1798502400000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 426.327014539987,
+  "cash": 351.139514539987,
   "positions": [
    {
     "symbol": "MEMEUSDT",
     "dir": -1,
     "strategy": "overbought fade",
     "entry": 0.0003848075,
-    "last": 0.000385,
-    "peak": 0.0003848075,
+    "last": 0.000373,
+    "peak": 0.000368,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798469562,
-    "checked": 1798469100000,
+    "checked": 1798502400000,
+    "misses": 0
+   },
+   {
+    "symbol": "ENAUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.12366179999999999,
+    "last": 0.1236,
+    "peak": 0.12366179999999999,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798502861,
+    "checked": 1798502400000,
+    "misses": 0
+   },
+   {
+    "symbol": "ARBUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 0.09834915,
+    "last": 0.0983,
+    "peak": 0.09834915,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798502861,
+    "checked": 1798502400000,
+    "misses": 0
+   },
+   {
+    "symbol": "LINKUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 7.547771999999999,
+    "last": 7.544,
+    "peak": 7.547771999999999,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798502861,
+    "checked": 1798502400000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "spot",
+   "symbol": "ALGOUSDT",
+   "dir": 1,
+   "strategy": "oversold bounce",
+   "entry_time": 1798415854,
+   "exit_time": 1798502861,
+   "entry": 0.10265129999999999,
+   "exit": 0.10684655,
+   "stake": 50.0,
+   "pnl": 1.94,
+   "pnl_pct": 3.9,
+   "why": "time limit"
+  },
   {
    "account": "fut",
    "symbol": "ALGOUSDT",
@@ -3195,48 +3279,55 @@
   [
    1798469562,
    932.71
+  ],
+  [
+   1798502861,
+   937.49
   ]
  ],
  "cooldown": {
-  "fut:ALGOUSDT": 1798469562
+  "spot:ALGOUSDT": 1798502861
  },
- "runs": 131,
+ "runs": 132,
  "summary": {
-  "updated": 1798469562,
+  "updated": 1798502861,
   "api_ok": true,
-  "coins": 83,
+  "coins": 89,
   "studied": 60,
   "signals": [
    [
-    "INITUSDT",
+    "ENAUSDT",
     1,
-    "pullback"
+    "breakout"
    ],
    [
-    "MEMEUSDT",
-    -1,
-    "overbought fade"
+    "ARBUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "LINKUSDT",
+    1,
+    "breakout"
    ]
   ],
-  "mood": -1,
+  "mood": 1,
   "paused": [
-   "breakout",
    "pullback",
-   "oversold bounce",
-   "breakdown"
+   "oversold bounce"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 481.44,
-   "cash": 430.93,
-   "trades": 78,
-   "win_rate": 39.7
+   "equity": 482.7,
+   "cash": 332.77,
+   "trades": 79,
+   "win_rate": 40.5
   },
   "fut": {
    "start": 500.0,
-   "equity": 451.26,
-   "cash": 426.33,
+   "equity": 454.79,
+   "cash": 351.14,
    "trades": 110,
    "win_rate": 40.9
   },
@@ -3255,9 +3346,9 @@
    ],
    [
     "oversold bounce",
-    27,
-    26,
-    -45.07
+    28,
+    29,
+    -43.13
    ],
    [
     "breakdown",

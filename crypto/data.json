@@ -1,71 +1,71 @@
 {
  "spot": {
-  "cash": 378.46575532438425,
+  "cash": 426.89150532438424,
   "positions": [
-   {
-    "symbol": "ZROUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.56028,
-    "last": 0.56,
-    "peak": 0.56028,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798651888,
-    "checked": 1798651800000,
-    "misses": 0
-   },
    {
     "symbol": "FETUSDT",
     "dir": 1,
     "strategy": "oversold bounce",
     "entry": 0.07153575,
-    "last": 0.0715,
-    "peak": 0.07153575,
+    "last": 0.0724,
+    "peak": 0.0737,
     "stake": 50.0,
     "lev": 1,
     "open_fee": 0.05,
     "time": 1798651888,
-    "checked": 1798651800000,
+    "checked": 1798670700000,
     "misses": 0
    }
   ]
  },
  "fut": {
-  "cash": 406.2167391513676,
+  "cash": 427.3436141513676,
   "positions": [
-   {
-    "symbol": "ZROUSDT",
-    "dir": 1,
-    "strategy": "pullback",
-    "entry": 0.56028,
-    "last": 0.56,
-    "peak": 0.56028,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798651888,
-    "checked": 1798651800000,
-    "misses": 0
-   },
    {
     "symbol": "FETUSDT",
     "dir": 1,
     "strategy": "oversold bounce",
     "entry": 0.07153575,
-    "last": 0.0715,
-    "peak": 0.07153575,
+    "last": 0.0724,
+    "peak": 0.0737,
     "stake": 25.0,
     "lev": 5,
     "open_fee": 0.0625,
     "time": 1798651888,
-    "checked": 1798651800000,
+    "checked": 1798670700000,
     "misses": 0
    }
   ]
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ZROUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798651888,
+   "exit_time": 1798671279,
+   "entry": 0.56028,
+   "exit": 0.5431998642,
+   "stake": 25.0,
+   "pnl": -3.94,
+   "pnl_pct": -15.7,
+   "why": "stop loss"
+  },
+  {
+   "account": "spot",
+   "symbol": "ZROUSDT",
+   "dir": 1,
+   "strategy": "pullback",
+   "entry_time": 1798651888,
+   "exit_time": 1798671279,
+   "entry": 0.56028,
+   "exit": 0.5431998642,
+   "stake": 50.0,
+   "pnl": -1.62,
+   "pnl_pct": -3.2,
+   "why": "stop loss"
+  },
   {
    "account": "fut",
    "symbol": "ZAMAUSDT",
@@ -3391,50 +3391,58 @@
   [
    1798651888,
    934.51
+  ],
+  [
+   1798671279,
+   931.35
   ]
  ],
- "cooldown": {},
- "runs": 138,
+ "cooldown": {
+  "spot:ZROUSDT": 1798671279,
+  "fut:ZROUSDT": 1798671279
+ },
+ "runs": 139,
  "summary": {
-  "updated": 1798651888,
+  "updated": 1798671279,
   "api_ok": true,
-  "coins": 97,
+  "coins": 103,
   "studied": 60,
   "signals": [
    [
-    "ALGOUSDT",
+    "DASHUSDT",
     1,
     "breakout"
    ],
    [
-    "ZROUSDT",
+    "BIOUSDT",
     1,
     "pullback"
    ],
    [
-    "FETUSDT",
+    "SOMIUSDT",
     1,
-    "oversold bounce"
+    "pullback"
    ]
   ],
   "mood": 1,
   "paused": [
-   "breakout"
+   "breakout",
+   "pullback"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 478.42,
-   "cash": 378.47,
-   "trades": 82,
-   "win_rate": 39.0
+   "equity": 477.5,
+   "cash": 426.89,
+   "trades": 83,
+   "win_rate": 38.6
   },
   "fut": {
    "start": 500.0,
-   "equity": 456.09,
-   "cash": 406.22,
-   "trades": 116,
-   "win_rate": 40.5
+   "equity": 453.85,
+   "cash": 427.34,
+   "trades": 117,
+   "win_rate": 40.2
   },
   "strategies": [
    [
@@ -3445,9 +3453,9 @@
    ],
    [
     "pullback",
-    75,
-    32,
-    -69.88
+    77,
+    31,
+    -75.44
    ],
    [
     "oversold bounce",

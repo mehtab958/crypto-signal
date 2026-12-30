@@ -4,25 +4,24 @@
   "positions": []
  },
  "fut": {
-  "cash": 427.3206562533228,
-  "positions": [
-   {
-    "symbol": "ZAMAUSDT",
-    "dir": -1,
-    "strategy": "overbought fade",
-    "entry": 0.031974005,
-    "last": 0.03199,
-    "peak": 0.031974005,
-    "stake": 25.0,
-    "lev": 5,
-    "open_fee": 0.0625,
-    "time": 1798598611,
-    "checked": 1798597800000,
-    "misses": 0
-   }
-  ]
+  "cash": 456.3417391513676,
+  "positions": []
  },
  "closed": [
+  {
+   "account": "fut",
+   "symbol": "ZAMAUSDT",
+   "dir": -1,
+   "strategy": "overbought fade",
+   "entry_time": 1798598611,
+   "exit_time": 1798624533,
+   "entry": 0.031974005,
+   "exit": 0.030929456999999997,
+   "stake": 25.0,
+   "pnl": 3.96,
+   "pnl_pct": 15.8,
+   "why": "trailing stop"
+  },
   {
    "account": "spot",
    "symbol": "LINKUSDT",
@@ -3326,42 +3325,23 @@
   [
    1798598611,
    930.82
+  ],
+  [
+   1798624533,
+   934.91
   ]
  ],
  "cooldown": {
-  "spot:ENAUSDT": 1798581912,
-  "spot:ARBUSDT": 1798581912,
-  "spot:LINKUSDT": 1798598611
+  "fut:ZAMAUSDT": 1798624533
  },
- "runs": 136,
+ "runs": 137,
  "summary": {
-  "updated": 1798598611,
+  "updated": 1798624533,
   "api_ok": true,
-  "coins": 84,
+  "coins": 88,
   "studied": 60,
-  "signals": [
-   [
-    "BANANAUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "STRKUSDT",
-    1,
-    "breakout"
-   ],
-   [
-    "ROBOUSDT",
-    1,
-    "pullback"
-   ],
-   [
-    "ZAMAUSDT",
-    -1,
-    "overbought fade"
-   ]
-  ],
-  "mood": -1,
+  "signals": [],
+  "mood": 1,
   "paused": [
    "breakout"
   ],
@@ -3375,10 +3355,10 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 452.26,
-   "cash": 427.32,
-   "trades": 115,
-   "win_rate": 40.0
+   "equity": 456.34,
+   "cash": 456.34,
+   "trades": 116,
+   "win_rate": 40.5
   },
   "strategies": [
    [
@@ -3407,9 +3387,9 @@
    ],
    [
     "overbought fade",
-    10,
-    50,
-    11.94
+    11,
+    55,
+    15.9
    ]
   ]
  },

@@ -1,28 +1,42 @@
 {
  "spot": {
-  "cash": 429.6257984205456,
+  "cash": 478.56575532438427,
+  "positions": []
+ },
+ "fut": {
+  "cash": 427.3206562533228,
   "positions": [
    {
-    "symbol": "LINKUSDT",
-    "dir": 1,
-    "strategy": "breakout",
-    "entry": 7.547771999999999,
-    "last": 7.399,
-    "peak": 7.766,
-    "stake": 50.0,
-    "lev": 1,
-    "open_fee": 0.05,
-    "time": 1798502861,
-    "checked": 1798581600000,
+    "symbol": "ZAMAUSDT",
+    "dir": -1,
+    "strategy": "overbought fade",
+    "entry": 0.031974005,
+    "last": 0.03199,
+    "peak": 0.031974005,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798598611,
+    "checked": 1798597800000,
     "misses": 0
    }
   ]
  },
- "fut": {
-  "cash": 452.3831562533228,
-  "positions": []
- },
  "closed": [
+  {
+   "account": "spot",
+   "symbol": "LINKUSDT",
+   "dir": 1,
+   "strategy": "breakout",
+   "entry_time": 1798502861,
+   "exit_time": 1798598611,
+   "entry": 7.547771999999999,
+   "exit": 7.3953005,
+   "stake": 50.0,
+   "pnl": -1.11,
+   "pnl_pct": -2.2,
+   "why": "time limit"
+  },
   {
    "account": "spot",
    "symbol": "ARBUSDT",
@@ -3308,51 +3322,70 @@
   [
    1798581912,
    931.02
+  ],
+  [
+   1798598611,
+   930.82
   ]
  ],
  "cooldown": {
   "spot:ENAUSDT": 1798581912,
-  "spot:ARBUSDT": 1798581912
+  "spot:ARBUSDT": 1798581912,
+  "spot:LINKUSDT": 1798598611
  },
- "runs": 135,
+ "runs": 136,
  "summary": {
-  "updated": 1798581912,
+  "updated": 1798598611,
   "api_ok": true,
-  "coins": 87,
+  "coins": 84,
   "studied": 60,
   "signals": [
    [
-    "CETUSUSDT",
+    "BANANAUSDT",
     1,
     "pullback"
+   ],
+   [
+    "STRKUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "ROBOUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "ZAMAUSDT",
+    -1,
+    "overbought fade"
    ]
   ],
   "mood": -1,
   "paused": [
-   "breakout",
-   "oversold bounce"
+   "breakout"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 478.64,
-   "cash": 429.63,
-   "trades": 81,
-   "win_rate": 39.5
+   "equity": 478.57,
+   "cash": 478.57,
+   "trades": 82,
+   "win_rate": 39.0
   },
   "fut": {
    "start": 500.0,
-   "equity": 452.38,
-   "cash": 452.38,
+   "equity": 452.26,
+   "cash": 427.32,
    "trades": 115,
    "win_rate": 40.0
   },
   "strategies": [
    [
     "breakout",
-    67,
+    68,
     49,
-    39.79
+    38.68
    ],
    [
     "pullback",

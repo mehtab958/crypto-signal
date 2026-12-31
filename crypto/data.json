@@ -1,11 +1,41 @@
 {
  "spot": {
-  "cash": 478.4716675160157,
-  "positions": []
+  "cash": 428.4216675160157,
+  "positions": [
+   {
+    "symbol": "HYPEUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 71.63579999999999,
+    "last": 71.6,
+    "peak": 71.63579999999999,
+    "stake": 50.0,
+    "lev": 1,
+    "open_fee": 0.05,
+    "time": 1798716536,
+    "checked": 1798715700000,
+    "misses": 0
+   }
+  ]
  },
  "fut": {
-  "cash": 456.35651963044626,
-  "positions": []
+  "cash": 431.29401963044626,
+  "positions": [
+   {
+    "symbol": "HYPEUSDT",
+    "dir": 1,
+    "strategy": "breakout",
+    "entry": 71.63579999999999,
+    "last": 71.6,
+    "peak": 71.63579999999999,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798716536,
+    "checked": 1798715700000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -3397,21 +3427,61 @@
   [
    1798687841,
    934.83
+  ],
+  [
+   1798716536,
+   934.63
   ]
  ],
- "cooldown": {
-  "spot:ZROUSDT": 1798671279,
-  "fut:ZROUSDT": 1798671279,
-  "spot:FETUSDT": 1798687841,
-  "fut:FETUSDT": 1798687841
- },
- "runs": 140,
+ "cooldown": {},
+ "runs": 141,
  "summary": {
-  "updated": 1798687841,
+  "updated": 1798716536,
   "api_ok": true,
-  "coins": 104,
+  "coins": 106,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "BTCUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "HYPEUSDT",
+    1,
+    "breakout"
+   ],
+   [
+    "ETHUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "BNBUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "MSTRBUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "PUMPUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "AAVEUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "SOLUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": 1,
   "paused": [
    "pullback",
@@ -3420,15 +3490,15 @@
   "source": "https://data-api.binance.vision",
   "spot": {
    "start": 500.0,
-   "equity": 478.47,
-   "cash": 478.47,
+   "equity": 478.4,
+   "cash": 428.42,
    "trades": 84,
    "win_rate": 39.3
   },
   "fut": {
    "start": 500.0,
-   "equity": 456.36,
-   "cash": 456.36,
+   "equity": 456.23,
+   "cash": 431.29,
    "trades": 118,
    "win_rate": 40.7
   },

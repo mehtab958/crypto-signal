@@ -5,7 +5,7 @@
 //|  Stop 1.5 x ATR, target 3 x ATR, risk 1% of the balance a trade. |
 //+------------------------------------------------------------------+
 #property copyright "SafeGold"
-#property version   "1.00"
+#property version   "1.01"
 #property description "Risk-limited gold bot: one trade at a time, always a stop loss, 1% risk per trade, daily loss limit."
 #property description "Tested on 6 months of real gold: about 42% winners, +0.24R per trade, worst drop 15%. No bot is safe - DEMO FIRST."
 #include <Trade\Trade.mqh>
@@ -13,6 +13,7 @@
 input group "=== Risk ==="
 input double InpRiskPct     = 1.0;      // Risk per trade (% of balance)
 input double InpMaxLot      = 5.0;      // Never more than this lot
+input double InpDayTarget   = 30.0;     // Daily target ($): when today is up this much, close everything and rest until tomorrow (0 = off)
 input double InpDayLossPct  = 3.0;      // Stop for the day after losing this % (0 = off)
 input double InpStopBelow   = 0;        // Stop trading if balance falls below ($, 0 = never)
 input group "=== Strategy ==="
@@ -72,6 +73,11 @@ void Work()
    MqlDateTime dt; TimeToStruct(TimeCurrent(), dt);
    if(dt.day_of_year != gDayNum) { gDayNum = dt.day_of_year; gDayStart = AccountInfoDouble(ACCOUNT_BALANCE); }
    ulong tk; datetime op; bool have = MyPos(tk, op);
+   if(InpDayTarget > 0 && AccountInfoDouble(ACCOUNT_EQUITY) - gDayStart >= InpDayTarget)
+     {
+      if(have) trade.PositionClose(tk);
+      gWhy = StringFormat("daily target of $%.0f reached - resting until tomorrow", InpDayTarget); Panel(); return;
+     }
    if(have)
      {
       gWhy = "trade open";
@@ -121,7 +127,7 @@ void Work()
 void Panel()
   {
    double bal = AccountInfoDouble(ACCOUNT_BALANCE);
-   string s = StringFormat("SafeGold v1.00 | %s %s | risk %.1f%% per trade | stop %.1f x ATR, target %.1f x ATR | daily loss limit %.1f%%\n", _Symbol, EnumToString(InpTF), InpRiskPct, InpSLatr, InpTPatr, InpDayLossPct);
+   string s = StringFormat("SafeGold v1.01 | %s %s | risk %.1f%% per trade | stop %.1f x ATR, target %.1f x ATR | daily loss limit %.1f%% | daily target $%.0f\n", _Symbol, EnumToString(InpTF), InpRiskPct, InpSLatr, InpTPatr, InpDayLossPct, InpDayTarget);
    s += StringFormat("Balance %.2f | today %+.2f\n", bal, bal - gDayStart);
    s += "Status: " + gWhy + "\n";
    if(gErr != "") s += "Last error: " + gErr + "\n";

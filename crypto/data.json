@@ -3437,23 +3437,34 @@
   [
    1798762198,
    929.27
+  ],
+  [
+   1798786778,
+   929.27
   ]
  ],
- "cooldown": {
-  "spot:HYPEUSDT": 1798743423,
-  "fut:HYPEUSDT": 1798743423
- },
- "runs": 143,
+ "cooldown": {},
+ "runs": 144,
  "summary": {
-  "updated": 1798762198,
+  "updated": 1798786778,
   "api_ok": true,
-  "coins": 96,
+  "coins": 86,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "TURBOUSDT",
+    1,
+    "pullback"
+   ],
+   [
+    "STRKUSDT",
+    1,
+    "pullback"
+   ]
+  ],
   "mood": -1,
   "paused": [
-   "breakout",
-   "oversold bounce"
+   "breakout"
   ],
   "source": "https://data-api.binance.vision",
   "spot": {

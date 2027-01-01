@@ -4,8 +4,23 @@
   "positions": []
  },
  "fut": {
-  "cash": 452.4208946304463,
-  "positions": []
+  "cash": 427.3583946304463,
+  "positions": [
+   {
+    "symbol": "C98USDT",
+    "dir": -1,
+    "strategy": "breakdown",
+    "entry": 0.0077961,
+    "last": 0.0078,
+    "peak": 0.0077961,
+    "stake": 25.0,
+    "lev": 5,
+    "open_fee": 0.0625,
+    "time": 1798818218,
+    "checked": 1798817400000,
+    "misses": 0
+   }
+  ]
  },
  "closed": [
   {
@@ -3441,23 +3456,27 @@
   [
    1798786778,
    929.27
+  ],
+  [
+   1798818218,
+   929.14
   ]
  ],
  "cooldown": {},
- "runs": 144,
+ "runs": 145,
  "summary": {
-  "updated": 1798786778,
+  "updated": 1798818218,
   "api_ok": true,
-  "coins": 86,
+  "coins": 81,
   "studied": 60,
   "signals": [
    [
-    "TURBOUSDT",
-    1,
-    "pullback"
+    "C98USDT",
+    -1,
+    "breakdown"
    ],
    [
-    "STRKUSDT",
+    "AAVEUSDT",
     1,
     "pullback"
    ]
@@ -3476,8 +3495,8 @@
   },
   "fut": {
    "start": 500.0,
-   "equity": 452.42,
-   "cash": 452.42,
+   "equity": 452.3,
+   "cash": 427.36,
    "trades": 119,
    "win_rate": 40.3
   },

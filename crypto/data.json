@@ -3433,29 +3433,26 @@
   [
    1798743423,
    929.27
+  ],
+  [
+   1798762198,
+   929.27
   ]
  ],
  "cooldown": {
   "spot:HYPEUSDT": 1798743423,
   "fut:HYPEUSDT": 1798743423
  },
- "runs": 142,
+ "runs": 143,
  "summary": {
-  "updated": 1798743423,
+  "updated": 1798762198,
   "api_ok": true,
-  "coins": 105,
+  "coins": 96,
   "studied": 60,
-  "signals": [
-   [
-    "TAOUSDT",
-    1,
-    "pullback"
-   ]
-  ],
+  "signals": [],
   "mood": -1,
   "paused": [
    "breakout",
-   "pullback",
    "oversold bounce"
   ],
   "source": "https://data-api.binance.vision",

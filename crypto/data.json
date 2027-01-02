@@ -3463,22 +3463,26 @@
   [
    1798840222,
    925.33
+  ],
+  [
+   1798857077,
+   925.33
   ]
  ],
  "cooldown": {
   "fut:C98USDT": 1798840222
  },
- "runs": 146,
+ "runs": 147,
  "summary": {
-  "updated": 1798840222,
+  "updated": 1798857077,
   "api_ok": true,
-  "coins": 71,
+  "coins": 77,
   "studied": 60,
   "signals": [
    [
-    "TURBOUSDT",
-    1,
-    "pullback"
+    "ZECUSDT",
+    -1,
+    "breakdown"
    ]
   ],
   "mood": -1,

@@ -3471,16 +3471,26 @@
   [
    1798882317,
    925.33
+  ],
+  [
+   1798907508,
+   925.33
   ]
  ],
  "cooldown": {},
- "runs": 148,
+ "runs": 149,
  "summary": {
-  "updated": 1798882317,
+  "updated": 1798907508,
   "api_ok": true,
-  "coins": 84,
+  "coins": 81,
   "studied": 60,
-  "signals": [],
+  "signals": [
+   [
+    "HOMEUSDT",
+    1,
+    "breakout"
+   ]
+  ],
   "mood": -1,
   "paused": [
    "breakdown"

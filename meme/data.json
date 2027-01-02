@@ -894,12 +894,16 @@
   [
    1798877491,
    12.37
+  ],
+  [
+   1798903780,
+   12.37
   ]
  ],
  "cooldown": {},
- "runs": 148,
+ "runs": 149,
  "summary": {
-  "updated": 1798877491,
+  "updated": 1798903780,
   "chain": "solana",
   "start_cash": 200.0,
   "equity": 12.37,
@@ -907,7 +911,7 @@
   "trades": 23,
   "wins": 4,
   "win_rate": 17.4,
-  "scanned": 38,
+  "scanned": 41,
   "passed": 0,
   "api_ok": true,
   "rejected": [
@@ -917,10 +921,22 @@
    ],
    [
     "too old",
+    2
+   ],
+   [
+    "falling right now",
+    1
+   ],
+   [
+    "no price",
     1
    ],
    [
     "1h move out of range",
+    1
+   ],
+   [
+    "not enough buying",
     1
    ]
   ]
